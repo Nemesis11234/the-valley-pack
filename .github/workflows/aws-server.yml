@@ -93,6 +93,12 @@ jobs:
               aws ce get-cost-and-usage --region us-east-1 --time-period Start=$S,End=$E --granularity DAILY \
                 --metrics UnblendedCost --filter '{"Dimensions":{"Key":"RECORD_TYPE","Values":["Usage"]}}' \
                 --query 'ResultsByTime[].[TimePeriod.Start,Total.UnblendedCost.Amount]' --output text || true
+              echo "== 서버 말고 다른 리전 요금 (날짜별, 서울 제외)"
+              aws ce get-cost-and-usage --region us-east-1 --time-period Start=$S,End=$E --granularity DAILY \
+                --metrics UnblendedCost UsageQuantity --filter '{"And":[{"Dimensions":{"Key":"RECORD_TYPE","Values":["Usage"]}},{"Not":{"Dimensions":{"Key":"REGION","Values":["ap-northeast-2"]}}}]}' \
+                --group-by Type=DIMENSION,Key=REGION Type=DIMENSION,Key=USAGE_TYPE \
+                --query 'ResultsByTime[].[TimePeriod.Start,Groups[?to_number(Metrics.UnblendedCost.Amount)>`0.001`].[Keys[0],Keys[1],Metrics.UnblendedCost.Amount,Metrics.UsageQuantity.Amount]]' --output text || true
+              aws rds describe-db-clusters --region ap-southeast-2 --query 'DBClusters[].[DBClusterIdentifier,Status,Engine]' --output text 2>&1 | tail -2 || true
               echo "== 남은 크레딧 (프리 티어 플랜)"
               aws freetier get-account-plan-state --region us-east-1 --output json || echo "권한 없음"
               echo "RESULT: 요금 조회 끝"
