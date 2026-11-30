@@ -184,7 +184,7 @@ function tvCoArrive(player, partner) {
     mem.coArriveAt = tvNow();
     tvChange(player, TV_COLLAB.arriveHype, 0, `${tvName(partner)}님과 합방`);
   }
-  let B = tvCoCall(partner);
+  let B = (typeof tvStyleCallFor == "function" && tvStyleCallFor(player, partner)) || tvCoCall(partner); // 소문난 별명이 있으면 가끔 별명으로
   let lines = global.TV_COLLAB_LINES.arrive;
   let n = 2 + tvCrowdTier(player);
   let used = {};
@@ -231,7 +231,7 @@ function tvCollabChat(player) {
   let now = tvNow();
   let last = mem.coFactAt || (mem.coFactAt = {});
   let facts = tvCoFacts(player, partner).filter((f) => !last[f.k] || now - last[f.k] > (f.k == "money" ? 20 : TV_COLLAB.factCooldownMin) * 60000);
-  let B = tvCoCall(partner);
+  let B = (typeof tvStyleCallFor == "function" && tvStyleCallFor(player, partner)) || tvCoCall(partner); // 소문난 별명이 있으면 가끔 별명으로
   let line;
   if (facts.length && Math.random() < 0.75) {
     let f = tvRand(facts);
@@ -266,5 +266,7 @@ function tvCollabAiContext(player) {
   if (!partner) return "";
   let a = tvCoStat(player), b = tvCoStat(partner);
   let f = (k) => `${a[k]}/${b[k]}`;
-  return `합방 중: ${tvName(partner)} (시청자는 "${tvCoCall(partner)}"이라고 부름). 오늘 기록 방장/${tvName(partner)}: 사망 ${f("deaths")}, 낚시 ${f("fish")}, 수확 ${f("crops")}, 광석 ${f("ores")}, 벌목 ${f("logs")}, 사냥 ${f("kills")}, 해골광산 ${f("skull")}구간. 놀릴 땐 이 기록만 근거로.`;
+  let pst = typeof tvStyleGet == "function" ? tvStyleGet(partner) : null;
+  let pnick = pst && pst.nick && Date.now() >= (pst.spreadAt || 0) ? ` 별명은 "${pst.nick}"(가끔만 부름).` : "";
+  return `합방 중: ${tvName(partner)} (시청자는 "${tvCoCall(partner)}"이라고 부름).${pnick} 오늘 기록 방장/${tvName(partner)}: 사망 ${f("deaths")}, 낚시 ${f("fish")}, 수확 ${f("crops")}, 광석 ${f("ores")}, 벌목 ${f("logs")}, 사냥 ${f("kills")}, 해골광산 ${f("skull")}구간. 놀릴 땐 이 기록만 근거로.`;
 }

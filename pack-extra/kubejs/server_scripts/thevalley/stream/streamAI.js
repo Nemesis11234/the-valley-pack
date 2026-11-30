@@ -134,6 +134,8 @@ function tvAiContext(player) {
   if (reg) lines.push(reg);
   let co = typeof tvCollabAiContext == "function" ? tvAiSafe(() => tvCollabAiContext(player), "") : "";
   if (co) lines.push(co);
+  let nick = typeof tvStyleAiContext == "function" ? tvAiSafe(() => tvStyleAiContext(player), "") : "";
+  if (nick) lines.push(nick);
   return lines.join("\n");
 }
 

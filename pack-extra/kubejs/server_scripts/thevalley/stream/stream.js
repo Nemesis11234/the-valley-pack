@@ -1013,7 +1013,9 @@ function tvSecond(player) {
       let tier = tvCrowdTier(player);
       let n = 1 + Math.floor(Math.random() * (1.5 + busy * 3 + TV_CROWD.extraLines[tier]));
       tvCrowdTick(player);
-      if (typeof tvCollabChat == "function" && tvCollabChat(player)) {
+      if (typeof tvStyleChat == "function" && tvStyleChat(player)) {
+        // 별명과 맞는 일을 할 때 가끔 "역시 강태공 ㅋㅋ" (streamStyle.js)
+      } else if (typeof tvCollabChat == "function" && tvCollabChat(player)) {
         // 합방 중: 같이 하는 사람과 오늘 기록 비교·놀림 (streamCollab.js)
       } else if (Math.random() < TV_REG.memoryChatChance && tvRegMemoryChat(player)) {
         // 단골이 예전 장면 얘기
