@@ -12,6 +12,7 @@ on:
       - "scripts/add_extra_mods.py"
       - "scripts/build_ko_names.py"
       - "pack/mods/**"
+      - "pack/servers.dat"
       - ".github/workflows/server-test.yml"
   workflow_dispatch:
 
