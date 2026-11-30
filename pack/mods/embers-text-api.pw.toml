@@ -2,12 +2,8 @@ name = "Ember's Text API"
 filename = "emberstextapi-1.4.1.jar"
 side = "both"
 
+# CurseForge에서 이 파일이 내려가서(403) 저장소에 보관한 파일을 받음 (2026-11-30, 원래 CurseForge file-id 7503929, project-id 1345948)
 [download]
+url = "https://raw.githubusercontent.com/Nemesis11234/the-valley-pack/main/mod-mirror/emberstextapi-1.4.1.jar"
 hash-format = "sha1"
 hash = "306a2c3938246550e9c50fd06a17956e9c20e164"
-mode = "metadata:curseforge"
-
-[update]
-[update.curseforge]
-file-id = 7503929
-project-id = 1345948
