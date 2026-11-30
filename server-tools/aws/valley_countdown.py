@@ -32,6 +32,15 @@ def label(sec):
     return f"{sec // 60}분" if sec >= 60 else f"{sec}초"
 
 
+# 사람이 치는 느낌으로 (2026-11-30 요청)
+TALK = {
+    600: "10분 뒤에 서버 꺼요~ 슬슬 마무리하세요",
+    300: "5분 남았어요",
+    180: "3분! 하던 거 정리하고 안전한 데로 ㄱㄱ",
+    60: "1분 뒤에 끕니다~ 오늘도 수고했어요",
+}
+
+
 def say(text):
     console("tellraw @a " + json.dumps([{"text": "[서버] ", "color": "#FF5555"}, {"text": text, "color": "#FFD54F", "bold": True}], ensure_ascii=False))
 
@@ -41,7 +50,7 @@ def warn(sec, stop_text):
     if sec <= 5:
         say(str(sec))  # 5초 전부터 카운트: [서버] 5 … [서버] 1
     else:
-        say(f"{label(sec)} 뒤 서버가 꺼져요 ({stop_text})")
+        say(TALK.get(sec, f"{label(sec)} 뒤에 서버 꺼요"))
 
 
 def target_time(now, stop):
