@@ -1,0 +1,19 @@
+name: 네트워크 확인 (러너에서 명령 실행)
+
+# 다운로드 문제 등을 확인할 때 GitHub 러너에서 짧은 명령을 실행해 본다.
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: "실행할 명령 (bash)"
+        required: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 실행
+        env:
+          CMD: ${{ inputs.cmd }}
+        run: bash -c "$CMD"
