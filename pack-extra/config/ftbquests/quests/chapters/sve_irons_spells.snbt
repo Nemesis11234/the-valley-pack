@@ -1,0 +1,221 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "sve_irons_spells"
+	group: "0211E02D983754CA"
+	icon: "irons_spellbooks:common_ink"
+	id: "662AAAC9ADBA0C43"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{ftbquests.sve.sve_irons_spells.1}"
+				""
+				"{ftbquests.sve.sve_irons_spells.2}"
+			]
+			icon: "irons_spellbooks:common_ink"
+			id: "0650A2B969FA7DCE"
+			subtitle: "{ftbquests.sve.sve_irons_spells.3}"
+			tasks: [{
+				id: "7F4E879827F4F322"
+				title: "{ftbquests.sve.sve_butchery.4}"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.sve.sve_irons_spells.4}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0650A2B969FA7DCE"]
+			description: [
+				"{ftbquests.sve.sve_irons_spells.5}"
+				""
+				"{ftbquests.sve.sve_irons_spells.6}"
+			]
+			icon: "irons_spellbooks:scroll_forge"
+			id: "489A04BC54AE9BC5"
+			subtitle: "{ftbquests.sve.sve_irons_spells.7}"
+			tasks: [
+				{
+					consume_items: false
+					id: "0EF6D7F80C244A86"
+					item: "irons_spellbooks:scroll_forge"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A5B3F886F12B38E"
+					item: "irons_spellbooks:inscription_table"
+					type: "item"
+				}
+			]
+			title: "{ftbquests.sve.sve_irons_spells.8}"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0650A2B969FA7DCE"]
+			description: [
+				"{ftbquests.sve.sve_irons_spells.9}"
+				""
+				"{ftbquests.sve.sve_irons_spells.10}"
+				""
+				"{ftbquests.sve.sve_irons_spells.11}"
+			]
+			icon: "irons_spellbooks:common_ink"
+			id: "664B08E4CE5DC99E"
+			subtitle: "{ftbquests.sve.sve_irons_spells.12}"
+			tasks: [{
+				consume_items: false
+				id: "63ECE216AFFBAC18"
+				item: "irons_spellbooks:common_ink"
+				type: "item"
+			}]
+			title: "{ftbquests.sve.sve_irons_spells.13}"
+			x: 2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["664B08E4CE5DC99E"]
+			description: [
+				"{ftbquests.sve.sve_irons_spells.14}"
+				""
+				"{ftbquests.sve.sve_irons_spells.15}"
+			]
+			icon: "irons_spellbooks:uncommon_ink"
+			id: "6D8140A6BDC09D06"
+			subtitle: "{ftbquests.sve.sve_irons_spells.16}"
+			tasks: [{
+				consume_items: false
+				id: "24F48E8918DC1FE8"
+				item: "irons_spellbooks:uncommon_ink"
+				type: "item"
+			}]
+			title: "{ftbquests.sve.sve_irons_spells.17}"
+			x: 5.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6D8140A6BDC09D06"]
+			description: [
+				"{ftbquests.sve.sve_irons_spells.18}"
+				""
+				"{ftbquests.sve.sve_irons_spells.19}"
+			]
+			icon: "irons_spellbooks:rare_ink"
+			id: "710C2EE3C945F360"
+			subtitle: "{ftbquests.sve.sve_irons_spells.20}"
+			tasks: [{
+				consume_items: false
+				id: "6565BDFC83C8819C"
+				item: "irons_spellbooks:rare_ink"
+				type: "item"
+			}]
+			title: "{ftbquests.sve.sve_irons_spells.21}"
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["710C2EE3C945F360"]
+			description: [
+				"{ftbquests.sve.sve_irons_spells.22}"
+				""
+				"{ftbquests.sve.sve_irons_spells.23}"
+			]
+			icon: "irons_spellbooks:epic_ink"
+			id: "1549066BB23B7D1B"
+			subtitle: "{ftbquests.sve.sve_irons_spells.24}"
+			tasks: [{
+				consume_items: false
+				id: "3B0A82E4EE628B0F"
+				item: "irons_spellbooks:epic_ink"
+				type: "item"
+			}]
+			title: "{ftbquests.sve.sve_irons_spells.25}"
+			x: 10.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1549066BB23B7D1B"]
+			description: [
+				"{ftbquests.sve.sve_irons_spells.26}"
+				""
+				"{ftbquests.sve.sve_irons_spells.27}"
+			]
+			icon: "irons_spellbooks:legendary_ink"
+			id: "10923633A6E76014"
+			subtitle: "{ftbquests.sve.sve_irons_spells.28}"
+			tasks: [{
+				consume_items: false
+				id: "1C58B5A6859A3397"
+				item: "irons_spellbooks:legendary_ink"
+				type: "item"
+			}]
+			title: "{ftbquests.sve.sve_irons_spells.29}"
+			x: 12.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["489A04BC54AE9BC5"]
+			description: [
+				"{ftbquests.sve.sve_irons_spells.30}"
+				""
+				"{ftbquests.sve.sve_irons_spells.31}"
+			]
+			icon: "irons_spellbooks:portal_frame"
+			id: "6064A6766ACB357A"
+			subtitle: "{ftbquests.sve.sve_irons_spells.32}"
+			tasks: [{
+				consume_items: false
+				id: "6AD52BAD61DDFF5E"
+				item: "irons_spellbooks:portal_frame"
+				type: "item"
+			}]
+			title: "{ftbquests.sve.sve_irons_spells.33}"
+			x: 5.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["489A04BC54AE9BC5"]
+			description: [
+				"{ftbquests.sve.sve_irons_spells.34}"
+				""
+				""
+			]
+			icon: "irons_spellbooks:divine_pearl"
+			id: "0C9E1065510CF23B"
+			subtitle: "{ftbquests.sve.sve_irons_spells.35}"
+			tasks: [{
+				consume_items: false
+				id: "26815DCFA97977F6"
+				item: "irons_spellbooks:divine_pearl"
+				type: "item"
+			}]
+			title: "{ftbquests.sve.sve_irons_spells.36}"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["489A04BC54AE9BC5"]
+			description: [
+				"{ftbquests.sve.sve_irons_spells.37}"
+				""
+				"{ftbquests.sve.sve_irons_spells.38}"
+			]
+			icon: "irons_spellbooks:dragonskin_spell_book"
+			id: "194CBB9CCB73635A"
+			subtitle: "{ftbquests.sve.sve_irons_spells.39}"
+			tasks: [{
+				consume_items: false
+				id: "197B58BAE23C1FEA"
+				item: "irons_spellbooks:dragonskin_spell_book"
+				type: "item"
+			}]
+			title: "{ftbquests.sve.sve_irons_spells.40}"
+			x: 8.0d
+			y: -2.0d
+		}
+	]
+	title: "{ftbquests.sve.sve_irons_spells.41}"
+}

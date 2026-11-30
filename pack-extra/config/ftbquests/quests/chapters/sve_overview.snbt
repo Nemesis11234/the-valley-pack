@@ -1,0 +1,112 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "sve_overview"
+	group: "0211E02D983754CA"
+	icon: "minecraft:compass"
+	id: "7ACE03C6CAFF282D"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{ftbquests.sve.sve_overview.1}"
+				""
+				"{ftbquests.sve.sve_overview.2}"
+				""
+				"{ftbquests.sve.sve_overview.3}"
+			]
+			icon: "minecraft:compass"
+			id: "449AF2706F794D89"
+			subtitle: "{ftbquests.sve.sve_overview.4}"
+			tasks: [{
+				id: "2BADAF809AB3973B"
+				title: "{ftbquests.sve.sve_overview.5}"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.sve.sve_overview.6}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["449AF2706F794D89"]
+			description: [
+				"{ftbquests.sve.sve_overview.7}"
+				""
+				"{ftbquests.sve.sve_overview.8}"
+			]
+			icon: "minecraft:lantern"
+			id: "48CB5E154D0E9E76"
+			subtitle: "{ftbquests.sve.sve_overview.9}"
+			tasks: [{
+				id: "758D9BB5045E076A"
+				title: "{ftbquests.sve.sve_butchery.4}"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.sve.sve_overview.10}"
+			x: -3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["449AF2706F794D89"]
+			description: [
+				"{ftbquests.sve.sve_overview.11}"
+				""
+				"{ftbquests.sve.sve_overview.12}"
+			]
+			icon: "createmetallurgy:casting_table"
+			id: "176E7E0E672FBABC"
+			subtitle: "{ftbquests.sve.sve_overview.13}"
+			tasks: [{
+				id: "3CB813CD56B71340"
+				title: "{ftbquests.sve.sve_butchery.4}"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.sve.sve_overview.14}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["449AF2706F794D89"]
+			description: [
+				"{ftbquests.sve.sve_overview.15}"
+				""
+				"{ftbquests.sve.sve_overview.16}"
+			]
+			icon: "irons_spellbooks:common_ink"
+			id: "3C0160A4CD671E99"
+			subtitle: "{ftbquests.sve.sve_irons_spells.41}"
+			tasks: [{
+				id: "3CDA0C977518B918"
+				title: "{ftbquests.sve.sve_butchery.4}"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.sve.sve_overview.17}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"176E7E0E672FBABC"
+				"3C0160A4CD671E99"
+			]
+			description: [
+				"{ftbquests.sve.sve_overview.18}"
+				""
+				"{ftbquests.sve.sve_overview.19}"
+			]
+			icon: "dragonden:crystallized_dragon_egg"
+			id: "32A591F5B19582B7"
+			subtitle: "{ftbquests.sve.sve_overview.20}"
+			tasks: [{
+				id: "16DCA4A859BB7744"
+				title: "{ftbquests.sve.sve_butchery.4}"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.sve.sve_overview.21}"
+			x: 0.0d
+			y: 4.0d
+		}
+	]
+	title: "{ftbquests.sve.sve_overview.22}"
+}

@@ -304,8 +304,33 @@ function tvRenderChat(player) {
   player.paint(paint);
 }
 
+// 같은 말이 30분 안에 또 나오면 사람마다 치는 버릇처럼 살짝 바꿈 (ㅋ 개수, 앞뒤 추임새)
+function tvVary(msg) {
+  let m = String(msg);
+  let r = Math.random();
+  if (/ㅋㅋ/.test(m) && r < 0.4) {
+    let n = 2 + Math.floor(Math.random() * 5);
+    let k = "";
+    for (let i = 0; i < n; i++) k += "ㅋ"; // 이 Rhino엔 String.repeat가 없을 수 있음
+    return m.replace(/ㅋ{2,}/, k);
+  }
+  if (r < 0.55 && !/^(아|와|ㄹㅇ|진짜) /.test(m) && m.length > 2) return tvRand(["아 ", "와 ", "ㄹㅇ ", "진짜 "]) + m;
+  if (r < 0.75 && !/[ㅋ?!.]$/.test(m)) return m + tvRand([" ㅋㅋ", " ㅋㅋㅋ", "..", "ㅋㅋ"]);
+  if (r < 0.9 && m.indexOf(" ") > 0) return m.replace(/ /g, "");
+  return m;
+}
+
 function tvPushChat(player, name, color, msg, gold) {
   let mem = tvMem(player);
+  // 시청자 채팅만 (후원·매니저·@답장·시스템 줄은 그대로)
+  if (!gold && msg && !/^[\[@●]/.test(String(msg)) && String(name).indexOf("[") < 0) {
+    let seen = mem.msgSeen || (mem.msgSeen = {});
+    let key = String(msg);
+    let nowT = tvNow();
+    if (seen[key] && nowT - seen[key] < 1800000 && key.length > 1) msg = tvVary(key);
+    seen[key] = nowT;
+    if (Object.keys(seen).length > 400) Object.keys(seen).forEach((k) => { if (nowT - seen[k] > 1800000) delete seen[k]; });
+  }
   mem.chat.push({ t: tvNow(), name: name, color: color, msg: msg, gold: !!gold });
   tvRenderChat(player);
   // 실제 방송 채팅 기록 (나중에 어색한 채팅 찾아 고치는 용도, logs/kubejs/server.log)
@@ -320,11 +345,11 @@ function tvViewerChat(player, category, vars, count, spreadSec) {
   let mem = tvMem(player);
   let n = count || 3 + Math.floor(Math.random() * 3) + Math.round(tvBusy(player) * 4);
   let used = {};
-  // 5분 안에 이 방송에서 나온 문장은 피함 (진짜 채팅처럼 같은 말 반복 X)
+  // 15분 안에 이 방송에서 나온 문장은 피함 (진짜 채팅처럼 같은 말 반복 X)
   mem.usedLines = mem.usedLines || {};
   let nowT = tvNow();
   Object.keys(mem.usedLines).forEach((k) => {
-    if (nowT - mem.usedLines[k] > 300000) delete mem.usedLines[k];
+    if (nowT - mem.usedLines[k] > TV.lineRepeatMs) delete mem.usedLines[k];
     else used[k] = 1;
   });
   for (let i = 0; i < n; i++) {

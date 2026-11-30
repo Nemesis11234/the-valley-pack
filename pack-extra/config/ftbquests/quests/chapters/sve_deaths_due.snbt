@@ -1,0 +1,114 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "sve_deaths_due"
+	group: "0211E02D983754CA"
+	icon: "deaths_due:adventurers_guild"
+	id: "153F5AB4C8CC433D"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{ftbquests.sve.sve_deaths_due.1}"
+				""
+				"{ftbquests.sve.sve_deaths_due.2}"
+			]
+			icon: "minecraft:totem_of_undying"
+			id: "6B91B12060F9D9DF"
+			subtitle: "{ftbquests.sve.sve_deaths_due.3}"
+			tasks: [{
+				id: "133526528A23EFAE"
+				title: "{ftbquests.sve.sve_butchery.4}"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.sve.sve_deaths_due.4}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6B91B12060F9D9DF"]
+			description: [
+				"{ftbquests.sve.sve_deaths_due.5}"
+				""
+				"{ftbquests.sve.sve_deaths_due.6}"
+				""
+				"{ftbquests.sve.sve_deaths_due.7}"
+			]
+			icon: "deaths_due:adventurers_guild"
+			id: "4C5D6E7691BBAD6B"
+			subtitle: "{ftbquests.sve.sve_deaths_due.8}"
+			tasks: [{
+				id: "1AD8DF217786E160"
+				title: "{ftbquests.sve.sve_deaths_due.9}"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.sve.sve_deaths_due.10}"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C5D6E7691BBAD6B"]
+			description: [
+				"{ftbquests.sve.sve_deaths_due.11}"
+				""
+				"{ftbquests.sve.sve_deaths_due.12}"
+				""
+				"{ftbquests.sve.sve_deaths_due.13}"
+			]
+			icon: "minecraft:chest"
+			id: "044230FA0E48412D"
+			subtitle: "{ftbquests.sve.sve_deaths_due.14}"
+			tasks: [{
+				id: "7D13D5BAE135C291"
+				title: "{ftbquests.sve.sve_butchery.4}"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.sve.sve_deaths_due.15}"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6B91B12060F9D9DF"]
+			description: [
+				"{ftbquests.sve.sve_deaths_due.16}"
+				""
+				"{ftbquests.sve.sve_deaths_due.17}"
+			]
+			icon: "minecraft:experience_bottle"
+			id: "024243DBCD99C9CE"
+			subtitle: "{ftbquests.sve.sve_deaths_due.18}"
+			tasks: [{
+				id: "75584F3BC66D863B"
+				title: "{ftbquests.sve.sve_butchery.4}"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.sve.sve_deaths_due.19}"
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"044230FA0E48412D"
+				"024243DBCD99C9CE"
+			]
+			description: [
+				"{ftbquests.sve.sve_deaths_due.20}"
+				""
+				"{ftbquests.sve.sve_deaths_due.21}"
+			]
+			icon: "minecraft:bread"
+			id: "6B6CC00A6EDBE0DF"
+			subtitle: "{ftbquests.sve.sve_deaths_due.22}"
+			tasks: [{
+				id: "7A5E66294FC236B9"
+				title: "{ftbquests.sve.sve_deaths_due.23}"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.sve.sve_deaths_due.24}"
+			x: 5.0d
+			y: 2.5d
+		}
+	]
+	title: "{ftbquests.sve.sve_deaths_due.25}"
+}

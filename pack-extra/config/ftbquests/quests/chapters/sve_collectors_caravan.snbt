@@ -1,0 +1,162 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "sve_collectors_caravan"
+	group: "0211E02D983754CA"
+	icon: "collectors_caravan:stone_ammonite"
+	id: "0000B839A8853B25"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{ftbquests.sve.sve_collectors_caravan.1}"
+				"{ftbquests.sve.sve_collectors_caravan.2}"
+				""
+			]
+			icon: "collectors_caravan:bug_net"
+			id: "000BBC7F94D90906"
+			tasks: [{
+				consume_items: false
+				id: "000AC5D93E75E1A3"
+				item: "collectors_caravan:bug_net"
+				type: "item"
+			}]
+			title: "{ftbquests.sve.sve_collectors_caravan.3}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["000BBC7F94D90906"]
+			description: ["{ftbquests.sve.sve_collectors_caravan.4}"]
+			icon: "collectors_caravan:net_atlas"
+			id: "000A87C205A4258C"
+			tasks: [{
+				consume_items: false
+				id: "000E4BD17444B067"
+				item: "collectors_caravan:net_atlas"
+				type: "item"
+			}]
+			title: "{ftbquests.sve.sve_collectors_caravan.5}"
+			x: 3.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["000BBC7F94D90906"]
+			description: ["{ftbquests.sve.sve_collectors_caravan.6}"]
+			icon: "collectors_caravan:stone_ammonite"
+			id: "00034BE0A7229207"
+			tasks: [{
+				consume_items: false
+				id: "00099600F88F86A6"
+				item: "collectors_caravan:stone_ammonite"
+				type: "item"
+			}]
+			title: "{ftbquests.sve.sve_collectors_caravan.7}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["000BBC7F94D90906"]
+			description: ["{ftbquests.sve.sve_collectors_caravan.8}"]
+			icon: "collectors_caravan:iron_meteorite"
+			id: "000C19CFB7700E14"
+			tasks: [{
+				consume_items: false
+				id: "00028236CD95A4CF"
+				item: "collectors_caravan:iron_meteorite"
+				type: "item"
+			}]
+			title: "{ftbquests.sve.sve_collectors_caravan.9}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["000BBC7F94D90906"]
+			description: [
+				"{ftbquests.sve.sve_collectors_caravan.10}"
+				"{ftbquests.sve.sve_collectors_caravan.11}"
+			]
+			icon: "collectors_caravan:sample_extractor"
+			id: "000BD12C69745ED5"
+			tasks: [
+				{
+					consume_items: false
+					id: "00035AEC8D92FBFE"
+					item: "collectors_caravan:sample_extractor"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "000B7B20AE78BEBF"
+					item: "collectors_caravan:empty_tube"
+					type: "item"
+				}
+			]
+			title: "{ftbquests.sve.sve_collectors_caravan.12}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["000BD12C69745ED5"]
+			description: [
+				"{ftbquests.sve.sve_collectors_caravan.13}"
+				"{ftbquests.sve.sve_collectors_caravan.14}"
+			]
+			icon: "collectors_caravan:sample_infuser"
+			id: "00040A712EBDF05B"
+			tasks: [{
+				consume_items: false
+				id: "000DE9A19D28CDEA"
+				item: "collectors_caravan:sample_infuser"
+				type: "item"
+			}]
+			title: "{ftbquests.sve.sve_collectors_caravan.15}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["00040A712EBDF05B"]
+			description: ["{ftbquests.sve.sve_collectors_caravan.16}"]
+			icon: "collectors_caravan:great_auk_egg"
+			id: "00050076CA75C341"
+			tasks: [{
+				consume_items: false
+				id: "0009A46F9F7BDA83"
+				item: "collectors_caravan:great_auk_egg"
+				type: "item"
+			}]
+			title: "{ftbquests.sve.sve_collectors_caravan.17}"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"000A87C205A4258C"
+				"00034BE0A7229207"
+				"000C19CFB7700E14"
+				"00050076CA75C341"
+			]
+			description: [
+				""
+				"{ftbquests.sve.sve_collectors_caravan.18}"
+				""
+			]
+			icon: "collectors_caravan:great_auk_feather"
+			id: "000B4DF31AC647E1"
+			tasks: [{
+				icon: "collectors_caravan:dnas_great_auk"
+				id: "0001FFF6D36907DE"
+				observe_type: 6
+				timer: 0L
+				title: "{ftbquests.sve.sve_collectors_caravan.19}"
+				to_observe: "sve:caravan_revived_creatures"
+				type: "observation"
+			}]
+			title: "{ftbquests.sve.sve_collectors_caravan.20}"
+			x: 15.0d
+			y: 0.0d
+		}
+	]
+	title: "{ftbquests.sve.sve_collectors_caravan.21}"
+}
