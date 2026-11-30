@@ -51,16 +51,18 @@ function tvMissionPick(player) {
   let y = Math.floor(Number(player.y) || 64);
   let night = !!sits.night;
   let under = !!(sits.underground || sits.skull);
+  // 선릿 밸리는 오버월드 높이 50 위(지상)엔 적대 몹이 안 나옴 (incontrol spawn.json). 동굴·해골광산·다른 차원에서만
+  let mobsHere = !over || y < 50;
   let defs = [];
   let add = (w, fn) => {
     if (w > 0) defs.push({ w: w, fn: fn });
   };
 
-  add(night ? 7 : 1.5, () => {
+  add(mobsHere ? (under ? 5 : 3) : 0, () => {
     let n = tvMissionRandN(5, 10);
     return { type: "kill", goal: n, sec: 300, text: `5분 안에 적대 몹 ${n}마리 잡기`, n: n };
   });
-  add(night ? 6 : 1, () => {
+  add(mobsHere && over ? (under ? 4 : 2) : 0, () => {
     let mob = tvRand(TV_MISSION_MOBS);
     let n = tvMissionRandN(mob.n[0], mob.n[1]);
     return { type: "kill_mob", mob: mob.id, what: mob.ko, goal: n, sec: 420, text: `7분 안에 ${mob.ko} ${n}마리 잡기`, n: n, rewardMult: 1.2 };
@@ -107,7 +109,7 @@ function tvMissionPick(player) {
     let n = tvMissionRandN(3, 6) * 100;
     return { type: "travel", goal: n, sec: 240, text: `4분 동안 ${n}블록 이동하기`, n: n };
   });
-  add(night || under ? 2 : 0.8, () => {
+  add(mobsHere ? 2 : 0, () => {
     let sec = tvRand([120, 180]);
     return { type: "nohit", goal: 1, sec: sec, text: `${tvMissionTimeLabel(sec)} 동안 한 대도 안 맞기`, rewardMult: 0.8 };
   });
