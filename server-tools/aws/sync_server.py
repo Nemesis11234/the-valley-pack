@@ -159,6 +159,40 @@ def apply_ai_limits():
         log(f"AI 한도: 하루 ${cfg.get('dailyLimitUsd')}, 한 달 ${cfg.get('monthlyLimitUsd')}")
 
 
+def apply_whitelist():
+    """server-control/whitelist.txt (on/off)를 server.properties의 화이트리스트에 반영.
+    on이면 whitelist.json에 있는 사람만 접속 가능. 저장소 whitelist.json의 사람은 항상 포함."""
+    src = f"{REPO}/server-control/whitelist.txt"
+    props = f"{SERVER}/server.properties"
+    if not os.path.exists(src) or not os.path.exists(props):
+        return
+    on = open(src).read().strip().lower().startswith("on")
+    val = "true" if on else "false"
+    lines = open(props, encoding="utf-8").read().splitlines()
+    out = []
+    for line in lines:
+        if line.startswith("white-list="):
+            line = f"white-list={val}"
+        elif line.startswith("enforce-whitelist="):
+            line = f"enforce-whitelist={val}"
+        out.append(line)
+    open(props, "w", encoding="utf-8").write("\n".join(out) + "\n")
+    if on:
+        wl_path = f"{SERVER}/whitelist.json"
+        try:
+            wl = json.load(open(wl_path)) if os.path.exists(wl_path) else []
+        except Exception:  # noqa: BLE001
+            wl = []
+        names = {e.get("name", "").lower() for e in wl}
+        for e in json.load(open(f"{REPO}/server-tools/aws/whitelist.json")):
+            if e["name"].lower() not in names:
+                wl.append(e)
+        json.dump(wl, open(wl_path, "w"), indent=2)
+        log(f"화이트리스트 켬: {', '.join(e['name'] for e in wl)}만 접속 가능")
+    else:
+        log("화이트리스트 끔: 누구나 접속 가능")
+
+
 def build_ko_names():
     """방송 채팅용 한국어 이름표 (모드가 바뀌었을 때만 다시 만듦)."""
     out = f"{SERVER}/thevalley_ai/ko_names.json"
@@ -287,6 +321,7 @@ def main():
     except Exception as e:  # noqa: BLE001
         log(f"정리 실패 (계속 진행): {e}")
     apply_ai_limits()
+    apply_whitelist()
     try:
         install_countdown()
     except Exception as e:  # noqa: BLE001
