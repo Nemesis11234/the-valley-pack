@@ -23,8 +23,8 @@ global.TV_CROWD_LINES = [
 
 // 대부분 맞장구, 가끔 반박 (진짜 채팅도 @답글은 맞장구가 많음)
 global.TV_REPLY_LINES = ["ㄹㅇ", "ㅇㅈ", "ㅋㅋㅋㅋ 공감", "나도 그 생각함", "ㅋㅋㅋ 정답", "말 되네", "ㄹㅇㅋㅋ", "ㅇㅈ ㅋㅋ"];
-global.TV_REPLY_NO = ["그건 아니지 ㅋㅋ", "님 뭔데 ㅋㅋ", "ㄴㄴ 아님", "이분 뭐야 ㅋㅋ"];
-global.TV_REPLY_COACH = ["훈수 ㄴㄴ", "훈수충 등장 ㅋㅋ", "ㅇㅈ 그게 맞음", "ㄹㅇ 그거 해야 됨"];
+global.TV_REPLY_NO = ["그건 아니지 ㅋㅋ", "님 뭔데 ㅋㅋ", "ㄴㄴ 아님", "이분 뭐야 ㅋㅋ", "음?", "이거 진짜예요?", "역대급 근들갑 ㅋㅋ"];
+global.TV_REPLY_COACH = ["훈수 ㄴㄴ", "훈수충 등장 ㅋㅋ", "ㅇㅈ 그게 맞음", "ㄹㅇ 그거 해야 됨", "니가 해 ㅋㅋ", "그건... 맞는 말", "건피 ㅋㅋ", "방장이 알아서 하겠지"];
 
 // 반응 물결 (큰 방송일수록 여러 명이 같은 반응을 도배)
 global.TV_WAVE = ["ㅋㅋㅋㅋㅋㅋ", "ㅋㅋㅋㅋㅋㅋㅋㅋㅋ", "ㅋㅋㅋ", "ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", "ㄷㄷㄷ", "ㄷㄷㄷㄷㄷ", "와", "와아아", "?????", "??", "ㅋㅋㅋㅋㅋㅋㅋ 아"];
@@ -75,6 +75,43 @@ function tvCrowdTick(player) {
     }
   }
   if (Math.random() < TV_CROWD.replyChance[t]) tvReplyChat(player);
+  if (Math.random() < 0.04) tvDebateChat(player);
+}
+
+// 훈수 논쟁: 누가 자신 있게 틀린 훈수를 하면 다른 시청자가 바로잡음 (실제 마크 방송 채팅에서 흔함, 2026-12-01)
+// 바로잡는 쪽은 바닐라·이 팩에서 확인한 사실만
+global.TV_DEBATES = [
+  { sit: ["fighting", "mob"], wrong: "점프해서 때리면 크리 뜸", fix: ["떨어지면서 맞춰야 크리임", "점프 자체가 아니라 내려올 때 때려야 됨"] },
+  { sit: ["fighting", "mob"], wrong: "활은 머리 맞춰야 세게 들어감", fix: ["마크엔 헤드샷 없음 ㅋㅋ", "활은 꽉 당기면 세지는 거임"] },
+  { sit: ["mining", "underground", "mine_ore"], wrong: "다이아는 Y 12가 국룰임", fix: ["그거 옛날 버전임 지금은 훨씬 아래", "요즘은 맨 밑바닥 근처가 많이 나옴"] },
+  { sit: ["chopping", "chop_wood"], wrong: "나뭇잎 다 캐야 묘목 나옴", fix: ["그냥 둬도 잎 사라지면서 떨어짐", "안 캐도 됨 시간 지나면 알아서 떨어짐"] },
+  { sit: ["night", "night_work"], wrong: "밤엔 밖에 몹 나오니까 들어가요", fix: ["이 팩은 지상에 몹 안 나옴", "여긴 동굴이랑 해골광산에서만 나옴"] },
+  { sit: ["harvest", "planting", "rain", "harvest_rain"], wrong: "비 와도 물은 줘야 됨", fix: ["비 오면 안 줘도 됨", "비 오는 날은 물 자동임"] },
+  { sit: ["underground", "mining"], wrong: "횃불 아무 데나 하나만 박으면 몹 안 나옴", fix: ["주변이 다 밝아야 안 나옴", "어두운 칸 있으면 거기서 나옴"] },
+  { sit: ["fishing", "hold_rod"], wrong: "낚시는 비 올 때만 잡힘", fix: ["비 오면 좀 더 잘 무는 거지 맑아도 잡힘", "맑아도 잡힘 ㅋㅋ"] },
+];
+function tvDebateChat(player) {
+  let mem = tvMem(player);
+  let now = tvNow();
+  if (now - (mem.debateAt || 0) < 900000) return false; // 15분에 한 번
+  let sits = {};
+  tvSituations(player).forEach((x) => (sits[x.k] = 1));
+  let used = mem.debateUsed || (mem.debateUsed = {});
+  let cand = global.TV_DEBATES.filter((d, i) => !used[i] && d.sit.some((k) => sits[k]));
+  if (!cand.length) return false;
+  let d = tvRand(cand);
+  used[global.TV_DEBATES.indexOf(d)] = now;
+  mem.debateAt = now;
+  let a = tvPickViewer(player);
+  let b = tvPickViewer(player);
+  if (a.name == b.name) return false;
+  mem.queue.push({ at: now + 500, name: a.name, color: a.color, msg: d.wrong });
+  mem.queue.push({ at: now + 3500 + Math.random() * 3000, name: b.name, color: b.color, msg: `@${a.name} ${tvRand(d.fix)}` });
+  if (Math.random() < 0.5) {
+    let c = tvPickViewer(player);
+    if (c.name != a.name && c.name != b.name) mem.queue.push({ at: now + 8000 + Math.random() * 3000, name: c.name, color: c.color, msg: tvRand(["ㅋㅋㅋ 훈수 실패", "고인물 등판", "@" + a.name + " ㅋㅋㅋ", "몰랐네", "아 그렇구나", "배워 갑니다"]) });
+  }
+  return true;
 }
 
 // 다른 시청자 채팅에 @답글
@@ -113,8 +150,8 @@ const TV_PERSONA_ORDER = ["react", "react", "tease", "tease", "coach", "coach", 
 
 // 성격별로 자기가 자주 하는 말 (평소 잡담 때)
 global.TV_PERSONA_LINES = {
-  react: ["ㅋㅋㅋㅋㅋ", "아 ㅋㅋㅋ", "ㅋㅋㅋ", "이거지", "ㅇㅈ", "ㄹㅇㅋㅋ", "ㅋㅋㅋㅋㅋㅋㅋ", "ㅋㅋ", "아니 ㅋㅋㅋ", "ㄹㅇ", "ㅇㅇ", "오", "와", "굿", "ㄱㅇㄷ", "ㅋㅋㅋㅋ 아"],
-  tease: ["방장 오늘도 노잼 ㅋㅋ", "실력 이슈 ㅋㅋ", "방장 길치임?", "오늘도 노숙각", "훈수 들어도 못함 ㅋㅋ", "방장 원래 이럼?", "이게 플레이냐 ㅋㅋ", "어제도 이러지 않았나 ㅋㅋ", "오늘 컨디션 별로임?", "손이 안 풀렸나 ㅋㅋ", "방장 그거 아님 ㅋㅋ", "아까부터 같은 데 도는 중", "계획 없는 거 다 보임 ㅋㅋ", "방장 감 잃었네", "훈수 안 하려고 했는데 ㅋㅋ", "방장 고집 장난 아님"],
+  react: ["ㅋㅋㅋㅋㅋ", "아 ㅋㅋㅋ", "ㅋㅋㅋ", "이거지", "ㅇㅈ", "ㄹㅇㅋㅋ", "ㅋㅋㅋㅋㅋㅋㅋ", "ㅋㅋ", "아니 ㅋㅋㅋ", "ㄹㅇ", "ㅇㅇ", "오", "와", "굿", "ㄱㅇㄷ", "ㅋㅋㅋㅋ 아", "음?", "ㄹㅇ이가", "이거 진짜예요?"],
+  tease: ["방장 오늘도 노잼 ㅋㅋ", "실력 이슈 ㅋㅋ", "방장 길치임?", "오늘도 노숙각", "훈수 들어도 못함 ㅋㅋ", "방장 원래 이럼?", "이게 플레이냐 ㅋㅋ", "어제도 이러지 않았나 ㅋㅋ", "오늘 컨디션 별로임?", "손이 안 풀렸나 ㅋㅋ", "방장 그거 아님 ㅋㅋ", "아까부터 같은 데 도는 중", "계획 없는 거 다 보임 ㅋㅋ", "방장 감 잃었네", "훈수 안 하려고 했는데 ㅋㅋ", "방장 고집 장난 아님", "대회 나감? ㅋㅋ", "기특하네 ㅋㅋ", "가엽서 ㅋㅋ", "강행해 ㅋㅋ"],
   coach: ["그거 팔면 손해임", "퀘스트북 확인 좀", "인벤 정리 좀 ㅋㅋ", "상자 좀 만들어요 인벤 터지겠다", "밤 되기 전에 들어가요", "돈 좀 모아 두셈", "음식 좀 챙겨요", "상자 정리 한번 해요", "할 거 적어 두고 해요", "업그레이드부터 하는 게 나음"],
   ask: ["몇 일차예요?", "이거 무슨 모드팩임?", "다음엔 뭐 해요?", "오늘 몇 시까지 함?", "이거 혼자 하는 거예요?", "브금 뭐예요?", "방송 매일 함?", "지금 뭐 하는 중이에요?", "오늘 목표 뭐예요?", "몇 시간째 하는 거임?", "이거 서버예요?", "같이 하는 사람 누구예요?", "이 모드팩 어려워요?", "돈 얼마 모았어요?"],
   cheer: ["방장 화이팅", "가보자고", "오늘 폼 좋다", "오늘 뭔가 될 것 같음", "오늘 방송 일찍 켰네", "오늘 잘 풀린다", "방장 집중력 좋네", "이대로만 가자", "응원합니다", "오늘 각 나온다", "천천히 해도 됨"],
