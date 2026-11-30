@@ -722,7 +722,8 @@ function tvMissionStart(player) {
   if (mem.mission || !tvIsOn(player)) return;
   if (String(player.level.dimension) != "minecraft:overworld" && Math.random() < 0.7) return;
   let viewer = tvPickViewer(player);
-  let types = ["kill", "mine", "fish"];
+  let types = ["mine", "fish"];
+  if (String(player.level.dimension) != "minecraft:overworld" || Number(player.y) < 50) types.push("kill"); // 지상엔 적대 몹 없음
   if (String(player.level.dimension) == "minecraft:overworld") types.push("goto");
   let type = tvRand(types);
   let m = tvPhotoMission(player);

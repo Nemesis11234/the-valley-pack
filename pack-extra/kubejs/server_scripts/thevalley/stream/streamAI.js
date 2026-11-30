@@ -76,6 +76,8 @@ function tvAiContext(player) {
   let weather = tvAiSafe(() => (level.isThundering() ? "천둥번개" : level.isRaining() ? "비" : "맑음"), "맑음");
   let season = tvAiSafe(() => String(global.getSeasonFromLevel(player.server.overworld())), "?");
   lines.push(`시간: ${tod}, 날씨: ${weather}, 계절: ${season}`);
+  // 이 모드팩은 지상(높이 50 위)엔 밤에도 적대 몹이 안 나옴 → "밤이라 위험" 같은 말 안 하게
+  if (dim == "minecraft:overworld" && y >= 50) lines.push("참고: 이 모드팩은 지상엔 밤에도 적대 몹이 안 나옴(동굴·해골광산에서만). 밤이라 위험하다는 말은 하지 말 것");
 
   let hp = Math.round(Number(player.health) || 0), maxHp = Math.round(Number(player.maxHealth) || 20);
   let food = tvAiSafe(() => Number(tvG(tvG(player, "foodData", "getFoodData"), "foodLevel", "getFoodLevel")), 20);
