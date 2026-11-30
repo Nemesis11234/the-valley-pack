@@ -1874,7 +1874,7 @@ function tvOpenMenu(player) {
         slot.item = tvMenuItem(on ? "minecraft:redstone_torch" : "minecraft:lever", on ? "● 방송 중" : "방송 꺼짐", on ? "#FF5555" : "#AAAAAA", [
           `시청자 ${tvFmt(tvViewers(player))}명`,
           `팔로워 ${tvFmt(tvSubs(player))}명 · 등급 ${tier.name}`,
-          typeof tvPaidSubs == "function" ? `구독자 ${tvFmt(tvPaidSubs(player))}명 (방송 2시간마다 1명당 50원)` : "",
+          typeof tvPaidSubs == "function" ? `구독자 ${tvFmt(tvPaidSubs(player))}명 (방송 2시간마다 1명당 1,000원)` : "",
           `누적 후원 ${tvFmt(pd.tvDonatedTotal)}`,
         ]);
       });
