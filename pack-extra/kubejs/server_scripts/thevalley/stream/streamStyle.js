@@ -1,7 +1,7 @@
 // priority: 6
 // The Valley 방송: 플레이 성향 별명
 //  - 플레이어마다 광질·농사·사냥·탐험·낚시 기록을 계속 쌓아서(서버를 껐다 켜도 유지) 가장 많이 한 걸로 별명을 붙임
-//    예) 낚시만 하면 "강태공", 광질만 하면 "두더지", 둘 다 많이 하면 "낚시하는 광부"
+//    예) 낚시만 하면 "강태공", 광질만 하면 "두더지", 둘 다 많이 하면 "곡괭이 든 강태공"
 //  - 별명이 새로 생기거나 바뀌면 그 사람 방송 시청자들이 한 번 "이제부터 별명 OO임 ㅋㅋ" 하고 붙여줌
 //  - 자연스럽게 쓰기 (보일 때마다 부르면 어색하니까):
 //      · 내 방송: 지금 하는 일이 별명과 맞을 때만, 20분에 한 번쯤 "역시 강태공 ㅋㅋ"
@@ -22,13 +22,13 @@ const TV_STYLE = {
   ownChance: 0.25, // 별명과 맞는 일을 할 때 평소 잡담 중 별명 대사를 할 확률
 };
 
-// 성향별 점수 계산 가중치와 별명 (점수 구간별)
-global.TV_STYLE_DEF = {
-  mine: { label: "광부", titles: [[40, "초보 광부"], [150, "두더지"], [500, "곡괭이 장인"], [1500, "지하 거주민"]], combo: "광질하는" },
-  farm: { label: "농부", titles: [[40, "새싹 농부"], [150, "밭갈이 장인"], [500, "순무 재벌"], [1500, "농사의 신"]], combo: "농사짓는" },
-  hunt: { label: "사냥꾼", titles: [[40, "초보 사냥꾼"], [150, "학살자"], [500, "몹 청소부"], [1500, "전투 민족"]], combo: "싸움 좋아하는" },
-  explore: { label: "탐험가", titles: [[40, "산책러"], [150, "방랑자"], [500, "길 잃은 탐험가"], [1500, "지도 제작자"]], combo: "돌아다니는" },
-  fish: { label: "낚시꾼", titles: [[40, "초보 강태공"], [150, "강태공"], [500, "낚시 중독자"], [1500, "바다의 왕"]], combo: "낚시하는" },
+// 성향별 별명: 시청자들이 붙일 법한 인터넷 말투. 단계마다 후보 2개 중 사람마다 하나로 고정(이름으로 정함)
+const TV_STYLE_DEF = {
+  mine: { label: "광부", titles: [[40, ["광질러", "곡괭이 든 사람"]], [150, ["두더지", "광질 중독"]], [500, ["광산 노예", "곡괭이봇"]], [1500, ["지하 주민", "햇빛 알레르기"]]], combo: "곡괭이 든" },
+  farm: { label: "농부", titles: [[40, ["귀농러", "텃밭러"]], [150, ["밭갈이봇", "농사 중독"]], [500, ["순무 재벌", "농사 고인물"]], [1500, ["농사 폐인", "귀농 끝판왕"]]], combo: "농사짓는" },
+  hunt: { label: "사냥꾼", titles: [[40, ["칼질러", "싸움꾼"]], [150, ["학살자", "몹 사냥꾼"]], [500, ["전투광", "피에 굶주린 자"]], [1500, ["전투 민족", "몹 멸종시키는 사람"]]], combo: "칼 든" },
+  explore: { label: "탐험가", titles: [[40, ["마실러", "산책러"]], [150, ["역마살", "가출러"]], [500, ["유목민", "집 없는 사람"]], [1500, ["인간 내비", "길치 방랑자"]]], combo: "떠도는" },
+  fish: { label: "낚시꾼", titles: [[40, ["물멍러", "낚시러"]], [150, ["강태공", "낚시 중독"]], [500, ["낚시 폐인", "물고기 학살자"]], [1500, ["인간 어선", "바다의 아들"]]], combo: "낚싯대 든" },
 };
 
 // 별명과 맞는 지금 상황 (streamSituation의 상황 키)
@@ -67,11 +67,17 @@ function tvStyleAdd(p, key, amount) {
   acc[key] = (acc[key] || 0) + amount;
 }
 
-function tvStyleTitle(key, score) {
-  let t = global.TV_STYLE_DEF[key].titles;
+// 이름으로 후보 중 하나를 고정 (재계산할 때마다 별명이 바뀌지 않게)
+function tvStyleTitle(key, score, who) {
+  let t = TV_STYLE_DEF[key].titles;
+  let h = 0;
+  let w = String(who);
+  // 이 Rhino는 charCodeAt가 Java Character를 돌려줘서 계산이 깨짐 → 글자표 위치로 해시
+  let abc = "abcdefghijklmnopqrstuvwxyz0123456789_";
+  for (let i = 0; i < w.length; i++) h = (h * 31 + abc.indexOf(w.substring(i, i + 1).toLowerCase()) + 2) % 1000003;
   let name = "";
   t.forEach((x) => {
-    if (score >= x[0]) name = x[1];
+    if (score >= x[0]) name = x[1][h % x[1].length];
   });
   return name;
 }
@@ -83,14 +89,14 @@ function tvStyleUpdate(p) {
   let acc = mem.styleAcc || {};
   Object.keys(acc).forEach((k) => (st[k] = (Number(st[k]) || 0) + acc[k]));
   mem.styleAcc = {};
-  let keys = Object.keys(global.TV_STYLE_DEF).sort((a, b) => (st[b] || 0) - (st[a] || 0));
+  let keys = Object.keys(TV_STYLE_DEF).sort((a, b) => (st[b] || 0) - (st[a] || 0));
   let top = keys[0], second = keys[1];
   let nick = "", style = "";
   if ((st[top] || 0) >= TV_STYLE.minScore) {
     style = top;
-    nick = tvStyleTitle(top, st[top]);
+    nick = tvStyleTitle(top, st[top], p.username);
     if ((st[second] || 0) >= TV_STYLE.minScore && st[second] >= st[top] * TV_STYLE.comboRatio) {
-      nick = `${global.TV_STYLE_DEF[second].combo} ${global.TV_STYLE_DEF[top].label}`;
+      nick = `${TV_STYLE_DEF[second].combo} ${nick}`; // 예: "곡괭이 든 강태공"
     }
   }
   let now = Date.now();
@@ -103,7 +109,7 @@ function tvStyleUpdate(p) {
   }
   tvStyleSave(p, st);
   if (changed && typeof tvIsOn == "function" && tvIsOn(p)) {
-    let def = global.TV_STYLE_DEF[style];
+    let def = TV_STYLE_DEF[style];
     let line = tvFill(tvRand(global.TV_STYLE_LINES.coined), { N: nick, L: def.label == "광부" ? "광질" : def.label == "농부" ? "농사" : def.label == "사냥꾼" ? "사냥" : def.label == "탐험가" ? "탐험" : "낚시" });
     mem.styleOwnAt = tvNow(); // 별명 붙이자마자 "역시 OO" 하지 않게
     let v = tvPickViewer(p);
