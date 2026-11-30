@@ -10,7 +10,7 @@ const TV_COLLAB = {
   seeRange: 32, // 등장 반응: 이 거리 안에서 화면에 보일 때만
   arriveHype: 8, // 합방 시작할 때 시청자 증가
   rejoinMin: 10, // 이 시간(분) 이상 떨어져 있다 다시 만나야 "등장" 반응
-  chatChance: 0.15, // 합방 중 평소 잡담 때 합방 채팅을 할 확률
+  chatChance: 0.06, // 합방 중 평소 잡담 때 합방 채팅을 할 확률 (여럿이 같이 다녀도 합방 얘기만 하지 않게, 2026-11-30)
   factCooldownMin: 6, // 같은 기록 얘기는 이 시간(분)에 한 번
 };
 
@@ -133,8 +133,8 @@ PlayerEvents.tick((e) => {
       let name = String(o.username);
       let away = !seenAt[name] || now - seenAt[name] > TV_COLLAB.rejoinMin * 60000;
       seenAt[name] = now;
-      // 여러 명이 같이 다닐 때 "합방이다!!"가 계속 나오지 않게 등장 반응은 3분에 한 번
-      if (away && now - (mem.coArriveChatAt || 0) > 180000) {
+      // 여러 명이 같이 다닐 때 "합방이다!!"가 계속 나오지 않게 등장 반응은 10분에 한 번
+      if (away && now - (mem.coArriveChatAt || 0) > 600000) {
         mem.coArriveChatAt = now;
         tvCoArrive(p, o);
       }
@@ -146,6 +146,7 @@ PlayerEvents.tick((e) => {
 
 global.TV_COLLAB_LINES = {
   arrive: ["{B} 등장 ㄷㄷ", "합방이다!!", "{B} ㅎㅇ", "오 {B} 왔다", "합방각 ㅋㅋ", "{B} 반가워요", "둘이 같이 하는 거임?"],
+  group: ["다들 모였네 ㅋㅋ", "단체 합방 ㄷㄷ", "사람 많다", "누가 제일 잘함?", "다 같이 하니까 재밌어 보임", "마을 생겼네 ㅋㅋ", "방장 묻히는 중 ㅋㅋ"],
   talk: ["둘이 케미 좋다", "{B}이랑 뭐 해요?", "합방 좋다", "{B} 방송도 켜요?", "둘이 싸우면 누가 이김?", "방장 {B} 따라다니는 중 ㅋㅋ", "둘이 역할 분담 ㄱㄱ",
     "{B} 오늘 폼 어때요?", "둘이 내기해요 ㅋㅋ", "{B}한테 훈수 받아요 ㅋㅋ", "{B} 채팅도 봐요?", "합방하니까 재밌네", "둘이 같이 하니까 든든하다", "{B} 지금 뭐 하는 거임?"],
 };
@@ -213,6 +214,17 @@ function tvCoFacts(player, partner) {
 function tvCollabChat(player) {
   let partner = tvCoPartner(player);
   if (!partner || Math.random() >= TV_COLLAB.chatChance) return false;
+  // 근처에 2명 이상이면 "둘이 ~" 대신 단체 대사
+  let crowd = 0;
+  try {
+    player.server.players.forEach((o) => {
+      if (o == player || String(o.level.dimension) != String(player.level.dimension)) return;
+      let dx = o.x - player.x, dz = o.z - player.z;
+      if (dx * dx + dz * dz < TV_COLLAB.range * TV_COLLAB.range) crowd++;
+    });
+  } catch (err) {
+    crowd = 1;
+  }
   let mem = tvMem(player);
   let now = tvNow();
   let last = mem.coFactAt || (mem.coFactAt = {});
@@ -229,7 +241,8 @@ function tvCollabChat(player) {
     if (Math.random() < 0.5) return false;
     // 합방 잡담은 15분 안에 같은 말 안 함
     let used = mem.coUsed || (mem.coUsed = {});
-    let pool = global.TV_COLLAB_LINES.talk.filter((l) => !used[l] || now - used[l] > 900000);
+    let src = crowd >= 2 ? global.TV_COLLAB_LINES.group : global.TV_COLLAB_LINES.talk;
+    let pool = src.filter((l) => !used[l] || now - used[l] > 900000);
     if (!pool.length) return false;
     let l = tvRand(pool);
     used[l] = now;
