@@ -2,7 +2,7 @@
 """매일 정해진 시각에 서버 끄기 (server-control/schedule.json의 stop, 일본 시간).
 
 systemd 타이머(valley-countdown.timer)가 끄기 10분 전에 실행한다.
-10분·5분·3분·1분 전에 게임 안에 알리고, 5초 전부터 5·4·3·2·1 카운트, 정각에 월드를 저장하고 서버와 인스턴스를 끈다.
+10분·5분·3분·1분 전에 게임 안에 알리고, 5초 전부터 5·4·3·2·1 카운트(모두 채팅창에만), 정각에 월드를 저장하고 서버와 인스턴스를 끈다.
 """
 import datetime
 import json
@@ -32,26 +32,16 @@ def label(sec):
     return f"{sec // 60}분" if sec >= 60 else f"{sec}초"
 
 
-def count(sec):
-    """5초 전부터: 화면 가운데 큰 숫자 + 짧은 효과음 (채팅은 안 씀)"""
-    console("title @a times 0 22 0")
-    console("title @a subtitle " + json.dumps({"text": "서버 종료까지", "color": "#AAAAAA"}, ensure_ascii=False))
-    console("title @a title " + json.dumps({"text": str(sec), "color": "#FF5555", "bold": True}, ensure_ascii=False))
-    console("execute as @a at @s run playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1")
+def say(text):
+    console("tellraw @a " + json.dumps([{"text": "[서버] ", "color": "#FF5555"}, {"text": text, "color": "#FFD54F", "bold": True}], ensure_ascii=False))
 
 
 def warn(sec, stop_text):
+    """채팅창에만 알림 (화면 글씨·효과음 없음, 2026-11-30 요청)"""
     if sec <= 5:
-        count(sec)
-        return
-    text = f"{label(sec)} 뒤 서버가 꺼져요 ({stop_text})"
-    console("tellraw @a " + json.dumps([{"text": "[서버] ", "color": "#FF5555"}, {"text": text, "color": "#FFD54F", "bold": True}], ensure_ascii=False))
-    if sec <= 60:
-        console("title @a times 5 50 10")
-        console("title @a subtitle " + json.dumps({"text": "월드는 자동으로 저장돼요", "color": "#AAAAAA"}, ensure_ascii=False))
-        console("title @a title " + json.dumps({"text": f"{label(sec)} 뒤 서버 종료", "color": "#FF5555"}, ensure_ascii=False))
+        say(str(sec))  # 5초 전부터 카운트: [서버] 5 … [서버] 1
     else:
-        console("title @a actionbar " + json.dumps({"text": text, "color": "#FFD54F"}, ensure_ascii=False))
+        say(f"{label(sec)} 뒤 서버가 꺼져요 ({stop_text})")
 
 
 def target_time(now, stop):
