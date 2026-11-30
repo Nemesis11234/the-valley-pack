@@ -2,7 +2,7 @@
 // The Valley 방송: 플레이 성향 별명
 //  - 플레이어마다 광질·농사·사냥·탐험·낚시 기록을 계속 쌓아서(서버를 껐다 켜도 유지) 가장 많이 한 걸로 별명을 붙임
 //    예) 낚시만 하면 "강태공", 광질만 하면 "두더지", 둘 다 많이 하면 "곡괭이 든 강태공"
-//  - 별명이 새로 생기거나 바뀌면 그 사람 방송 시청자들이 한 번 "이제부터 별명 OO임 ㅋㅋ" 하고 붙여줌
+//  - 별명이 생겨도 따로 알리지 않음. 시청자들이 어느샌가 그렇게 부르기 시작하는 식
 //  - 자연스럽게 쓰기 (보일 때마다 부르면 어색하니까):
 //      · 내 방송: 지금 하는 일이 별명과 맞을 때만, 20분에 한 번쯤 "역시 강태공 ㅋㅋ"
 //      · 다른 사람 방송: 별명이 생기고 5~20분 지나야 "소문이 퍼져서" 쓰기 시작, 그 뒤에도 등장·합방 대사의 30%만, 같은 사람은 15분에 한 번
@@ -41,7 +41,6 @@ const TV_STYLE_SIT = {
 };
 
 global.TV_STYLE_LINES = {
-  coined: ["이제부터 방장 별명 {N}임 ㅋㅋ", "방장 {N} 다 됐네 ㅋㅋ", "{N} 인정", "요즘 {L}만 하네 ㅋㅋ 이제 {N}", "별명 정함 {N}"],
   own: ["역시 {N} ㅋㅋ", "{N} 폼 미쳤다", "오늘도 {N}이네", "{N}답다 ㅋㅋ", "{N} 또 시작이네 ㅋㅋ"],
 };
 
@@ -108,14 +107,9 @@ function tvStyleUpdate(p) {
     st.spreadAt = now + (TV_STYLE.spreadMinMin + Math.random() * (TV_STYLE.spreadMaxMin - TV_STYLE.spreadMinMin)) * 60000;
   }
   tvStyleSave(p, st);
-  if (changed && typeof tvIsOn == "function" && tvIsOn(p)) {
-    let def = TV_STYLE_DEF[style];
-    let line = tvFill(tvRand(global.TV_STYLE_LINES.coined), { N: nick, L: def.label == "광부" ? "광질" : def.label == "농부" ? "농사" : def.label == "사냥꾼" ? "사냥" : def.label == "탐험가" ? "탐험" : "낚시" });
-    mem.styleOwnAt = tvNow(); // 별명 붙이자마자 "역시 OO" 하지 않게
-    let v = tvPickViewer(p);
-    mem.queue.push({ at: tvNow() + 1000, name: v.name, color: v.color, msg: line });
-    let w = tvPickViewer(p);
-    mem.queue.push({ at: tvNow() + 2500 + Math.random() * 2000, name: w.name, color: w.color, msg: tvRand(["ㅋㅋㅋ 찰떡", "ㅇㅈ", "별명 ㅋㅋㅋ", "ㄹㅇ 그거임", "인정 ㅋㅋ"]) });
+  if (changed) {
+    // 별명이 생겼다고 채팅으로 알리지 않음 (2026-11-30 요청). 바로 "역시 OO" 하지 않게 쿨타임만 시작
+    mem.styleOwnAt = tvNow();
     console.info(`[style] ${p.username} 별명: ${nick} (${JSON.stringify(st)})`);
   }
 }
