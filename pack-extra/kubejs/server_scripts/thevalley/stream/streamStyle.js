@@ -1,7 +1,7 @@
 // priority: 6
 // The Valley 방송: 플레이 성향 별명
 //  - 플레이어마다 광질·농사·사냥·탐험·낚시 기록을 계속 쌓아서(서버를 껐다 켜도 유지) 가장 많이 한 걸로 별명을 붙임
-//    예) 낚시만 하면 "강태공", 광질만 하면 "두더지", 둘 다 많이 하면 "곡괭이 든 강태공"
+//    예) 낚시를 많이 하면 "강태공", 광질을 많이 하면 "두더지" (섞은 별명은 칭호 같아서 안 씀)
 //  - 별명이 생겨도 따로 알리지 않음. 시청자들이 어느샌가 그렇게 부르기 시작하는 식
 //  - 자연스럽게 쓰기 (보일 때마다 부르면 어색하니까):
 //      · 내 방송: 지금 하는 일이 별명과 맞을 때만, 20분에 한 번쯤 "역시 강태공 ㅋㅋ"
@@ -11,24 +11,26 @@
 // 주의: 이 Rhino는 블록({ }) 안의 const를 오류로 처리함. let만.
 
 const TV_STYLE = {
-  minScore: 40, // 이 점수는 넘어야 별명이 생김
-  comboRatio: 0.7, // 2등이 1등의 이 비율 이상이면 두 성향을 섞은 별명
+  minScore: 60, // 이 점수는 넘어야 별명이 생김
+  switchRatio: 1.3, // 다른 성향이 지금 성향의 이 배수를 넘어야 별명이 바뀜
   recalcSec: 120, // 별명 다시 계산 주기
   spreadMinMin: 5, // 다른 시청자에게 퍼지는 데 걸리는 시간 (분, 최소~최대 랜덤)
   spreadMaxMin: 20,
   otherUseChance: 0.3, // 다른 사람 방송에서 이름 대신 별명을 부를 확률
   otherCooldownMin: 15, // 다른 사람 방송에서 같은 사람 별명은 이 시간에 한 번
-  ownCooldownMin: 20, // 내 방송에서 별명 부르기 간격
+  ownCooldownMin: 30, // 내 방송에서 별명 부르기 간격
   ownChance: 0.25, // 별명과 맞는 일을 할 때 평소 잡담 중 별명 대사를 할 확률
 };
 
+// 단계 점수는 며칠에 걸쳐 바뀌도록 넉넉히 (별명이 하루에도 몇 번씩 바뀌면 어색함)
 // 성향별 별명: 시청자들이 붙일 법한 인터넷 말투. 단계마다 후보 2개 중 사람마다 하나로 고정(이름으로 정함)
 const TV_STYLE_DEF = {
-  mine: { label: "광부", titles: [[40, ["광질러", "곡괭이 든 사람"]], [150, ["두더지", "광질 중독"]], [500, ["광산 노예", "곡괭이봇"]], [1500, ["지하 주민", "햇빛 알레르기"]]], combo: "곡괭이 든" },
-  farm: { label: "농부", titles: [[40, ["귀농러", "텃밭러"]], [150, ["밭갈이봇", "농사 중독"]], [500, ["순무 재벌", "농사 고인물"]], [1500, ["농사 폐인", "귀농 끝판왕"]]], combo: "농사짓는" },
-  hunt: { label: "사냥꾼", titles: [[40, ["칼질러", "싸움꾼"]], [150, ["학살자", "몹 사냥꾼"]], [500, ["전투광", "피에 굶주린 자"]], [1500, ["전투 민족", "몹 멸종시키는 사람"]]], combo: "칼 든" },
-  explore: { label: "탐험가", titles: [[40, ["마실러", "산책러"]], [150, ["역마살", "가출러"]], [500, ["유목민", "집 없는 사람"]], [1500, ["인간 내비", "길치 방랑자"]]], combo: "떠도는" },
-  fish: { label: "낚시꾼", titles: [[40, ["물멍러", "낚시러"]], [150, ["강태공", "낚시 중독"]], [500, ["낚시 폐인", "물고기 학살자"]], [1500, ["인간 어선", "바다의 아들"]]], combo: "낚싯대 든" },
+  // 다른 방송에선 "별명님"으로 불리고 뒤에 은/이/이랑이 붙으니 짧은 명사만. 문장형·칭호형(…한 자, …의 아들)은 안 씀
+  mine: { label: "광부", act: "또 땅 파네", titles: [[60, ["광질러", "광질 뉴비"]], [400, ["두더지", "광질 중독"]], [2000, ["광산 노예", "곡괭이봇"]], [6000, ["지하 주민", "광산 고인물"]]] },
+  farm: { label: "농부", act: "또 밭일", titles: [[60, ["귀농러", "텃밭러"]], [400, ["밭갈이봇", "농사 중독"]], [2000, ["순무 재벌", "농사 고인물"]], [6000, ["농사 폐인", "농사왕"]]] },
+  hunt: { label: "사냥꾼", act: "또 칼질", titles: [[60, ["칼질러", "싸움꾼"]], [400, ["몹 사냥꾼", "학살자"]], [2000, ["전투광", "사냥 중독"]], [6000, ["전투 민족", "사냥 고인물"]]] },
+  explore: { label: "탐험가", act: "또 어디 감", titles: [[60, ["마실러", "산책러"]], [400, ["역마살", "가출러"]], [2000, ["유목민", "방랑자"]], [6000, ["인간 내비", "탐험 고인물"]]] },
+  fish: { label: "낚시꾼", act: "또 낚시", titles: [[60, ["물멍러", "낚시러"]], [400, ["강태공", "낚시 중독"]], [2000, ["낚시 폐인", "어부"]], [6000, ["인간 어선", "낚시왕"]]] },
 };
 
 // 별명과 맞는 지금 상황 (streamSituation의 상황 키)
@@ -41,7 +43,8 @@ const TV_STYLE_SIT = {
 };
 
 global.TV_STYLE_LINES = {
-  own: ["역시 {N} ㅋㅋ", "{N} 폼 미쳤다", "오늘도 {N}이네", "{N}답다 ㅋㅋ", "{N} 또 시작이네 ㅋㅋ"],
+  // 받침 따라 조사가 바뀌는 자리({N}이네 등)는 피함
+  own: ["역시 {N} ㅋㅋ", "{N} 또 시작이네 ㅋㅋ", "{N}답다 ㅋㅋ", "{N} 본업 시작 ㅋㅋ", "{A} ㅋㅋ {N} 출근했네", "{A} ㅋㅋㅋ", "{A} ㅋㅋ 역시"],
 };
 
 function tvStyleGet(p) {
@@ -89,14 +92,13 @@ function tvStyleUpdate(p) {
   Object.keys(acc).forEach((k) => (st[k] = (Number(st[k]) || 0) + acc[k]));
   mem.styleAcc = {};
   let keys = Object.keys(TV_STYLE_DEF).sort((a, b) => (st[b] || 0) - (st[a] || 0));
-  let top = keys[0], second = keys[1];
+  let top = keys[0];
+  // 비슷하게 하는 성향 두 개 사이에서 별명이 왔다갔다 하지 않게: 지금 성향을 확실히(1.3배) 넘어야 바꿈
+  if (st.style && TV_STYLE_DEF[st.style] && top != st.style && (st[top] || 0) < (st[st.style] || 0) * TV_STYLE.switchRatio) top = st.style;
   let nick = "", style = "";
   if ((st[top] || 0) >= TV_STYLE.minScore) {
     style = top;
     nick = tvStyleTitle(top, st[top], p.username);
-    if ((st[second] || 0) >= TV_STYLE.minScore && st[second] >= st[top] * TV_STYLE.comboRatio) {
-      nick = `${TV_STYLE_DEF[second].combo} ${nick}`; // 예: "곡괭이 든 강태공"
-    }
   }
   let now = Date.now();
   let changed = nick && nick != st.nick;
@@ -139,7 +141,7 @@ function tvStyleChat(player) {
   if (!match) return false;
   mem.styleOwnAt = tvNow();
   let v = tvPickViewer(player);
-  mem.queue.push({ at: tvNow() + Math.random() * 2000, name: v.name, color: v.color, msg: tvFill(tvRand(global.TV_STYLE_LINES.own), { N: st.nick }) });
+  mem.queue.push({ at: tvNow() + Math.random() * 2000, name: v.name, color: v.color, msg: tvFill(tvRand(global.TV_STYLE_LINES.own), { N: st.nick, A: TV_STYLE_DEF[st.style].act }) });
   return true;
 }
 
