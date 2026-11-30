@@ -46,6 +46,11 @@ global.TV_CONFIG = {
   //   alpha 1.15 기준(평균 약 530원): 500원 이상 18%, 1,000원 이상 7.5%, 1만 원 이상 0.5%, 5만 원 이상 0.08%
   donationMin: 100,
   donationMax: 10000, // 최대 1만 원 (예전 10만 원은 한 번 터지면 초반 경제가 무너짐)
+  // 서버 경제에 맞춘 실제 최대 = econBase + (접속자 계좌 잔액 중간값 × econRatio), econMin~donationMax 사이
+  //  예) 중간값 3천 원 → 2,300원 / 2만 원 → 6,500원 / 4만 원 이상 → 1만 원 (2026-12-01 첫날 잔액 0~3.9만, 중간값 약 3천)
+  econBase: 1500,
+  econRatio: 0.25,
+  econMin: 1500,
   donationAlphaLow: 1.3,
   donationAlphaHigh: 1.15,
   // 이 금액 이상 후원은 AI가 상황에 맞는 후원 메시지를 씀 (AI 켜져 있을 때)
