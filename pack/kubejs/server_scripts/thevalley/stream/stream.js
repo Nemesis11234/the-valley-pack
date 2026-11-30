@@ -1959,6 +1959,42 @@ function tvOpenOverlayMenu(player) {
   return 1;
 }
 
+// ───────────── 자체 점검 (OP, 콘솔에서 "stream selftest") ─────────────
+// 플레이어 없이 확인할 수 있는 실제 게임 기능: 작물 다 자람 판정, 원목 주변 나뭇잎 판정, 이벤트 존재 여부
+// 스폰 위 하늘(Y 300 근처)에 잠깐 블록을 놓고 확인한 뒤 바로 지움
+function tvSelfTest(server) {
+  let lv = server.overworld();
+  let sp = lv.getSharedSpawnPos();
+  let x = sp.x, z = sp.z, y = 300;
+  let cmd = (c) => server.runCommandSilent(`execute in minecraft:overworld run ${c}`);
+  let out = [];
+  try {
+    cmd(`forceload add ${x} ${z}`);
+    cmd(`setblock ${x} ${y} ${z} minecraft:farmland`);
+    cmd(`setblock ${x} ${y + 1} ${z} minecraft:wheat[age=7]`);
+    cmd(`setblock ${x + 1} ${y} ${z} minecraft:farmland`);
+    cmd(`setblock ${x + 1} ${y + 1} ${z} minecraft:wheat[age=0]`);
+    cmd(`setblock ${x + 5} ${y} ${z} minecraft:oak_log`);
+    cmd(`setblock ${x + 5} ${y + 3} ${z} minecraft:oak_leaves[persistent=true]`);
+    cmd(`setblock ${x + 10} ${y} ${z} minecraft:oak_log`);
+    let ripe = lv.getBlock(x, y + 1, z), young = lv.getBlock(x + 1, y + 1, z);
+    let treeLog = lv.getBlock(x + 5, y, z), houseLog = lv.getBlock(x + 10, y, z);
+    out.push(`다 자란 밀=${String(ripe.id)} 판정 ${tvRipeCrop(ripe)} (기대 true)`);
+    out.push(`어린 밀=${String(young.id)} 판정 ${tvRipeCrop(young)} (기대 false)`);
+    out.push(`잎 있는 원목 판정 ${tvNaturalLog(treeLog)} (기대 true)`);
+    out.push(`잎 없는 원목 판정 ${tvNaturalLog(houseLog)} (기대 false)`);
+    let bs = ripe.blockState;
+    out.push(`isMaxAge 함수 있음: ${typeof bs.block.isMaxAge === "function"}`);
+    out.push(`EntityEvents.hurt 있음: ${!!EntityEvents.hurt}`);
+    out.push(`위치 키: ${tvPosKey(treeLog)}`);
+  } catch (err) {
+    out.push(`오류: ${err}`);
+  }
+  [[0, 1], [0, 0], [1, 1], [1, 0], [5, 0], [5, 3], [10, 0]].forEach((o) => cmd(`setblock ${x + o[0]} ${y + o[1]} ${z} minecraft:air`));
+  cmd(`forceload remove ${x} ${z}`);
+  out.forEach((l) => console.info(`[TheValley selftest] ${l}`));
+}
+
 // ───────────── 초기화 (OP) ─────────────
 // 구독자·화제성·미정산 후원금·누적 후원·첫 기록·트로피 기록·해골 광산 기록을 처음 상태로 (방송 켜짐/채팅창 설정은 유지)
 function tvResetPlayer(player) {
@@ -2009,6 +2045,14 @@ ServerEvents.commandRegistry((event) => {
           .then(Commands.literal(words.off).executes(run((p) => tvToggleRank(p, false))))
       )
       .then(Commands.literal("ai").requires((src) => src.hasPermission(2)).executes(run((p) => (global.tvAiStats ? global.tvAiStats(p) : 0))))
+      .then(
+        Commands.literal("selftest")
+          .requires((src) => src.hasPermission(2))
+          .executes((ctx) => {
+            tvSelfTest(ctx.source.server);
+            return 1;
+          })
+      )
       .then(
         Commands.literal(words.reset)
           .requires((src) => src.hasPermission(2))
