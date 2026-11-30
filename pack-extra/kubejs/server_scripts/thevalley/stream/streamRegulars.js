@@ -11,7 +11,7 @@ const TV_REG = {
   maxCount: 10, // 최대 단골 수
   chatShare: 0.35, // 시청자 채팅 중 단골이 치는 비율
   donateShare: 0.5, // 후원 중 단골이 하는 비율
-  bigDonorShare: 0.6, // 5천원 이상 후원 중 큰손(후원 1·2위 단골)이 하는 비율
+  bigDonorShare: 0.35, // 5천원 이상 후원 중 큰손(후원 상위 5명 단골, 지갑이 되는 사람)이 하는 비율
   newRegularMin: 5000, // 단골 아닌 시청자가 이 이상 후원하면 단골이 됨
   greetCount: [2, 4], // 방송 켤 때 인사하는 단골 수
   memoryMax: 15, // 기억해 두는 장면 수
@@ -33,7 +33,7 @@ global.TV_REG_TEMPLATES = {
     "{mem} 그거 진짜였냐",
   ],
   donate_regular: ["오늘도 응원해요", "단골 후원 ㅋㅋ", "오늘도 왔으니 후원", "출석 후원", "맨날 보는 중"],
-  new_regular: ["앞으로 자주 올게요", "팬 됐어요", "구독 박고 감", "오늘부터 1일"],
+  new_regular: ["앞으로 자주 올게요", "팬 됐어요", "팔로우 박고 감", "오늘부터 1일"],
 };
 
 function tvRegGet(player) {
@@ -94,19 +94,122 @@ function tvPickViewerRaw(player) {
 }
 
 // 후원할 시청자 뽑기
+// 시청자마다 지갑 크기가 다름 (2026-12-01: "새벽세시만 7천 원 넘게 후원함" → 큰 후원이 1·2위 단골에게 몰리던 문제)
+//  - 같은 시청자라도 방송(스트리머)마다 후원 성향이 다름 → 플레이어마다 큰손이 다른 사람
+//    (이름 두 개로 정한 고정 난수라 서버를 껐다 켜도 같은 사람이 계속 그 방송의 큰손)
+//  - 다른 플레이어 방송의 큰손(상위 5명)은 이 방송에선 큰 후원(3천 원 이상)을 안 함
+//  - 큰 후원은 같은 사람이 30분 안에 또 하지 않음
+function tvPairRand(a, b, salt) {
+  let w = String(a) + "|" + String(b) + "|" + (salt || "");
+  let abc = "abcdefghijklmnopqrstuvwxyz0123456789_|가나다라마바사아자차카타파하";
+  let h = 7;
+  for (let i = 0; i < w.length; i++) h = (h * 131 + abc.indexOf(w.substring(i, i + 1).toLowerCase()) + 3 + i) % 1000003;
+  return (h % 10007) / 10007;
+}
+function tvDonorFor(player, v) {
+  // 대부분 낮고 몇 명만 높게 (난수 두 개 곱)
+  return tvPairRand(tvName(player), v.name, "a") * tvPairRand(tvName(player), v.name, "b");
+}
+function tvWalletMax(player, v) {
+  let d = Math.max(0, Math.min(1, tvDonorFor(player, v)));
+  return Math.round(1000 + Math.pow(d, 1.3) * 9000); // 0.05 → 약 1,200원, 0.3 → 약 2,900원, 0.7 → 약 6,800원, 1 → 1만 원
+}
+// 지금 방송 중인 다른 플레이어들의 큰손 이름
+function tvOtherBigDonors(player) {
+  let out = {};
+  try {
+    player.server.players.forEach((o) => {
+      if (o.isFake() || String(o.username) == String(player.username) || !tvIsOn(o)) return;
+      tvRegBigDonors(o, 5).forEach((n) => (out[n] = 1));
+    });
+  } catch (err) {
+    // 무시
+  }
+  return out;
+}
+
 function tvPickDonor(player, amount) {
+  let mem = tvMem(player);
+  let now = tvNow();
+  let others = amount >= 3000 ? tvOtherBigDonors(player) : {};
+  let banned = (n) => typeof tvIsBanned == "function" && tvIsBanned(player, n);
+  let recentBig = (n) => amount >= 3000 && mem.bigDonors && mem.bigDonors[n] && now - mem.bigDonors[n] < 1800000;
+  let fits = (v) => v && !banned(v.name) && !recentBig(v.name) && !others[v.name] && tvWalletMax(player, v) >= amount;
+  let pick = null;
   if (amount >= 5000 && Math.random() < TV_REG.bigDonorShare) {
-    let big = tvRegBigDonors(player, 2).filter((n) => typeof tvIsBanned != "function" || !tvIsBanned(player, n));
-    if (big.length) return tvRegViewer(tvRand(big));
+    let big = tvRegBigDonors(player, 5).map((n) => tvRegViewer(n)).filter(fits);
+    if (big.length) pick = tvRand(big);
   }
-  let names = Object.keys(tvRegGet(player)).filter((n) => typeof tvIsBanned != "function" || !tvIsBanned(player, n));
-  if (names.length && Math.random() < TV_REG.donateShare) return tvRegViewer(tvRand(names));
-  // 후원 성향이 높은 시청자일수록 후원을 잘 함
-  for (let i = 0; i < 10; i++) {
+  if (!pick) {
+    let regs = Object.keys(tvRegGet(player)).map((n) => tvRegViewer(n)).filter(fits);
+    if (regs.length && Math.random() < TV_REG.donateShare) pick = tvRand(regs);
+  }
+  // 이 방송에서 후원 성향이 높은 시청자일수록 후원을 잘 함
+  for (let i = 0; i < 20 && !pick; i++) {
     let v = tvPickViewer(player);
-    if (Math.random() < 0.15 + (v.donor || 0) * 1.5) return v;
+    if (fits(v) && Math.random() < 0.15 + tvDonorFor(player, v) * 1.5) pick = v;
   }
-  return tvPickViewer(player);
+  // 그래도 없으면 명단에서 이 금액을 낼 수 있는 사람
+  if (!pick) {
+    let roster = global.TV_ROSTER || [];
+    let start = Math.floor(Math.random() * Math.max(1, roster.length));
+    for (let i = 0; i < roster.length && !pick; i++) {
+      let v = roster[(start + i) % roster.length];
+      if (fits(v)) pick = v;
+    }
+  }
+  if (!pick) pick = tvPickViewer(player);
+  if (amount >= 3000) {
+    let bd = mem.bigDonors || (mem.bigDonors = {});
+    bd[pick.name] = now;
+  }
+  return pick;
+}
+
+// ───────────── 외화 유출 ─────────────
+// 내 방송 단골이 다른 플레이어 방송에서 후원하면 내 채팅에 "다른 방(OO)에 「닉」 외화 유출" (가끔)
+const TV_LEAK = {
+  stealChance: 0.08, // 다른 사람이 방송 중일 때, 후원(3천 원 미만) 중 그 사람 단골이 와서 하는 비율
+  noticeChance: 0.5, // 단골이 다른 방에서 후원했을 때 내 채팅에 알림이 뜰 확률
+  gapMs: 1500000, // 한 방송에 알림은 25분에 한 번
+  minAmount: 500, // 이보다 작은 후원은 알림 안 함
+  lines: ["외화 유출 ㄷㄷ", "배신이다 ㅋㅋㅋ", "@{x} 여기도 좀 쏴줘요", "방장 서운하겠다 ㅋㅋ", "외화 유출 막아라", "{x}님 거기서 뭐 함 ㅋㅋ", "양다리 ㄷㄷ", "우리 방엔 언제 쏨 ㅋㅋ", "ㅋㅋㅋ 외화 유출"],
+};
+// 이번 후원을 다른 방송의 단골이 하게 할지 (하면 그 시청자, 아니면 null)
+function tvLeakStealDonor(player, amount) {
+  if (amount >= 3000 || Math.random() >= TV_LEAK.stealChance) return null;
+  let cands = [];
+  try {
+    player.server.players.forEach((o) => {
+      if (o.isFake() || String(o.username) == String(player.username) || !tvIsOn(o)) return;
+      Object.keys(tvRegGet(o)).forEach((n) => {
+        if (!tvRegGet(player)[n] && !(typeof tvIsBanned == "function" && tvIsBanned(player, n))) cands.push(n);
+      });
+    });
+  } catch (err) {
+    return null;
+  }
+  return cands.length ? tvRegViewer(tvRand(cands)) : null;
+}
+// 후원이 끝난 뒤: 그 시청자가 단골인 다른 방송에 알림
+function tvLeakNotify(player, viewerName, amount) {
+  try {
+    player.server.players.forEach((o) => {
+      if (o.isFake() || String(o.username) == String(player.username) || !tvIsOn(o)) return;
+      if (amount < TV_LEAK.minAmount || !tvRegGet(o)[viewerName]) return;
+      let om = tvMem(o);
+      if (tvNow() - (om.leakAt || 0) < TV_LEAK.gapMs || Math.random() >= TV_LEAK.noticeChance) return;
+      om.leakAt = tvNow();
+      tvPushChat(o, "[알림]", "#FF8A65", `다른 방(${tvName(player)})에 「${viewerName}」 외화 유출 ${tvFmt(amount)}원`, true);
+      for (let i = 0; i < 1 + Math.floor(Math.random() * 2); i++) {
+        let w = tvPickViewer(o);
+        if (w.name == viewerName) continue;
+        om.queue.push({ at: tvNow() + 1500 + Math.random() * 3500, name: w.name, color: w.color, msg: tvFill(tvRand(TV_LEAK.lines), { x: viewerName }) });
+      }
+    });
+  } catch (err) {
+    // 무시
+  }
 }
 
 // 후원 기록. 단골이면 누적, 아니면 큰 후원일 때 새 단골. 단골이면 true
