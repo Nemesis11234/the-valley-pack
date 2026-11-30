@@ -155,6 +155,7 @@ BlockEvents.broken((e) => {
   let p = e.player;
   if (!p || p.isFake()) return;
   let id = String(e.block.id);
+  if (typeof tvWasPlaced == "function" && tvWasPlaced(p, e.block)) return; // 내가 놓은 블록 철거는 안 셈
   let crop = false;
   try {
     crop = e.block.hasTag("minecraft:crops");
@@ -163,7 +164,7 @@ BlockEvents.broken((e) => {
   }
   if (id.indexOf("_ore") >= 0 || id == "minecraft:ancient_debris") tvStyleAdd(p, "mine", 1);
   else if (/stone|deepslate|cobble|tuff|andesite|diorite|granite/.test(id)) tvStyleAdd(p, "mine", 0.05);
-  else if (crop) tvStyleAdd(p, "farm", 0.5);
+  else if (crop && (typeof tvRipeCrop != "function" || tvRipeCrop(e.block))) tvStyleAdd(p, "farm", 0.5);
 });
 
 EntityEvents.death((e) => {

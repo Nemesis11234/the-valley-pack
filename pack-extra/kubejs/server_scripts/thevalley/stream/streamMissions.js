@@ -173,6 +173,7 @@ BlockEvents.broken((e) => {
   if (!p || p.isFake()) return;
   let m = tvMem(p).mission;
   if (!m) return;
+  if (typeof tvWasPlaced == "function" && tvWasPlaced(p, e.block)) return; // 내가 놓은 블록 다시 부순 건 안 셈
   let id = String(e.block.id);
   if (m.type == "ore" && (id.indexOf("_ore") >= 0 || id == "minecraft:ancient_debris")) tvMissionProgress(p, "ore", 1);
   if (m.type == "log") {
@@ -182,7 +183,7 @@ BlockEvents.broken((e) => {
     } catch (err) {
       log = false;
     }
-    if (log) tvMissionProgress(p, "log", 1);
+    if (log && (typeof tvNaturalLog != "function" || tvNaturalLog(e.block))) tvMissionProgress(p, "log", 1);
   }
   if (m.type == "harvest") {
     // 다 자란 작물만 (씨 심고 바로 부수기 방지)

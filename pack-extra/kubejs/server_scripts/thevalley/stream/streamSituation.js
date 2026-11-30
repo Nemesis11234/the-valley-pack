@@ -31,7 +31,7 @@ global.TV_SITUATION = {
   digging: ["삽질 ㅋㅋ", "땅 파서 뭐 해요", "흙 부자", "땅 고르는 중?", "삽질 장인", "흙 모아서 뭐 해요?", "평탄화 노가다 ㅋㅋ", "지형 공사 중"],
   planting: ["줄 맞춰 심어요", "이번엔 뭐 심음?", "물 주는 거 잊지 마셈", "농사 ㄱㄱ", "계절 맞는 거 맞죠?", "줄 삐뚤어졌는데 ㅋㅋ", "농사 적성 아님 ㅋㅋ", "밭 넓어졌다", "씨앗 몇 개 남았어요?", "다 자라면 장관이겠다", "씨앗 부자네", "밭 넓히는 중?", "물 주는 것도 잊지 마요", "다 심으면 몇 칸이에요?", "농사 각 잡았다", "줄 깔끔하게 심네", "이번 계절 뭐 잘 팔려요?", "심는 거 은근 힐링"],
   hold_rod: ["대물 가즈아", "낚시 타임", "이번엔 뭐 나올까", "타이밍 잘 봐요", "낚시 하러 가요?", "찌 잘 봐요"],
-  mining: ["광질 ASMR", "다이아 나와라", "곡괭이 리듬 좋다", "인벤 꽉 찰 듯", "광부 ㅋㅋ", "다이아 없는 광질 실화냐 ㅋㅋ", "캐도 캐도 돌 ㅋㅋ", "또 돌이네 ㅋㅋ", "철 하나만", "광맥 찾았다", "돌만 한 상자 나오겠다", "광산 노가다 시작", "석탄이라도 나와라", "곡괭이 아작나겠다", "또 돌 ㅋㅋ", "광질은 끝이 없다", "광산 브금 깔고 싶다", "철 좀 나와라", "석탄 많네", "곡괭이 소리 중독됨", "동굴 넓어지는 중", "돌 상자 하나 더 필요하겠다", "광맥 따라가요", "이 동굴 깊다", "광질하다 시간 순삭", "구리라도 줍자", "깊이 들어가는 중 ㄷㄷ"],
+  mining: ["광질 ASMR", "다이아 나와라", "곡괭이 리듬 좋다", "인벤 꽉 찰 듯", "광부 ㅋㅋ", "다이아 없는 광질 실화냐 ㅋㅋ", "캐도 캐도 돌 ㅋㅋ", "또 돌이네 ㅋㅋ", "철 하나만", "광맥 찾았다", "돌만 한 상자 나오겠다", "광산 노가다 시작", "석탄이라도 나와라", "곡괭이 열일 중", "또 돌 ㅋㅋ", "광질은 끝이 없다", "광산 브금 깔고 싶다", "철 좀 나와라", "석탄 많네", "곡괭이 소리 중독됨", "동굴 넓어지는 중", "돌 상자 하나 더 필요하겠다", "광맥 따라가요", "이 동굴 깊다", "광질하다 시간 순삭", "구리라도 줍자", "깊이 들어가는 중 ㄷㄷ"],
   building: ["뭐 짓는 거임?", "건축가 등판", "집 이쁘게 해주셈", "설계도 있는 거죠?", "벌써 감 좋은데", "이게 집이라고? ㅋㅋ", "건축 감각 실종", "두부집 ㄷㄷ", "뭐 만드는지 궁금하다", "오 모양 나온다", "블록 조합 괜찮네", "완성되면 보여줘요", "인테리어 기대된다", "이거 몇 시간 걸림?", "기초부터 하는 거 좋다", "벽 색 바꿔 봐요", "오 뭔가 생긴다", "건축 시간", "어떤 집 되려나", "블록 고르는 감각 좋네", "완성 기대된다", "지붕 어떻게 할 거예요?", "창문은 어디 내요?", "인테리어까지 해요?", "건축은 보는 맛이 있음", "조금씩 모양 나온다", "대칭 맞추는 중?", "기둥 넣으면 이쁠 듯"],
   fighting: ["전투 폼 미쳤다", "학살 중 ㅋㅋ", "싸움 잘하네", "칼질 ㄷㄷ", "칼질 미쳤냐", "싸움 각 잘 보네", "오 잘 피했다", "때리는 맛 있다"],
   fishing: ["또 낚았다", "낚시 잘 되네", "낚시왕 ㅋㅋ", "도감 채우자", "멸치만 낚네 ㅋㅋ", "물고기 많이 잡네", "오늘 낚시 운 좋다", "물멍 좋다", "또 같은 거 낚음 ㅋㅋ", "낚시 잘 되는 날이네", "찌 움직인다", "이번엔 큰 거 나와라", "낚시 힐링", "물고기 몇 마리째예요?", "도감 몇 개 남았어요?", "낚시 손맛", "오늘 회 파티각"],
@@ -49,7 +49,7 @@ global.TV_SITUATION = {
   chop_many: ["원목 {n}개째 ㄷㄷ", "벌써 {n}개 캤네", "이 정도면 목재상 차려도 됨", "인벤 원목으로 꽉 찼겠다", "이제 그만 캐도 될 듯 ㅋㅋ", "벌목 몇 분째임 ㅋㅋ", "나무 다 쓰지도 못할 듯", "목재 부자 등극", "나무 보면 그냥 못 지나치네", "근처 나무 거의 다 사라짐 ㅋㅋ"],
   chop_bare: ["맨손으로 나무 캐는 거 실화냐 ㅋㅋ", "도끼 없어요?", "도끼부터 만들어요 ㅋㅋ", "손 아프겠다", "도끼 쓰면 훨씬 빠름", "펀치로 벌목하는 거 오랜만에 봄", "주먹 벌목 ㄷㄷ", "도끼 어디다 두고 왔어요?"],
   chop_good_axe: ["도끼 좋은 거 쓰네", "도끼 성능 미쳤다", "순식간에 베네", "역시 장비가 중요함", "도끼 부럽다"],
-  chop_weak_axe: ["도끼 바꿀 때 됐다", "도끼 업그레이드 좀 해요", "그 도끼 곧 부러질 듯", "철 도끼라도 만들어요", "도끼가 너무 약함 ㅋㅋ"],
+  chop_weak_axe: ["도끼 바꿀 때 됐다", "도끼 업그레이드 좀 해요", "그 도끼로 하면 오래 걸림", "철 도끼라도 만들어요", "도끼가 너무 약함 ㅋㅋ"],
   chop_replant: ["묘목 심는 거 칭찬해", "다시 심는 거 좋다", "착한 벌목 ㅋㅋ", "나무 심는 방장 ㅇㅈ", "숲 관리 잘하네", "묘목 줄 맞춰 심어요", "이러면 계속 캘 수 있지"],
   chop_noreplant: ["묘목 안 심어요?", "다시 심어야 또 캐죠", "묘목 쌓이기만 하는 중 ㅋㅋ", "숲 사라지겠다 심어 줘요"],
   chop_night: ["밤에도 벌목 ㅋㅋ", "야간 벌목 열정 ㄷㄷ", "어두운데 잘 보여요?", "밤새 나무만 캘 기세"],
@@ -57,7 +57,7 @@ global.TV_SITUATION = {
   mine_ore: ["{block} 나왔다!", "오 {block}", "{block} 다 캐요", "{block} 주변도 파 봐요", "{block} 좋다", "{block} 얼마나 나와요?", "{block} 몇 개째예요?", "{block} 맛집이네"],
   mine_block: ["{block}만 계속 나오네", "{block} 부자 ㅋㅋ", "{block} 어디다 써요?", "{block} 상자 하나 꽉 차겠다"],
   mine_deep: ["엄청 깊이 내려왔다", "여기 심층암이네", "깊은 데라 좋은 거 나올 듯", "올라갈 길 기억해요?", "이 깊이면 다이아 각"],
-  mine_many: ["벌써 {n}개 캤네", "광질 폼 미쳤다", "곡괭이 닳겠다", "인벤 정리 한번 해요", "이 정도면 광부 고인물"],
+  mine_many: ["벌써 {n}개 캤네", "광질 폼 미쳤다", "곡괭이 쉴 틈이 없네", "인벤 정리 한번 해요", "이 정도면 광부 고인물"],
   mine_bare: ["곡괭이 없이 캐요?", "곡괭이부터 만들어요 ㅋㅋ", "손으로 돌 캐는 거 아님?", "도구 바꿔요 느림"],
   mine_good_pick: ["곡괭이 좋네", "캐는 속도 미쳤다", "역시 좋은 곡괭이"],
   harvest_crop: ["{crop} 풍년이다", "{crop} 많이 나왔네", "{crop} 얼마에 팔려요?", "{crop} 요리하면 맛있겠다", "{crop} 품질 좋은 거 나왔어요?", "{crop} 밭 크다", "{crop} 철이구나", "{crop} 다 팔면 부자", "{crop} 좀 남겨 둬요", "{crop} 보니까 배고프다"],
@@ -70,6 +70,10 @@ global.TV_SITUATION = {
   build_night: ["밤에도 건축 ㅋㅋ", "야간 공사 중", "어두워서 블록 잘 보여요?"],
   plant_crop: ["{crop} 심는구나", "{crop} 이번 계절에 돼요?", "{crop} 잘 자랐으면", "{crop} 밭 만드는 거 좋다", "{crop} 다 자라면 대박"],
   night_work: ["밤에도 열일", "야근 수당 줘야 함 ㅋㅋ", "밤에 일하는 거 집중 잘 됨?", "하루가 짧다", "밤새 일할 기세 ㄷㄷ", "밤샘 노가다"],
+  tool_low: ["{tool} 내구도 얼마 안 남았어요", "{tool} 곧 부서지겠다", "{tool} 수리 한번 해요", "{tool} 너덜너덜함 ㅋㅋ", "내구도 바 빨개졌어요", "{tool} 부서지기 전에 바꿔요", "{tool} 곧 터짐 ㄷㄷ"],
+  footing: ["다리 놓는 중?", "블록 깔면서 가네", "기둥 타기 ㅋㅋ", "떨어지지 마요 ㅋㅋ", "발밑 조심", "쌓아 올리는 거 무섭다", "그 블록 나중에 치워요 ㅋㅋ", "길 만드는 중이에요?", "높이 올라가네", "아래 보면 무서울 듯"],
+  demolish: ["부수는 거예요?", "다시 짓는 중?", "리모델링 각", "마음에 안 들었나 ㅋㅋ", "철거 작업 ㄷㄷ", "잘못 놨구나 ㅋㅋ", "{block} 다 뜯네", "뜯고 다시 짓는 거 국룰", "공사 다시 시작", "설계 변경 들어감 ㅋㅋ"],
+  unripe: ["아직 덜 자랐는데요?", "그거 덜 익었어요 ㅋㅋ", "좀 더 기다리지", "덜 자란 거 뽑으면 손해임", "아까비 ㅋㅋ", "다 자랄 때까지 참아요", "밭 갈아엎는 중?"],
 };
 
 // 채팅 따라 치기: 누가 웃거나 놀라면 다른 사람도 따라 침 (진짜 채팅창처럼)
@@ -233,9 +237,13 @@ function tvSituations(player) {
   // 손에 든 것
   let held = tvSitSafe(() => {
     let st = player.mainHandItem;
-    if (st.isEmpty()) return { id: "", name: "" };
-    return { id: String(st.id), name: tvStackName(st) };
+    if (st.isEmpty()) return { id: "", name: "", wear: 0 };
+    // 내구도: 실제로 거의 닳았을 때만 "곧 부서짐" 얘기 (도구는 내구도가 다 닳아야 부서짐)
+    let max = Number(tvG(st, "maxDamage", "getMaxDamage")) || 0;
+    let dmg = Number(tvG(st, "damageValue", "getDamageValue")) || 0;
+    return { id: String(st.id), name: tvStackName(st), wear: max > 0 ? dmg / max : 0 };
   }, null);
+  if (held && held.wear >= 0.88 && /axe|pickaxe|shovel|hoe|sword|rod|shears|bow/.test(held.id)) add("tool_low", 2, { tool: /[가-힣]/.test(held.name) ? held.name : "도구" });
   if (held && /fishing_rod/.test(held.id)) add("hold_rod", 1); // 손에 든 걸 읽어 주는 채팅은 안 함 (낚싯대만)
 
   // 최근 1분 반 동안 한 일
@@ -244,7 +252,7 @@ function tvSituations(player) {
     tvRecentPrune(r, tvNow());
     return r;
   }, {});
-  let sum = { mine: 0, chop: 0, harvest: 0, dig: 0, place: 0, plant: 0, kill: 0, fish: 0 };
+  let sum = { mine: 0, chop: 0, harvest: 0, dig: 0, place: 0, plant: 0, kill: 0, fish: 0, footing: 0, demolish: 0, unripe: 0 };
   Object.keys(acts).forEach((k) => {
     let n = Number(acts[k].n) || 0;
     if (k.indexOf("캔 블록") == 0) sum.mine += n;
@@ -255,6 +263,9 @@ function tvSituations(player) {
     else if (k.indexOf("심은 작물") == 0) sum.plant += n;
     else if (k.indexOf("처치") == 0) sum.kill += n;
     else if (k.indexOf("낚음") == 0) sum.fish += n;
+    else if (k.indexOf("발판") == 0) sum.footing += n;
+    else if (k.indexOf("철거") == 0) sum.demolish += n;
+    else if (k.indexOf("덜 자란 작물") == 0) sum.unripe += n;
   });
   // 최근에 가장 많이 다룬 것의 한국어 이름 (한국어 이름을 모르면 null)
   let topOf = (prefix) => {
@@ -325,6 +336,9 @@ function tvSituations(player) {
     if (crop && !/묘목/.test(crop)) add("plant_crop", 2, { crop: crop });
   }
   if (night && (sum.chop + sum.mine + sum.harvest + sum.place + sum.plant) >= 6) add("night_work", 1.5);
+  if (sum.footing >= 5) add("footing", 2.5); // 기둥 타기·다리 놓기
+  if (sum.demolish >= 6) add("demolish", 3, { block: topOf("철거") || "블록" });
+  if (sum.unripe >= 3) add("unripe", 4);
   if (sum.kill >= 4) add("fighting", 3, { n: sum.kill });
   if (sum.fish >= 1) add("fishing", 3);
 
@@ -358,6 +372,7 @@ function tvSituationChat(player, count, spreadSec) {
     // 계절·바이옴 얘기는 20분에 한 번만, 나머지는 1분 안에 쓴 상황이면 덜 나오게
     let slow = /^(spring|summer|autumn|winter|biome_|morning|dawn)$|^biome_/.test(s.k);
     if (slow && mem.sitLast[s.k] && nowMs - mem.sitLast[s.k] < 1200000) s.w = 0;
+    else if (s.k == "tool_low" && mem.sitLast[s.k] && nowMs - mem.sitLast[s.k] < 240000) s.w = 0; // 내구도 얘기는 4분에 한 번
     else if (mem.sitLast[s.k] && nowMs - mem.sitLast[s.k] < 60000) s.w *= 0.25;
   });
   sits = sits.filter((s) => s.w > 0);
