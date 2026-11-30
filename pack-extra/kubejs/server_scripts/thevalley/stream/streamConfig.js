@@ -35,20 +35,21 @@ global.TV_CONFIG = {
   // 계좌에서 먼저 빼고, 모자란 만큼만 미정산금에서 뺌 (streamFeeHook.js)
 
   // 랜덤 후원 횟수: 1초마다 확률로 뽑아서 실제 횟수는 매번 달라짐.
-  //   분당 평균 = min(max, base + 시청자 / perViewers) → 10명 약 시간당 6번, 100명 9번, 1,000명 36번, 1,800명 이상 60번
-  donationRateBase: 0.1,
-  donationRatePerViewers: 2000,
-  donationRateMax: 1.0,
+  //   분당 평균 = min(max, base + 시청자 / perViewers) → 10명 약 시간당 3번, 100명 4.5번, 1,000명 18번, 1,800명 이상 30번
+  //   (2026-11-30 경제 조정: 방송 수입이 농사보다 커지지 않게 예전의 절반으로)
+  donationRateBase: 0.05,
+  donationRatePerViewers: 4000,
+  donationRateMax: 0.5,
   // 후원 금액: 100원 ~ donationMax 사이에서 랜덤 (100원 단위). 큰 금액일수록 드묾 (파레토 분포).
   //   alpha가 클수록 큰 금액이 더 드묾. 시청자 적을 때 alphaLow ↔ 1,000명 이상 alphaHigh
   //   alpha 1.3 기준(평균 약 390원): 500원 이상 14%, 1,000원 이상 5%, 1만 원 이상 0.24%, 5만 원 이상 0.03%
   //   alpha 1.15 기준(평균 약 530원): 500원 이상 18%, 1,000원 이상 7.5%, 1만 원 이상 0.5%, 5만 원 이상 0.08%
   donationMin: 100,
-  donationMax: 100000,
+  donationMax: 10000, // 최대 1만 원 (예전 10만 원은 한 번 터지면 초반 경제가 무너짐)
   donationAlphaLow: 1.3,
   donationAlphaHigh: 1.15,
   // 이 금액 이상 후원은 AI가 상황에 맞는 후원 메시지를 씀 (AI 켜져 있을 때)
-  aiDonationMin: 5000,
+  aiDonationMin: 3000,
   // 큰 장면 축하 후원: 이 화제성 이상일 때만, 확률은 최대 이 값
   eventDonationMinHype: 25,
   eventDonationMaxChance: 0.5,

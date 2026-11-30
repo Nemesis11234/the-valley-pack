@@ -11,7 +11,7 @@ const TV_REG = {
   maxCount: 10, // 최대 단골 수
   chatShare: 0.35, // 시청자 채팅 중 단골이 치는 비율
   donateShare: 0.5, // 후원 중 단골이 하는 비율
-  bigDonorShare: 0.6, // 1만원 이상 후원 중 큰손(후원 1·2위 단골)이 하는 비율
+  bigDonorShare: 0.6, // 5천원 이상 후원 중 큰손(후원 1·2위 단골)이 하는 비율
   newRegularMin: 5000, // 단골 아닌 시청자가 이 이상 후원하면 단골이 됨
   greetCount: [2, 4], // 방송 켤 때 인사하는 단골 수
   memoryMax: 15, // 기억해 두는 장면 수
@@ -86,7 +86,7 @@ function tvPickViewer(player) {
 
 // 후원할 시청자 뽑기
 function tvPickDonor(player, amount) {
-  if (amount >= 10000 && Math.random() < TV_REG.bigDonorShare) {
+  if (amount >= 5000 && Math.random() < TV_REG.bigDonorShare) {
     let big = tvRegBigDonors(player, 2);
     if (big.length) return tvRegViewer(tvRand(big));
   }

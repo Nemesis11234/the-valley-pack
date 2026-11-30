@@ -494,7 +494,7 @@ function tvDonate(player, opt) {
   } else if (opt && opt.reason) {
     message = tvFill(tvRand(dm.event), { item: opt.reason, p: tvName(player) });
   } else {
-    let pool = amount >= 10000 ? dm.huge : amount >= 2000 ? dm.big : amount >= 500 ? dm.mid : dm.small;
+    let pool = amount >= 5000 ? dm.huge : amount >= 2000 ? dm.big : amount >= 500 ? dm.mid : dm.small;
     if (regular && Math.random() < 0.3) pool = global.TV_REG_TEMPLATES.donate_regular;
     message = tvFill(tvRand(pool), { p: tvName(player) });
   }
@@ -533,7 +533,7 @@ function tvShowDonation(player, viewer, amount, message, troll, extraLines) {
   player.server.runCommandSilent(
     `execute as ${tvName(player)} at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.6 ${troll ? 0.6 : 1.4}`
   );
-  if (amount >= 10000) {
+  if (amount >= 5000) {
     player.server.runCommandSilent(
       global.getEmbersTextAPICommand(
         tvName(player),
@@ -544,7 +544,7 @@ function tvShowDonation(player, viewer, amount, message, troll, extraLines) {
     );
   }
   // 후원 금액에 맞는 반응 (100원에 "큰손 등장"은 어색)
-  let thanks = amount < 1000 ? "donation_small" : amount >= 10000 ? "donation_big" : "donation_thanks";
+  let thanks = amount < 1000 ? "donation_small" : amount >= 5000 ? "donation_big" : "donation_thanks";
   if (Math.random() < (amount < 1000 ? 0.25 : 0.5)) tvViewerChat(player, troll ? "troll" : thanks, {}, 1, 4);
 }
 
