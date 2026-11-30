@@ -193,6 +193,27 @@ def apply_whitelist():
         log("화이트리스트 끔: 누구나 접속 가능")
 
 
+def apply_server_properties():
+    """server-control/server-properties.json의 값을 server.properties에 덮어씀 (예: {"max-players": 20})."""
+    src = f"{REPO}/server-control/server-properties.json"
+    props = f"{SERVER}/server.properties"
+    if not os.path.exists(src) or not os.path.exists(props):
+        return
+    want = {k: str(v).lower() if isinstance(v, bool) else str(v) for k, v in json.load(open(src, encoding="utf-8")).items() if not k.startswith("_")}
+    lines = open(props, encoding="utf-8").read().splitlines()
+    seen = set()
+    out = []
+    for line in lines:
+        k = line.split("=", 1)[0]
+        if k in want:
+            line = f"{k}={want[k]}"
+            seen.add(k)
+        out.append(line)
+    out += [f"{k}={v}" for k, v in want.items() if k not in seen]
+    open(props, "w", encoding="utf-8").write("\n".join(out) + "\n")
+    log("서버 설정 적용: " + ", ".join(f"{k}={v}" for k, v in want.items()))
+
+
 def build_ko_names():
     """방송 채팅용 한국어 이름표 (모드가 바뀌었을 때만 다시 만듦)."""
     out = f"{SERVER}/thevalley_ai/ko_names.json"
@@ -322,6 +343,7 @@ def main():
         log(f"정리 실패 (계속 진행): {e}")
     apply_ai_limits()
     apply_whitelist()
+    apply_server_properties()
     try:
         install_countdown()
     except Exception as e:  # noqa: BLE001

@@ -1,0 +1,4 @@
+{
+  "_설명": "서버 시작 때 server.properties에 덮어쓰는 값",
+  "max-players": 20
+}
