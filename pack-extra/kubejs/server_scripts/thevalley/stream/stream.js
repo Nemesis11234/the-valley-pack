@@ -994,6 +994,7 @@ function tvSecond(player) {
           }
         }
       }
+      if (typeof tvIsBanned == "function" && String(q.name).indexOf("[") != 0 && tvIsBanned(player, q.name)) return; // 밴 당한 시청자 말은 버림
       spoke[q.name] = now;
       tvPushChat(player, q.name, q.color, String(q.name).indexOf("[") == 0 ? q.msg : tvQuirk(q.name, q.msg));
     });

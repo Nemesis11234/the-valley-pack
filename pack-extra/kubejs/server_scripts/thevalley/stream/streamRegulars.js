@@ -75,6 +75,15 @@ function tvRegBigDonors(player, n) {
 
 // 채팅할 시청자 뽑기 (단골 우선)
 function tvPickViewer(player) {
+  // 밴한 시청자는 다시 안 나옴 (streamBan.js)
+  for (let i = 0; i < 8; i++) {
+    let v = tvPickViewerRaw(player);
+    if (typeof tvIsBanned != "function" || !tvIsBanned(player, v.name)) return v;
+  }
+  return tvPickViewerRaw(player);
+}
+
+function tvPickViewerRaw(player) {
   // 단골 비율은 방송이 커질수록 줄어듦 (사람이 많아지면 단골 채팅이 묻힘)
   let t = typeof tvCrowdTier === "function" ? tvCrowdTier(player) : 0;
   if (Math.random() < TV_REG.chatShare * [1, 0.7, 0.45, 0.3][t]) {
@@ -87,10 +96,10 @@ function tvPickViewer(player) {
 // 후원할 시청자 뽑기
 function tvPickDonor(player, amount) {
   if (amount >= 5000 && Math.random() < TV_REG.bigDonorShare) {
-    let big = tvRegBigDonors(player, 2);
+    let big = tvRegBigDonors(player, 2).filter((n) => typeof tvIsBanned != "function" || !tvIsBanned(player, n));
     if (big.length) return tvRegViewer(tvRand(big));
   }
-  let names = Object.keys(tvRegGet(player));
+  let names = Object.keys(tvRegGet(player)).filter((n) => typeof tvIsBanned != "function" || !tvIsBanned(player, n));
   if (names.length && Math.random() < TV_REG.donateShare) return tvRegViewer(tvRand(names));
   // 후원 성향이 높은 시청자일수록 후원을 잘 함
   for (let i = 0; i < 10; i++) {
