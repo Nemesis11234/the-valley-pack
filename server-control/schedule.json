@@ -3,5 +3,5 @@
   "enabled": false,
   "start": "18:00",
   "stop": "24:00",
-  "warnSeconds": [600, 300, 180, 60, 30, 10]
+  "warnSeconds": [600, 300, 180, 60, 5, 4, 3, 2, 1]
 }

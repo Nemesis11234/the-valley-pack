@@ -7,9 +7,10 @@
 
 const TV_COLLAB = {
   range: 40, // 이 거리(블록) 안에 있으면 합방
+  seeRange: 32, // 등장 반응: 이 거리 안에서 화면에 보일 때만
   arriveHype: 8, // 합방 시작할 때 시청자 증가
   rejoinMin: 10, // 이 시간(분) 이상 떨어져 있다 다시 만나야 "등장" 반응
-  chatChance: 0.15, // 합방 중 평소 잡담 때 합방 채팅을 할 확률
+  chatChance: 0.06, // 합방 중 평소 잡담 때 합방 채팅을 할 확률 (여럿이 같이 다녀도 합방 얘기만 하지 않게, 2026-11-30)
   factCooldownMin: 6, // 같은 기록 얘기는 이 시간(분)에 한 번
 };
 
@@ -38,6 +39,7 @@ function tvCoPartner(player) {
     player.server.players.forEach((o) => {
       if (o == player || String(o.username) == String(player.username)) return;
       if (o.isFake && o.isFake()) return;
+      if (typeof tvIsSpectator == "function" && tvIsSpectator(o)) return; // 관전 중인 사람은 합방 상대 아님
       if (String(o.level.dimension) != String(player.level.dimension)) return;
       let dx = o.x - player.x, dy = o.y - player.y, dz = o.z - player.z;
       let d = dx * dx + dy * dy + dz * dz;
@@ -118,20 +120,35 @@ PlayerEvents.tick((e) => {
     if (depth > s.skull) s.skull = depth;
   }
   if (typeof tvIsOn != "function" || !tvIsOn(p)) return;
-  let partner = tvCoPartner(p);
+  if (tvIsSpectator(p)) return;
   let mem = tvMem(p);
   let now = tvNow();
-  if (partner) {
-    let name = String(partner.username);
-    let away = !mem.coLastSeen || mem.coLastName != name || now - mem.coLastSeen > TV_COLLAB.rejoinMin * 60000;
-    mem.coLastSeen = now;
-    mem.coLastName = name;
-    if (away) tvCoArrive(p, partner);
+  // 화면에 실제로 보이는 사람만 "등장" 반응 (벽 너머·뒤쪽에 있는데 "OO님 왔다"는 어색, 2026-11-30 실제 방송)
+  let seenAt = mem.coSeenAt || (mem.coSeenAt = {});
+  try {
+    p.server.players.forEach((o) => {
+      if (o == p || String(o.username) == String(p.username) || o.isFake() || tvIsSpectator(o)) return;
+      if (String(o.level.dimension) != String(p.level.dimension)) return;
+      let dx = o.x - p.x, dy = o.y - p.y, dz = o.z - p.z;
+      if (dx * dx + dy * dy + dz * dz > TV_COLLAB.seeRange * TV_COLLAB.seeRange) return;
+      if (typeof tvSeen == "function" && !tvSeen(p, o)) return;
+      let name = String(o.username);
+      let away = !seenAt[name] || now - seenAt[name] > TV_COLLAB.rejoinMin * 60000;
+      seenAt[name] = now;
+      // 여러 명이 같이 다닐 때 "합방이다!!"가 계속 나오지 않게 등장 반응은 10분에 한 번
+      if (away && now - (mem.coArriveChatAt || 0) > 600000) {
+        mem.coArriveChatAt = now;
+        tvCoArrive(p, o);
+      }
+    });
+  } catch (err) {
+    // 다른 플레이어 확인 실패해도 방송은 계속
   }
 });
 
 global.TV_COLLAB_LINES = {
   arrive: ["{B} 등장 ㄷㄷ", "합방이다!!", "{B} ㅎㅇ", "오 {B} 왔다", "합방각 ㅋㅋ", "{B} 반가워요", "둘이 같이 하는 거임?"],
+  group: ["다들 모였네 ㅋㅋ", "단체 합방 ㄷㄷ", "사람 많다", "누가 제일 잘함?", "다 같이 하니까 재밌어 보임", "마을 생겼네 ㅋㅋ", "방장 묻히는 중 ㅋㅋ"],
   talk: ["둘이 케미 좋다", "{B}이랑 뭐 해요?", "합방 좋다", "{B} 방송도 켜요?", "둘이 싸우면 누가 이김?", "방장 {B} 따라다니는 중 ㅋㅋ", "둘이 역할 분담 ㄱㄱ",
     "{B} 오늘 폼 어때요?", "둘이 내기해요 ㅋㅋ", "{B}한테 훈수 받아요 ㅋㅋ", "{B} 채팅도 봐요?", "합방하니까 재밌네", "둘이 같이 하니까 든든하다", "{B} 지금 뭐 하는 거임?"],
 };
@@ -167,7 +184,7 @@ function tvCoArrive(player, partner) {
     mem.coArriveAt = tvNow();
     tvChange(player, TV_COLLAB.arriveHype, 0, `${tvName(partner)}님과 합방`);
   }
-  let B = tvCoCall(partner);
+  let B = (typeof tvStyleCallFor == "function" && tvStyleCallFor(player, partner)) || tvCoCall(partner); // 소문난 별명이 있으면 가끔 별명으로
   let lines = global.TV_COLLAB_LINES.arrive;
   let n = 2 + tvCrowdTier(player);
   let used = {};
@@ -199,11 +216,22 @@ function tvCoFacts(player, partner) {
 function tvCollabChat(player) {
   let partner = tvCoPartner(player);
   if (!partner || Math.random() >= TV_COLLAB.chatChance) return false;
+  // 근처에 2명 이상이면 "둘이 ~" 대신 단체 대사
+  let crowd = 0;
+  try {
+    player.server.players.forEach((o) => {
+      if (o == player || tvIsSpectator(o) || String(o.level.dimension) != String(player.level.dimension)) return;
+      let dx = o.x - player.x, dz = o.z - player.z;
+      if (dx * dx + dz * dz < TV_COLLAB.range * TV_COLLAB.range) crowd++;
+    });
+  } catch (err) {
+    crowd = 1;
+  }
   let mem = tvMem(player);
   let now = tvNow();
   let last = mem.coFactAt || (mem.coFactAt = {});
   let facts = tvCoFacts(player, partner).filter((f) => !last[f.k] || now - last[f.k] > (f.k == "money" ? 20 : TV_COLLAB.factCooldownMin) * 60000);
-  let B = tvCoCall(partner);
+  let B = (typeof tvStyleCallFor == "function" && tvStyleCallFor(player, partner)) || tvCoCall(partner); // 소문난 별명이 있으면 가끔 별명으로
   let line;
   if (facts.length && Math.random() < 0.75) {
     let f = tvRand(facts);
@@ -215,7 +243,8 @@ function tvCollabChat(player) {
     if (Math.random() < 0.5) return false;
     // 합방 잡담은 15분 안에 같은 말 안 함
     let used = mem.coUsed || (mem.coUsed = {});
-    let pool = global.TV_COLLAB_LINES.talk.filter((l) => !used[l] || now - used[l] > 900000);
+    let src = crowd >= 2 ? global.TV_COLLAB_LINES.group : global.TV_COLLAB_LINES.talk;
+    let pool = src.filter((l) => !used[l] || now - used[l] > 900000);
     if (!pool.length) return false;
     let l = tvRand(pool);
     used[l] = now;
@@ -237,5 +266,7 @@ function tvCollabAiContext(player) {
   if (!partner) return "";
   let a = tvCoStat(player), b = tvCoStat(partner);
   let f = (k) => `${a[k]}/${b[k]}`;
-  return `합방 중: ${tvName(partner)} (시청자는 "${tvCoCall(partner)}"이라고 부름). 오늘 기록 방장/${tvName(partner)}: 사망 ${f("deaths")}, 낚시 ${f("fish")}, 수확 ${f("crops")}, 광석 ${f("ores")}, 벌목 ${f("logs")}, 사냥 ${f("kills")}, 해골광산 ${f("skull")}구간. 놀릴 땐 이 기록만 근거로.`;
+  let pst = typeof tvStyleGet == "function" ? tvStyleGet(partner) : null;
+  let pnick = pst && pst.nick && Date.now() >= (pst.spreadAt || 0) ? ` 별명은 "${pst.nick}"(가끔만 부름).` : "";
+  return `합방 중: ${tvName(partner)} (시청자는 "${tvCoCall(partner)}"이라고 부름).${pnick} 오늘 기록 방장/${tvName(partner)}: 사망 ${f("deaths")}, 낚시 ${f("fish")}, 수확 ${f("crops")}, 광석 ${f("ores")}, 벌목 ${f("logs")}, 사냥 ${f("kills")}, 해골광산 ${f("skull")}구간. 놀릴 땐 이 기록만 근거로.`;
 }

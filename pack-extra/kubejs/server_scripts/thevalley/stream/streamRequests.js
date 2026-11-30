@@ -53,6 +53,8 @@ function tvAskWave(player, base) {
 // 스트리머 채팅이 부탁이면 처리하고 true
 function tvStreamerAsk(player, msg) {
   let m = msg.replace(/\s+/g, " ");
+  // 시청자 밴: "밴 닉네임", "강퇴 닉네임", "언밴 닉네임" (streamBan.js)
+  if (typeof tvBanCommand == "function" && tvBanCommand(player, m)) return true;
   let mem = tvMem(player);
   let now = tvNow();
   let ai = (type, outcome) => global.tvAiRequest && global.tvAiRequest(player, "chat", msg, { request: type, outcome: outcome });

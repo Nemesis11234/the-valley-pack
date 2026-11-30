@@ -494,7 +494,7 @@ function tvDonate(player, opt) {
   } else if (opt && opt.reason) {
     message = tvFill(tvRand(dm.event), { item: opt.reason, p: tvName(player) });
   } else {
-    let pool = amount >= 10000 ? dm.huge : amount >= 2000 ? dm.big : amount >= 500 ? dm.mid : dm.small;
+    let pool = amount >= 5000 ? dm.huge : amount >= 2000 ? dm.big : amount >= 500 ? dm.mid : dm.small;
     if (regular && Math.random() < 0.3) pool = global.TV_REG_TEMPLATES.donate_regular;
     message = tvFill(tvRand(pool), { p: tvName(player) });
   }
@@ -533,7 +533,7 @@ function tvShowDonation(player, viewer, amount, message, troll, extraLines) {
   player.server.runCommandSilent(
     `execute as ${tvName(player)} at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.6 ${troll ? 0.6 : 1.4}`
   );
-  if (amount >= 10000) {
+  if (amount >= 5000) {
     player.server.runCommandSilent(
       global.getEmbersTextAPICommand(
         tvName(player),
@@ -544,7 +544,7 @@ function tvShowDonation(player, viewer, amount, message, troll, extraLines) {
     );
   }
   // 후원 금액에 맞는 반응 (100원에 "큰손 등장"은 어색)
-  let thanks = amount < 1000 ? "donation_small" : amount >= 10000 ? "donation_big" : "donation_thanks";
+  let thanks = amount < 1000 ? "donation_small" : amount >= 5000 ? "donation_big" : "donation_thanks";
   if (Math.random() < (amount < 1000 ? 0.25 : 0.5)) tvViewerChat(player, troll ? "troll" : thanks, {}, 1, 4);
 }
 
@@ -994,6 +994,7 @@ function tvSecond(player) {
           }
         }
       }
+      if (typeof tvIsBanned == "function" && String(q.name).indexOf("[") != 0 && tvIsBanned(player, q.name)) return; // 밴 당한 시청자 말은 버림
       spoke[q.name] = now;
       tvPushChat(player, q.name, q.color, String(q.name).indexOf("[") == 0 ? q.msg : tvQuirk(q.name, q.msg));
     });
@@ -1012,7 +1013,9 @@ function tvSecond(player) {
       let tier = tvCrowdTier(player);
       let n = 1 + Math.floor(Math.random() * (1.5 + busy * 3 + TV_CROWD.extraLines[tier]));
       tvCrowdTick(player);
-      if (typeof tvCollabChat == "function" && tvCollabChat(player)) {
+      if (typeof tvStyleChat == "function" && tvStyleChat(player)) {
+        // 별명과 맞는 일을 할 때 가끔 "역시 강태공 ㅋㅋ" (streamStyle.js)
+      } else if (typeof tvCollabChat == "function" && tvCollabChat(player)) {
         // 합방 중: 같이 하는 사람과 오늘 기록 비교·놀림 (streamCollab.js)
       } else if (Math.random() < TV_REG.memoryChatChance && tvRegMemoryChat(player)) {
         // 단골이 예전 장면 얘기
@@ -1378,10 +1381,20 @@ PlayerEvents.loggedOut((e) => {
   delete TV_ACTIVE[id];
 });
 
+function tvIsSpectator(p) {
+  try {
+    return !!p.isSpectator();
+  } catch (err) {
+    return false;
+  }
+}
+
 PlayerEvents.tick((e) => {
   let player = e.player;
   if (player.age % TV_TICKS_PER_SEC != 0) return;
   if (player.isFake()) return;
+  // 관전 모드면 방송 잠깐 멈춤 (채팅·시청자 변화 없음, 2026-11-30 재현 요청)
+  if (tvIsSpectator(player)) return;
   try {
     tvSecond(player);
   } catch (err) {
