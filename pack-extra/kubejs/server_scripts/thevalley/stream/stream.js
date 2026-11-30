@@ -1378,10 +1378,20 @@ PlayerEvents.loggedOut((e) => {
   delete TV_ACTIVE[id];
 });
 
+function tvIsSpectator(p) {
+  try {
+    return !!p.isSpectator();
+  } catch (err) {
+    return false;
+  }
+}
+
 PlayerEvents.tick((e) => {
   let player = e.player;
   if (player.age % TV_TICKS_PER_SEC != 0) return;
   if (player.isFake()) return;
+  // 관전 모드면 방송 잠깐 멈춤 (채팅·시청자 변화 없음, 2026-11-30 재현 요청)
+  if (tvIsSpectator(player)) return;
   try {
     tvSecond(player);
   } catch (err) {

@@ -39,6 +39,7 @@ function tvCoPartner(player) {
     player.server.players.forEach((o) => {
       if (o == player || String(o.username) == String(player.username)) return;
       if (o.isFake && o.isFake()) return;
+      if (typeof tvIsSpectator == "function" && tvIsSpectator(o)) return; // 관전 중인 사람은 합방 상대 아님
       if (String(o.level.dimension) != String(player.level.dimension)) return;
       let dx = o.x - player.x, dy = o.y - player.y, dz = o.z - player.z;
       let d = dx * dx + dy * dy + dz * dz;
@@ -119,13 +120,14 @@ PlayerEvents.tick((e) => {
     if (depth > s.skull) s.skull = depth;
   }
   if (typeof tvIsOn != "function" || !tvIsOn(p)) return;
+  if (tvIsSpectator(p)) return;
   let mem = tvMem(p);
   let now = tvNow();
   // 화면에 실제로 보이는 사람만 "등장" 반응 (벽 너머·뒤쪽에 있는데 "OO님 왔다"는 어색, 2026-11-30 실제 방송)
   let seenAt = mem.coSeenAt || (mem.coSeenAt = {});
   try {
     p.server.players.forEach((o) => {
-      if (o == p || String(o.username) == String(p.username) || o.isFake()) return;
+      if (o == p || String(o.username) == String(p.username) || o.isFake() || tvIsSpectator(o)) return;
       if (String(o.level.dimension) != String(p.level.dimension)) return;
       let dx = o.x - p.x, dy = o.y - p.y, dz = o.z - p.z;
       if (dx * dx + dy * dy + dz * dz > TV_COLLAB.seeRange * TV_COLLAB.seeRange) return;
@@ -218,7 +220,7 @@ function tvCollabChat(player) {
   let crowd = 0;
   try {
     player.server.players.forEach((o) => {
-      if (o == player || String(o.level.dimension) != String(player.level.dimension)) return;
+      if (o == player || tvIsSpectator(o) || String(o.level.dimension) != String(player.level.dimension)) return;
       let dx = o.x - player.x, dz = o.z - player.z;
       if (dx * dx + dz * dz < TV_COLLAB.range * TV_COLLAB.range) crowd++;
     });
