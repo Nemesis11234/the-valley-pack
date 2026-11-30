@@ -98,6 +98,7 @@ global.TV_CONFIG = {
   idleChatMinSec: 3,
   // 평소 잡담 중 화면 상황(밤·비·몹·체력·손에 든 것·하는 일 등)에 반응하는 비율
   situationChatRatio: 0.9,
+  lineRepeatMs: 900000, // 같은 문장은 이 시간(15분) 안에 다시 안 씀
   chatLog: true, // 방송 채팅을 서버 로그에 남김 ([TVCHAT])
   // AI 잡담 간격(초)
   // AI는 꼭 필요할 때만 (2026-11-21, 6명 기준 비용 줄이기): 평소 잡담은 템플릿, AI는 스트리머 채팅·큰 장면·큰 후원만

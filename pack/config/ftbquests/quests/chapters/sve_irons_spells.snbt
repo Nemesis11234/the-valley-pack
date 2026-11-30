@@ -10,32 +10,32 @@
 	quests: [
 		{
 			description: [
-				"Discover scrolls, build your magical workspace, and choose spells that suit the way you explore. Spells are a great way to increase your fighting potency as you take on enemies of the world."
+				"{ftbquests.sve.sve_irons_spells.1}"
 				""
-				"Scroll variants are hidden from the main JEI item list to reduce clutter. They still exist in the world; the Scroll Forge is part of learning what you can make."
+				"{ftbquests.sve.sve_irons_spells.2}"
 			]
 			icon: "irons_spellbooks:common_ink"
 			id: "0650A2B969FA7DCE"
-			subtitle: "Magic takes materials, too."
+			subtitle: "{ftbquests.sve.sve_irons_spells.3}"
 			tasks: [{
 				id: "7F4E879827F4F322"
-				title: "Read and understood."
+				title: "{ftbquests.sve.sve_butchery.4}"
 				type: "checkmark"
 			}]
-			title: "A Page of Possibilities"
+			title: "{ftbquests.sve.sve_irons_spells.4}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0650A2B969FA7DCE"]
 			description: [
-				"Obtain a Scroll Forge and Inscription Table. Use their interfaces to explore scroll creation and adding spells to a suitable spell book."
+				"{ftbquests.sve.sve_irons_spells.5}"
 				""
-				"Read each spell's requirements and experiment somewhere safe before relying on it far from home."
+				"{ftbquests.sve.sve_irons_spells.6}"
 			]
 			icon: "irons_spellbooks:scroll_forge"
 			id: "489A04BC54AE9BC5"
-			subtitle: "Bring your discoveries to the desk."
+			subtitle: "{ftbquests.sve.sve_irons_spells.7}"
 			tasks: [
 				{
 					consume_items: false
@@ -50,172 +50,172 @@
 					type: "item"
 				}
 			]
-			title: "Somewhere to Study"
+			title: "{ftbquests.sve.sve_irons_spells.8}"
 			x: 2.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0650A2B969FA7DCE"]
 			description: [
-				"Combine &6six Antique Ink&r into &6one Society Legendary Ink&r. Surround that Society ink with &6eight Black Dye&r to make one bottle of Iron's Common Ink."
+				"{ftbquests.sve.sve_irons_spells.9}"
 				""
-				"Society Legendary Ink is the starting ingredient here. It is a different item from Iron's Legendary Ink at the far end of this progression."
+				"{ftbquests.sve.sve_irons_spells.10}"
 				""
-				"Why there are so many inks I'm not sure. If there was a red ink I would have marked this edit with a big F"
+				"{ftbquests.sve.sve_irons_spells.11}"
 			]
 			icon: "irons_spellbooks:common_ink"
 			id: "664B08E4CE5DC99E"
-			subtitle: "Two legendary inks, two different jobs."
+			subtitle: "{ftbquests.sve.sve_irons_spells.12}"
 			tasks: [{
 				consume_items: false
 				id: "63ECE216AFFBAC18"
 				item: "irons_spellbooks:common_ink"
 				type: "item"
 			}]
-			title: "The First Bottle"
+			title: "{ftbquests.sve.sve_irons_spells.13}"
 			x: 2.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["664B08E4CE5DC99E"]
 			description: [
-				"In a &6heated Create mixer&r, combine &6750 mB Common Ink, 250 mB Liquid Experience, and four Green Petals&r to produce &6250 mB Uncommon Ink&r."
+				"{ftbquests.sve.sve_irons_spells.14}"
 				""
-				"That is three bottles of lower ink for one bottle of higher ink. Build up supplies before working toward the next tier."
+				"{ftbquests.sve.sve_irons_spells.15}"
 			]
 			icon: "irons_spellbooks:uncommon_ink"
 			id: "6D8140A6BDC09D06"
-			subtitle: "Green petals and a little experience."
+			subtitle: "{ftbquests.sve.sve_irons_spells.16}"
 			tasks: [{
 				consume_items: false
 				id: "24F48E8918DC1FE8"
 				item: "irons_spellbooks:uncommon_ink"
 				type: "item"
 			}]
-			title: "Petals in the Basin"
+			title: "{ftbquests.sve.sve_irons_spells.17}"
 			x: 5.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["6D8140A6BDC09D06"]
 			description: [
-				"Heated mixing upgrades &6750 mB Uncommon Ink, 250 mB Liquid Experience, and six Blue Petals&r into &6250 mB Rare Ink&r."
+				"{ftbquests.sve.sve_irons_spells.18}"
 				""
-				"Ink cannot be converted in the Cauldron. Recycling scrolls into ink remains available."
+				"{ftbquests.sve.sve_irons_spells.19}"
 			]
 			icon: "irons_spellbooks:rare_ink"
 			id: "710C2EE3C945F360"
-			subtitle: "Keep the garden growing."
+			subtitle: "{ftbquests.sve.sve_irons_spells.20}"
 			tasks: [{
 				consume_items: false
 				id: "6565BDFC83C8819C"
 				item: "irons_spellbooks:rare_ink"
 				type: "item"
 			}]
-			title: "A Deeper Blue"
+			title: "{ftbquests.sve.sve_irons_spells.21}"
 			x: 7.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["710C2EE3C945F360"]
 			description: [
-				"Use &6superheated&r mixing for this tier: &6750 mB Rare Ink, 250 mB Liquid Experience, and eight Pink Petals&r produce &6250 mB Epic Ink&r."
+				"{ftbquests.sve.sve_irons_spells.22}"
 				""
-				"Prepare the fuel before filling the basin. This is where the workshop becomes as important as the writing desk."
+				"{ftbquests.sve.sve_irons_spells.23}"
 			]
 			icon: "irons_spellbooks:epic_ink"
 			id: "1549066BB23B7D1B"
-			subtitle: "Pink petals, stronger ink."
+			subtitle: "{ftbquests.sve.sve_irons_spells.24}"
 			tasks: [{
 				consume_items: false
 				id: "3B0A82E4EE628B0F"
 				item: "irons_spellbooks:epic_ink"
 				type: "item"
 			}]
-			title: "Turn Up the Heat"
+			title: "{ftbquests.sve.sve_irons_spells.25}"
 			x: 10.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["1549066BB23B7D1B"]
 			description: [
-				"Superheated mixing combines &6750 mB Epic Ink, 250 mB Liquid Experience, and four Yellow Petal Blocks&r into &6250 mB Legendary Ink&r."
+				"{ftbquests.sve.sve_irons_spells.26}"
 				""
-				"These are &6petal blocks&r, not loose petals. This milestone recognizes the bottle you obtain; ink found on your adventures is welcome too."
+				"{ftbquests.sve.sve_irons_spells.27}"
 			]
 			icon: "irons_spellbooks:legendary_ink"
 			id: "10923633A6E76014"
-			subtitle: "A whole garden in a bottle."
+			subtitle: "{ftbquests.sve.sve_irons_spells.28}"
 			tasks: [{
 				consume_items: false
 				id: "1C58B5A6859A3397"
 				item: "irons_spellbooks:legendary_ink"
 				type: "item"
 			}]
-			title: "Written in Gold"
+			title: "{ftbquests.sve.sve_irons_spells.29}"
 			x: 12.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["489A04BC54AE9BC5"]
 			description: [
-				"The Portal Frame recipe requires &6Echo Ingots&r alongside its magical materials. Follow the Metallurgy page if your workshop is not ready to supply them."
+				"{ftbquests.sve.sve_irons_spells.30}"
 				""
-				"Frames are part of the Portal spell's travel setup. Crafting a frame alone does not open a route to The End."
+				"{ftbquests.sve.sve_irons_spells.31}"
 			]
 			icon: "irons_spellbooks:portal_frame"
 			id: "6064A6766ACB357A"
-			subtitle: "The foundry meets the spellcaster."
+			subtitle: "{ftbquests.sve.sve_irons_spells.32}"
 			tasks: [{
 				consume_items: false
 				id: "6AD52BAD61DDFF5E"
 				item: "irons_spellbooks:portal_frame"
 				type: "item"
 			}]
-			title: "A Door Worth Building"
+			title: "{ftbquests.sve.sve_irons_spells.33}"
 			x: 5.0d
 			y: -2.0d
 		}
 		{
 			dependencies: ["489A04BC54AE9BC5"]
 			description: [
-				"The Divine Pearl requires a &dPrismatic Shard&r alongside Gold and Amethyst. Check the recipe and decide which magical project deserves that shard."
+				"{ftbquests.sve.sve_irons_spells.34}"
 				""
 				""
 			]
 			icon: "irons_spellbooks:divine_pearl"
 			id: "0C9E1065510CF23B"
-			subtitle: "A valuable focus deserves a valuable ingredient."
+			subtitle: "{ftbquests.sve.sve_irons_spells.35}"
 			tasks: [{
 				consume_items: false
 				id: "26815DCFA97977F6"
 				item: "irons_spellbooks:divine_pearl"
 				type: "item"
 			}]
-			title: "A Prismatic Offering"
+			title: "{ftbquests.sve.sve_irons_spells.36}"
 			x: 5.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["489A04BC54AE9BC5"]
 			description: [
-				"The Den Dragon has a chance to drop dragon skin on every death. The spell book needs six, so be prepared to go a couple rounds."
+				"{ftbquests.sve.sve_irons_spells.37}"
 				""
-				"Obtain the &dDragonskin Spell Book&r. Keep the depleted egg from your fight: it can be recharged for a return visit."
+				"{ftbquests.sve.sve_irons_spells.38}"
 			]
 			icon: "irons_spellbooks:dragonskin_spell_book"
 			id: "194CBB9CCB73635A"
-			subtitle: "A book with a story behind it."
+			subtitle: "{ftbquests.sve.sve_irons_spells.39}"
 			tasks: [{
 				consume_items: false
 				id: "197B58BAE23C1FEA"
 				item: "irons_spellbooks:dragonskin_spell_book"
 				type: "item"
 			}]
-			title: "Bound in Dragonskin"
+			title: "{ftbquests.sve.sve_irons_spells.40}"
 			x: 8.0d
 			y: -2.0d
 		}
 	]
-	title: "Iron's Spells"
+	title: "{ftbquests.sve.sve_irons_spells.41}"
 }

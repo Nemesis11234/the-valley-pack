@@ -10,8 +10,8 @@
 	quests: [
 		{
 			description: [
-				"There is more to bring home than ore and treasure. Keep a corner of the farm for the small discoveries that make an expedition memorable."
-				"Craft a Bug Net and begin a collection."
+				"{ftbquests.sve.sve_collectors_caravan.1}"
+				"{ftbquests.sve.sve_collectors_caravan.2}"
 				""
 			]
 			icon: "collectors_caravan:bug_net"
@@ -22,13 +22,13 @@
 				item: "collectors_caravan:bug_net"
 				type: "item"
 			}]
-			title: "A Place for Your Finds"
+			title: "{ftbquests.sve.sve_collectors_caravan.3}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["000BBC7F94D90906"]
-			description: ["Bring home an Atlas Beetle in a Bug Net. Look in jungles, sparse jungles, mangrove swamps, swamps, or dark forests and use your net on the living beetle."]
+			description: ["{ftbquests.sve.sve_collectors_caravan.4}"]
 			icon: "collectors_caravan:net_atlas"
 			id: "000A87C205A4258C"
 			tasks: [{
@@ -37,13 +37,13 @@
 				item: "collectors_caravan:net_atlas"
 				type: "item"
 			}]
-			title: "Small Wonders"
+			title: "{ftbquests.sve.sve_collectors_caravan.5}"
 			x: 3.0d
 			y: -2.0d
 		}
 		{
 			dependencies: ["000BBC7F94D90906"]
-			description: ["Buy a Fossilized Ammonite from the Wandering Trader for two Crowns. A museum starts with one good specimen and a story about how it came to the valley."]
+			description: ["{ftbquests.sve.sve_collectors_caravan.6}"]
 			icon: "collectors_caravan:stone_ammonite"
 			id: "00034BE0A7229207"
 			tasks: [{
@@ -52,13 +52,13 @@
 				item: "collectors_caravan:stone_ammonite"
 				type: "item"
 			}]
-			title: "A Much Older Valley"
+			title: "{ftbquests.sve.sve_collectors_caravan.7}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["000BBC7F94D90906"]
-			description: ["Buy an Iron Meteorite from the Wandering Trader for four Crowns. This visitor carries specimens that are otherwise difficult to obtain in the valley."]
+			description: ["{ftbquests.sve.sve_collectors_caravan.8}"]
 			icon: "collectors_caravan:iron_meteorite"
 			id: "000C19CFB7700E14"
 			tasks: [{
@@ -67,15 +67,15 @@
 				item: "collectors_caravan:iron_meteorite"
 				type: "item"
 			}]
-			title: "Something from Above"
+			title: "{ftbquests.sve.sve_collectors_caravan.9}"
 			x: 3.0d
 			y: 2.0d
 		}
 		{
 			dependencies: ["000BBC7F94D90906"]
 			description: [
-				"Build a Sample Extractor and prepare Empty Sample Tubes. The extractor accepts suitable specimens marked with a yellow sample indicator in their tooltip."
-				"Place the specimen and tube in their indicated slots. Keep the sample for the next step."
+				"{ftbquests.sve.sve_collectors_caravan.10}"
+				"{ftbquests.sve.sve_collectors_caravan.11}"
 			]
 			icon: "collectors_caravan:sample_extractor"
 			id: "000BD12C69745ED5"
@@ -93,15 +93,15 @@
 					type: "item"
 				}
 			]
-			title: "A Closer Look"
+			title: "{ftbquests.sve.sve_collectors_caravan.12}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["000BD12C69745ED5"]
 			description: [
-				"Build the Sample Infuser. It turns supported DNA or blood samples into eggs of extinct creatures."
-				"A Great Auk Feather can provide a sample for the infuser. Break Feather Bundles to find feathers; the Great Auk variety is one possible result. Bundle Monsters can drop these bundles, and the Wandering Trader sells them for five Primal Coins each. Hunt Bundle Monsters in Skull Cavern at Y 0-142, or Big Bundle Monsters in Overworld Dark Forests. Use the sample slot and Infuse button after extracting your sample."
+				"{ftbquests.sve.sve_collectors_caravan.13}"
+				"{ftbquests.sve.sve_collectors_caravan.14}"
 			]
 			icon: "collectors_caravan:sample_infuser"
 			id: "00040A712EBDF05B"
@@ -111,13 +111,13 @@
 				item: "collectors_caravan:sample_infuser"
 				type: "item"
 			}]
-			title: "More Than a Display"
+			title: "{ftbquests.sve.sve_collectors_caravan.15}"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["00040A712EBDF05B"]
-			description: ["Obtain a Great Auk Egg through sample infusion. Keep it after this quest; bringing an extinct creature back to the valley is worth celebrating."]
+			description: ["{ftbquests.sve.sve_collectors_caravan.16}"]
 			icon: "collectors_caravan:great_auk_egg"
 			id: "00050076CA75C341"
 			tasks: [{
@@ -126,7 +126,7 @@
 				item: "collectors_caravan:great_auk_egg"
 				type: "item"
 			}]
-			title: "A Second Spring"
+			title: "{ftbquests.sve.sve_collectors_caravan.17}"
 			x: 12.0d
 			y: 0.0d
 		}
@@ -139,7 +139,7 @@
 			]
 			description: [
 				""
-				"Observe your creation! Maybe take one of those city scooters out for a rip. "
+				"{ftbquests.sve.sve_collectors_caravan.18}"
 				""
 			]
 			icon: "collectors_caravan:great_auk_feather"
@@ -149,14 +149,14 @@
 				id: "0001FFF6D36907DE"
 				observe_type: 6
 				timer: 0L
-				title: "Observe a Great Auk, Moa, or Woolly Mammoth"
+				title: "{ftbquests.sve.sve_collectors_caravan.19}"
 				to_observe: "sve:caravan_revived_creatures"
 				type: "observation"
 			}]
-			title: "The Living Collection"
+			title: "{ftbquests.sve.sve_collectors_caravan.20}"
 			x: 15.0d
 			y: 0.0d
 		}
 	]
-	title: "Collector's Caravan"
+	title: "{ftbquests.sve.sve_collectors_caravan.21}"
 }

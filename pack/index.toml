@@ -1763,43 +1763,43 @@ hash = "accc60ee440d8757da1cd58ca98790765eca5c78d58aa9b3cea727a0c18ad903"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sve_butchery.snbt"
-hash = "02fce33ed379e2bf11038d2d8bcb7b95b946743f16b642313ba5826aa8d07efc"
+hash = "9759a18c08df938a96dd3d33bf61fb780e66e3b84b3d975bfb4f00fcd2cde1eb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sve_collectors_caravan.snbt"
-hash = "72e475018d0cbf719cf84619c9c729be9d1015d454423321894b537e1a6a65fc"
+hash = "94a96ba7ff06f27511cbfcec28bd1e2d6a6d90a6f7600f610bc0537c8cc22f40"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sve_deaths_due.snbt"
-hash = "2675820f5570de28fe1d22da5f60203fffc09d769bbc3e15dd460995fb3bd651"
+hash = "38e97547df23fb9c2ae3d5bf3b578510e3799a1d7f79aae12a6eb10979e21001"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sve_dragon_den.snbt"
-hash = "1726a14efaacc9c15d4379ce3ecb927aa5a74df5c469bb467ba278b76f1c728b"
+hash = "d1a3466ffd81da4c6b270e8741149e917fbe4198f3d8c9cf1d28a973cba85472"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sve_guild.snbt"
-hash = "f9acbebaae7b4831354808eff258adf918cdfdeea85daee18457e8439f7869f7"
+hash = "f68070da6113dfd50548381b7fb55f6c5845336fec33983136a7cbd539240776"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sve_guild_mastery.snbt"
-hash = "028aca6e151e325e10d8aad497525bdb94e72a7b63d52ec575aea9c39db4ce6e"
+hash = "0dbbb866757bc2031c955ecc603fcd67a1de6e8d9d3c170f77ac8a1967b77d17"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sve_irons_spells.snbt"
-hash = "5718110131f2d12ce4abce4ceebe971abe85904907adf4c3fcd087b1b7229e2c"
+hash = "1900bb9fdc2687fd39e0795a88fa7446ffe7d0dcbed34b73ba11430694690da7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sve_metallurgy.snbt"
-hash = "dfbfe7c0925cbd788134b839f2bf2ad1ffe1f43b87e92b0448c2f1f19ce5b68a"
+hash = "69245af1642b8cc75de39f3a0de1e94727191cc68f28289dc9146c7dc2952712"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sve_overview.snbt"
-hash = "5a253fa28a769ceab120dc5996a1aaaa45eae9e3efea787f6b2f6c5ac7d429e4"
+hash = "0739d0464a71fe91b7a3a15fe48d79c1e17f8cc70d3f3a881717aa48cb03c21b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sve_perfection.snbt"
-hash = "4a15380e365bb594f992d8ee07853d43436407b1287859c475ecab6a2882fa78"
+hash = "5c430914839b0449e4718bc92844d1f7a73c183c614271a5f98457a6bb17a758"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tools.snbt"
@@ -7480,6 +7480,14 @@ hash = "597b042ef56a6994fb3655a37967b2d97edfbb86fbbd973eb554c4520b7909ca"
 [[files]]
 file = "kubejs/assets/thevalley/textures/item/enhance_stone_mid.png"
 hash = "8e0b85de1f24d8af64b6bad4bd0217eaeb1c43cf84a9316919b87c030e037221"
+
+[[files]]
+file = "kubejs/assets/thevalley_quests/lang/en_us.json"
+hash = "a0174a4724614605d14578b27a8d07451d127f5d77d267fb848c0c487c1a75c7"
+
+[[files]]
+file = "kubejs/assets/thevalley_quests/lang/ko_kr.json"
+hash = "0010c8b4065c921425782940204ceda36d6a829ab514fda71531c229b79e48df"
 
 [[files]]
 file = "kubejs/assets/toms_storage/lang/ko_kr.json"
@@ -25703,7 +25711,7 @@ hash = "dcec617b361d5b1c92d5a8a36ecc0e20ce65d199ec58221a171be2bb253128b9"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/stream.js"
-hash = "c78ad068cbafdcba7e79d5e96461e08e783effcd24780cbe55388d27c498726a"
+hash = "dad3968ade6c6910b70ea88ead7e8533a3659c7dcc83ee418998fe51a945614c"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamAI.js"
@@ -25719,11 +25727,11 @@ hash = "e150195cfbbabb901ee6c52f72aeb3dd67d51956b78a9a2719de027b97390892"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamConfig.js"
-hash = "b68f02c5699fa91b1c8eb0614c87fffcd068d3c9aa277383fbce322a65ba459e"
+hash = "f20d3ccb14f2a52f3d825a4fd8247185e45a78bd281304564be5b7136c91c314"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamCrowd.js"
-hash = "26b285cf5b83ca293d3447ff9778f047a79d5f38eddf2bd0688873acfd953da7"
+hash = "8d7259d7d3a3a128d5ada80e4f457c4ffbaccc80b43190a2223bb193b923e7fd"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamFeeHook.js"
@@ -25743,7 +25751,7 @@ hash = "c4e95af39b85edc491a6729ca6a5aae6ae37fa70a937b565000fbfb8498b45c7"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamSituation.js"
-hash = "620da8fd2af98a243e67541440c37d3c62552b9b1e9fb0d8154c9a33ef03fb2f"
+hash = "e0c41f2cb89d4581f423d5229735edd3691a2fe9f2fc2f3d5ece2bd63c31e15a"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamStyle.js"

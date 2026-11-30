@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["14537C31911D63F3"]
-			description: ["Complete the linked chapter milestone. Your existing quest progress counts toward this requirement."]
+			description: ["{ftbquests.sve.sve_perfection.1}"]
 			icon: "dragonden:dragon_scale_chest"
 			id: "00025CB24B909A03"
 			tasks: [{
@@ -19,13 +19,13 @@
 				type: "stat"
 				value: 1
 			}]
-			title: "A Dragon's Keepsake"
+			title: "{ftbquests.sve.sve_perfection.2}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["353AC2BF6BC4E94E"]
-			description: ["Complete the linked chapter milestone. Your existing quest progress counts toward this requirement."]
+			description: ["{ftbquests.sve.sve_perfection.1}"]
 			icon: "butchery:dragon_scale"
 			id: "00086E7F4C126489"
 			tasks: [{
@@ -34,13 +34,13 @@
 				type: "stat"
 				value: 1
 			}]
-			title: "Use Every Part"
+			title: "{ftbquests.sve.sve_perfection.3}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["194CBB9CCB73635A"]
-			description: ["Complete the linked chapter milestone. Your existing quest progress counts toward this requirement."]
+			description: ["{ftbquests.sve.sve_perfection.1}"]
 			icon: "irons_spellbooks:dragonskin_spell_book"
 			id: "00023B6885DAB2A9"
 			tasks: [{
@@ -49,13 +49,13 @@
 				type: "stat"
 				value: 1
 			}]
-			title: "A Book Worth Binding"
+			title: "{ftbquests.sve.sve_perfection.4}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["6AE51637EAAE210D"]
-			description: ["Complete the linked chapter milestone. Your existing quest progress counts toward this requirement."]
+			description: ["{ftbquests.sve.sve_perfection.1}"]
 			icon: "createutilities:void_steel_ingot"
 			id: "000164CDB6BA652E"
 			tasks: [{
@@ -64,13 +64,13 @@
 				type: "stat"
 				value: 1
 			}]
-			title: "Master of the Foundry"
+			title: "{ftbquests.sve.sve_perfection.5}"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["000B4DF31AC647E1"]
-			description: ["Complete the linked chapter milestone. Your existing quest progress counts toward this requirement."]
+			description: ["{ftbquests.sve.sve_perfection.1}"]
 			icon: "collectors_caravan:stone_ammonite"
 			id: "00021532E6E2F14A"
 			tasks: [{
@@ -79,7 +79,7 @@
 				type: "stat"
 				value: 1
 			}]
-			title: "A Valley Worth Remembering"
+			title: "{ftbquests.sve.sve_perfection.6}"
 			x: 12.0d
 			y: 0.0d
 		}
@@ -95,9 +95,9 @@
 				"12867D0F2D4800BE"
 			]
 			description: [
-				"Build a life that reaches beyond the farm: master the foundry, bind a dragonskin spellbook, make use of a dragon's remains, and start a collection worth sharing."
-				"Complete these five milestones alongside Society's original goals to achieve Perfection in Sunlit Valley Expanded."
-				"The original relic collection already includes several Guild rewards. This page adds the other SVE milestones without repeating those hunts."
+				"{ftbquests.sve.sve_perfection.7}"
+				"{ftbquests.sve.sve_perfection.8}"
+				"{ftbquests.sve.sve_perfection.9}"
 			]
 			icon: "dragonden:dragon_scale_chest"
 			id: "000AA4390F76CC80"
@@ -109,10 +109,10 @@
 				type: "stat"
 				value: 1
 			}]
-			title: "An Expanded Life"
+			title: "{ftbquests.sve.sve_perfection.10}"
 			x: 6.0d
 			y: 5.0d
 		}
 	]
-	title: "Expanded Perfection"
+	title: "{ftbquests.sve.sve_perfection.11}"
 }

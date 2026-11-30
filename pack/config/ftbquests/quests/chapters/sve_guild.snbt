@@ -16,11 +16,11 @@
 	quests: [
 		{
 			description: [
-				"The roads, caves, and distant ruins offer plenty of work. These &6one-time bounties&r reward a few useful supplies as you learn to handle their inhabitants."
+				"{ftbquests.sve.sve_guild.1}"
 				""
-				"Read this introduction to unlock the hunt board. Kills must count toward the active quest; old lifetime statistics are not a substitute. Quest progress follows your FTB team."
+				"{ftbquests.sve.sve_guild.2}"
 				""
-				"&cThis board is separate from Death's Due enrollment.&r Visit the Guild Desk or Agent for recovery access before taking on dangerous work."
+				"{ftbquests.sve.sve_guild.3}"
 			]
 			icon: {
 				Count: 1
@@ -30,24 +30,24 @@
 				}
 			}
 			id: "079B60AB17995957"
-			subtitle: "A first set of Guild bounties."
+			subtitle: "{ftbquests.sve.sve_guild.4}"
 			tasks: [{
 				id: "15370A625FF261FB"
-				title: "I am ready to take on the hunt board."
+				title: "{ftbquests.sve.sve_guild.5}"
 				type: "checkmark"
 			}]
-			title: "Work for Willing Hands"
+			title: "{ftbquests.sve.sve_guild.6}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["079B60AB17995957"]
 			description: [
-				"Defeat &625 Zombies&r for this Guild contract."
+				"{ftbquests.sve.sve_guild.7}"
 				""
-				"Keep a lit route home and avoid letting a crowd surround you."
+				"{ftbquests.sve.sve_guild.8}"
 				""
-				"Claim the supply reward here when the task is complete. This contract can be completed once."
+				"{ftbquests.sve.sve_guild.9}"
 			]
 			icon: "minecraft:rotten_flesh"
 			id: "162EC9A55C79361A"
@@ -57,25 +57,25 @@
 				item: "farmersdelight:roast_chicken"
 				type: "item"
 			}]
-			subtitle: "Clear the paths near home."
+			subtitle: "{ftbquests.sve.sve_guild.10}"
 			tasks: [{
 				entity: "minecraft:zombie"
 				id: "698E7B9BC88DE1BE"
 				type: "kill"
 				value: 25L
 			}]
-			title: "After Sundown"
+			title: "{ftbquests.sve.sve_guild.11}"
 			x: 3.0d
 			y: -3.0d
 		}
 		{
 			dependencies: ["079B60AB17995957"]
 			description: [
-				"Defeat &625 Skeletons&r for this Guild contract."
+				"{ftbquests.sve.sve_guild.12}"
 				""
-				"Use cover and choose your approach before stepping into the open."
+				"{ftbquests.sve.sve_guild.13}"
 				""
-				"Claim the supply reward here when the task is complete. This contract can be completed once."
+				"{ftbquests.sve.sve_guild.9}"
 			]
 			icon: "minecraft:bone"
 			id: "19F88E6E6C9BBDA3"
@@ -85,25 +85,25 @@
 				item: "quark:torch_arrow"
 				type: "item"
 			}]
-			subtitle: "Learn to close the distance."
+			subtitle: "{ftbquests.sve.sve_guild.14}"
 			tasks: [{
 				entity: "minecraft:skeleton"
 				id: "2241D0DCBF29BCEE"
 				type: "kill"
 				value: 25L
 			}]
-			title: "Keep Your Head Down"
+			title: "{ftbquests.sve.sve_guild.15}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["079B60AB17995957"]
 			description: [
-				"Defeat &620 Spiders&r for this Guild contract."
+				"{ftbquests.sve.sve_guild.16}"
 				""
-				"Look above the route as well as along it, especially around uneven ground."
+				"{ftbquests.sve.sve_guild.17}"
 				""
-				"Claim the supply reward here when the task is complete. This contract can be completed once."
+				"{ftbquests.sve.sve_guild.9}"
 			]
 			icon: "minecraft:string"
 			id: "06094EC0D7C740EF"
@@ -113,25 +113,25 @@
 				item: "torchmaster:megatorch"
 				type: "item"
 			}]
-			subtitle: "Watch more than the path ahead."
+			subtitle: "{ftbquests.sve.sve_guild.18}"
 			tasks: [{
 				entity: "minecraft:spider"
 				id: "4072B87B6EE32934"
 				type: "kill"
 				value: 20L
 			}]
-			title: "Along the Eaves"
+			title: "{ftbquests.sve.sve_guild.19}"
 			x: 3.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["079B60AB17995957"]
 			description: [
-				"Defeat &615 Creepers&r for this Guild contract."
+				"{ftbquests.sve.sve_guild.20}"
 				""
-				"Take this hunt away from buildings and leave yourself room to move."
+				"{ftbquests.sve.sve_guild.21}"
 				""
-				"Claim the supply reward here when the task is complete. This contract can be completed once."
+				"{ftbquests.sve.sve_guild.9}"
 			]
 			icon: "minecraft:gunpowder"
 			id: "628C8F34BF7CBC6D"
@@ -141,25 +141,25 @@
 				item: "farmersdelight:honey_glazed_ham"
 				type: "item"
 			}]
-			subtitle: "Keep the farm standing."
+			subtitle: "{ftbquests.sve.sve_guild.22}"
 			tasks: [{
 				entity: "minecraft:creeper"
 				id: "3FD1661747D52779"
 				type: "kill"
 				value: 15L
 			}]
-			title: "Before the Crater"
+			title: "{ftbquests.sve.sve_guild.23}"
 			x: 6.0d
 			y: -3.0d
 		}
 		{
 			dependencies: ["079B60AB17995957"]
 			description: [
-				"Defeat &620 Blazes&r for this Guild contract."
+				"{ftbquests.sve.sve_guild.24}"
 				""
-				"Plan for fire and a difficult retreat before beginning this contract."
+				"{ftbquests.sve.sve_guild.25}"
 				""
-				"Claim the supply reward here when the task is complete. This contract can be completed once."
+				"{ftbquests.sve.sve_guild.9}"
 			]
 			icon: "minecraft:blaze_rod"
 			id: "68A8ED736C0A690F"
@@ -169,25 +169,25 @@
 				item: "minecraft:golden_carrot"
 				type: "item"
 			}]
-			subtitle: "A hunt beyond the Overworld."
+			subtitle: "{ftbquests.sve.sve_guild.26}"
 			tasks: [{
 				entity: "minecraft:blaze"
 				id: "5EA924C1F7B8AE38"
 				type: "kill"
 				value: 20L
 			}]
-			title: "Through the Heat"
+			title: "{ftbquests.sve.sve_guild.27}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["079B60AB17995957"]
 			description: [
-				"Defeat &615 Endermen&r for this Guild contract."
+				"{ftbquests.sve.sve_guild.28}"
 				""
-				"A suitable fighting space matters as much as a strong weapon."
+				"{ftbquests.sve.sve_guild.29}"
 				""
-				"Claim the supply reward here when the task is complete. This contract can be completed once."
+				"{ftbquests.sve.sve_guild.9}"
 			]
 			icon: "minecraft:ender_pearl"
 			id: "3A1BB5EB95DCE0FF"
@@ -197,25 +197,25 @@
 				item: "minecraft:golden_carrot"
 				type: "item"
 			}]
-			subtitle: "Pick the ground you fight on."
+			subtitle: "{ftbquests.sve.sve_guild.30}"
 			tasks: [{
 				entity: "minecraft:enderman"
 				id: "628605C615651D16"
 				type: "kill"
 				value: 15L
 			}]
-			title: "A Measured Challenge"
+			title: "{ftbquests.sve.sve_guild.31}"
 			x: 6.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["079B60AB17995957"]
 			description: [
-				"Defeat &610 Shulkers&r for this Guild contract."
+				"{ftbquests.sve.sve_guild.32}"
 				""
-				"Shulkers have a native source in the Skull Cavern. You do not need to open The End to pursue their shells or Butchery materials."
+				"{ftbquests.sve.sve_guild.33}"
 				""
-				"Claim the supply reward here when the task is complete. This contract can be completed once."
+				"{ftbquests.sve.sve_guild.9}"
 			]
 			icon: "minecraft:shulker_shell"
 			id: "735DF73732F351F6"
@@ -225,17 +225,17 @@
 				item: "minecraft:golden_apple"
 				type: "item"
 			}]
-			subtitle: "A reason to explore the Skull Cavern."
+			subtitle: "{ftbquests.sve.sve_guild.34}"
 			tasks: [{
 				entity: "minecraft:shulker"
 				id: "53192522F8A2F6D3"
 				type: "kill"
 				value: 10L
 			}]
-			title: "Cavern Shells"
+			title: "{ftbquests.sve.sve_guild.35}"
 			x: 9.0d
 			y: 0.0d
 		}
 	]
-	title: "Adventurers Guild"
+	title: "{ftbquests.sve.sve_guild.36}"
 }

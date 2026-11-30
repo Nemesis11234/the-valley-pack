@@ -16,13 +16,13 @@
 	quests: [
 		{
 			description: [
-				"The Guild keeps a second board for work that takes patience. Complete these &6one-time mastery bounties&r to claim a piece of equipment chosen for the hunt."
+				"{ftbquests.sve.sve_guild_mastery.1}"
 				""
-				"Sign on below before setting out. All mastery hunts then run together: you do not need to finish a small contract first. Progress is shared with your FTB quest team."
+				"{ftbquests.sve.sve_guild_mastery.2}"
 				""
-				"Your existing supply contracts remain on the &6Adventurers Guild&r page. Guild enrollment for recovering belongings still happens at the Desk or Agent; signing this board does not enroll you."
+				"{ftbquests.sve.sve_guild_mastery.3}"
 				""
-				"Relic rewards have consistent starting stats and still need to be developed through use. Each player may claim their team's completed equipment reward once."
+				"{ftbquests.sve.sve_guild_mastery.4}"
 			]
 			icon: {
 				Count: 1
@@ -32,26 +32,26 @@
 				}
 			}
 			id: "000B3BC4E6F67548"
-			subtitle: "Long hunts. Lasting rewards."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.5}"
 			tasks: [{
 				id: "00019F2E3905757D"
-				title: "Sign on for the mastery hunts."
+				title: "{ftbquests.sve.sve_guild_mastery.6}"
 				type: "checkmark"
 			}]
-			title: "A Name on the Noticeboard"
+			title: "{ftbquests.sve.sve_guild_mastery.7}"
 			x: 6.0d
 			y: -3.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &6400 Zombies&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.8}"
 				""
-				"Husks, ordinary listed Rotten Creatures variants, and Catacombs Zombies also count. Drowned have their own bounty. Summoned zombies do not count."
+				"{ftbquests.sve.sve_guild_mastery.9}"
 				""
-				"Additional relic slots; earned equipment leaves the existing Rage Glove quest intact."
+				"{ftbquests.sve.sve_guild_mastery.10}"
 				""
-				"This relic starts with fixed middle-of-range base stats, at its normal starting level. Later abilities unlock as you develop it."
+				"{ftbquests.sve.sve_guild_mastery.11}"
 			]
 			icon: "relics:leather_belt"
 			id: "000E2645C49A8BBD"
@@ -73,28 +73,28 @@
 				}
 				type: "item"
 			}]
-			subtitle: "The Guild salvaged a belt with room for more than a few tools."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.12}"
 			tasks: [{
 				entity: "minecraft:zombie"
 				id: "000FF63BD7A58A84"
-				title: "Zombies: 400"
+				title: "{ftbquests.sve.sve_guild_mastery.13}"
 				type: "kill"
 				value: 400L
 			}]
-			title: "A Little More Room"
+			title: "{ftbquests.sve.sve_guild_mastery.14}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &6150 Creepers&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.15}"
 				""
-				"Hunt these creatures on your expeditions and return here to collect the reward when your count is complete."
+				"{ftbquests.sve.sve_guild_mastery.16}"
 				""
-				"Stored-damage retaliation with stunning fragments"
+				"{ftbquests.sve.sve_guild_mastery.17}"
 				""
-				"This relic starts with fixed middle-of-range base stats, at its normal starting level. Later abilities unlock as you develop it."
+				"{ftbquests.sve.sve_guild_mastery.11}"
 			]
 			icon: "relics:reflection_necklace"
 			id: "0005C7198E50350B"
@@ -118,26 +118,26 @@
 				}
 				type: "item"
 			}]
-			subtitle: "Some adventurers learn to give as good as they get."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.18}"
 			tasks: [{
 				entity: "minecraft:creeper"
 				id: "0004A409831A5242"
-				title: "Creepers: 150"
+				title: "{ftbquests.sve.sve_guild_mastery.19}"
 				type: "kill"
 				value: 150L
 			}]
-			title: "Return to Sender"
+			title: "{ftbquests.sve.sve_guild_mastery.20}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &6300 Spiders&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.21}"
 				""
-				"Cave Spiders and Iron's Ice Spiders also count; summoned or owned creatures are excluded from the extra variants."
+				"{ftbquests.sve.sve_guild_mastery.22}"
 				""
-				"Poison immunity"
+				"{ftbquests.sve.sve_guild_mastery.23}"
 			]
 			icon: "irons_spellbooks:poisonward_ring"
 			id: "000F23FEFAA027C0"
@@ -146,28 +146,28 @@
 				item: "irons_spellbooks:poisonward_ring"
 				type: "item"
 			}]
-			subtitle: "Keep the venom on the outside."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.24}"
 			tasks: [{
 				entity: "minecraft:spider"
 				id: "000B435879A41FC3"
-				title: "Spiders: 300"
+				title: "{ftbquests.sve.sve_guild_mastery.25}"
 				type: "kill"
 				value: 300L
 			}]
-			title: "A Cure for the Bite"
+			title: "{ftbquests.sve.sve_guild_mastery.26}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &6400 Wild slimes&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.27}"
 				""
-				"Wild Splendid Slimes also count. Tamed slimes and slimes with an owner do not. Each defeated vanilla split slime counts separately."
+				"{ftbquests.sve.sve_guild_mastery.28}"
 				""
-				"Splitting toxic spores and retaliation"
+				"{ftbquests.sve.sve_guild_mastery.29}"
 				""
-				"This relic starts with fixed middle-of-range base stats, at its normal starting level. Later abilities unlock as you develop it."
+				"{ftbquests.sve.sve_guild_mastery.11}"
 			]
 			icon: "relics:spore_sack"
 			id: "000A196ED5E74B83"
@@ -213,28 +213,28 @@
 				}
 				type: "item"
 			}]
-			subtitle: "A little alchemy from a great deal of goo."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.30}"
 			tasks: [{
 				entity: "minecraft:slime"
 				id: "000A1B34653902CA"
-				title: "Wild slimes: 400"
+				title: "{ftbquests.sve.sve_guild_mastery.31}"
 				type: "kill"
 				value: 400L
 			}]
-			title: "A Sticky Situation"
+			title: "{ftbquests.sve.sve_guild_mastery.32}"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &650 Endermen&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.33}"
 				""
-				"Hunt these creatures on your expeditions and return here to collect the reward when your count is complete."
+				"{ftbquests.sve.sve_guild_mastery.16}"
 				""
-				"Enderman neutrality and position-swapping"
+				"{ftbquests.sve.sve_guild_mastery.34}"
 				""
-				"This relic starts with fixed middle-of-range base stats, at its normal starting level. Later abilities unlock as you develop it."
+				"{ftbquests.sve.sve_guild_mastery.11}"
 			]
 			icon: "relics:enders_hand"
 			id: "0002819DFC07D627"
@@ -260,26 +260,26 @@
 				}
 				type: "item"
 			}]
-			subtitle: "Keep your footing, even when the world moves around you."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.35}"
 			tasks: [{
 				entity: "minecraft:enderman"
 				id: "00076294A9602D46"
-				title: "Endermen: 50"
+				title: "{ftbquests.sve.sve_guild_mastery.36}"
 				type: "kill"
 				value: 50L
 			}]
-			title: "A Change of Places"
+			title: "{ftbquests.sve.sve_guild_mastery.37}"
 			x: 3.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &6250 Blazes&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.38}"
 				""
-				"Hunt these creatures on your expeditions and return here to collect the reward when your count is complete."
+				"{ftbquests.sve.sve_guild_mastery.16}"
 				""
-				"Fire immunity"
+				"{ftbquests.sve.sve_guild_mastery.39}"
 			]
 			icon: "irons_spellbooks:fireward_ring"
 			id: "000C1308939DDEC4"
@@ -288,28 +288,28 @@
 				item: "irons_spellbooks:fireward_ring"
 				type: "item"
 			}]
-			subtitle: "The next flame need not be your last."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.40}"
 			tasks: [{
 				entity: "minecraft:blaze"
 				id: "000BC6F513A60F43"
-				title: "Blazes: 250"
+				title: "{ftbquests.sve.sve_guild_mastery.41}"
 				type: "kill"
 				value: 250L
 			}]
-			title: "Trial by Fire"
+			title: "{ftbquests.sve.sve_guild_mastery.42}"
 			x: 0.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &650 Ghasts&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.43}"
 				""
-				"Hunt these creatures on your expeditions and return here to collect the reward when your count is complete."
+				"{ftbquests.sve.sve_guild_mastery.16}"
 				""
-				"Creates a fire-powered local flight zone"
+				"{ftbquests.sve.sve_guild_mastery.44}"
 				""
-				"This relic starts with fixed middle-of-range base stats, at its normal starting level. Later abilities unlock as you develop it."
+				"{ftbquests.sve.sve_guild_mastery.11}"
 			]
 			icon: "relics:blazing_flask"
 			id: "000933E842062788"
@@ -333,28 +333,28 @@
 				}
 				type: "item"
 			}]
-			subtitle: "Tend a fire, and give yourself room to rise."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.45}"
 			tasks: [{
 				entity: "minecraft:ghast"
 				id: "0002A5E3A3241FA6"
-				title: "Ghasts: 50"
+				title: "{ftbquests.sve.sve_guild_mastery.46}"
 				type: "kill"
 				value: 50L
 			}]
-			title: "A Light in the Nether"
+			title: "{ftbquests.sve.sve_guild_mastery.47}"
 			x: 3.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &675 Phantoms&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.48}"
 				""
-				"Phantoms can be hunted in the Skull Cavern; this contract does not require staying awake on the surface."
+				"{ftbquests.sve.sve_guild_mastery.49}"
 				""
-				"Fuel-powered elytra acceleration"
+				"{ftbquests.sve.sve_guild_mastery.50}"
 				""
-				"This relic starts with fixed middle-of-range base stats, at its normal starting level. Later abilities unlock as you develop it."
+				"{ftbquests.sve.sve_guild_mastery.11}"
 			]
 			icon: "relics:elytra_booster"
 			id: "000B36E6EA3CC085"
@@ -377,28 +377,28 @@
 				}
 				type: "item"
 			}]
-			subtitle: "Something for the journey above the clouds."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.51}"
 			tasks: [{
 				entity: "minecraft:phantom"
 				id: "0005A5476B188F2A"
-				title: "Phantoms: 75"
+				title: "{ftbquests.sve.sve_guild_mastery.52}"
 				type: "kill"
 				value: 75L
 			}]
-			title: "Borrowed Wings"
+			title: "{ftbquests.sve.sve_guild_mastery.53}"
 			x: 6.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &6400 Skeletons&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.54}"
 				""
-				"Strays and Bogged also count. Wither Skeletons and summoned skeletons do not."
+				"{ftbquests.sve.sve_guild_mastery.55}"
 				""
-				"Archery abilities culminating in Arrow Rain"
+				"{ftbquests.sve.sve_guild_mastery.56}"
 				""
-				"This relic starts with fixed middle-of-range base stats, at its normal starting level. Later abilities unlock as you develop it."
+				"{ftbquests.sve.sve_guild_mastery.11}"
 			]
 			icon: "relics:arrow_quiver"
 			id: "000124A4D3352BE1"
@@ -442,28 +442,28 @@
 				}
 				type: "item"
 			}]
-			subtitle: "An archer should have something worth reaching for."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.57}"
 			tasks: [{
 				entity: "minecraft:skeleton"
 				id: "0009A5E7045C5FAB"
-				title: "Skeletons: 400"
+				title: "{ftbquests.sve.sve_guild_mastery.58}"
 				type: "kill"
 				value: 400L
 			}]
-			title: "The Long Shot"
+			title: "{ftbquests.sve.sve_guild_mastery.59}"
 			x: 12.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &675 Shulkers&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.60}"
 				""
-				"The Skull Cavern provides a hunting ground without opening The End."
+				"{ftbquests.sve.sve_guild_mastery.61}"
 				""
-				"Controlled chorus-fruit teleportation"
+				"{ftbquests.sve.sve_guild_mastery.62}"
 				""
-				"This relic starts with fixed middle-of-range base stats, at its normal starting level. Later abilities unlock as you develop it."
+				"{ftbquests.sve.sve_guild_mastery.11}"
 			]
 			icon: "relics:chorus_inhibitor"
 			id: "000233E65AB1BAD6"
@@ -486,26 +486,26 @@
 				}
 				type: "item"
 			}]
-			subtitle: "A little more say in where you arrive."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.63}"
 			tasks: [{
 				entity: "minecraft:shulker"
 				id: "0003D6F5AEC3E8A9"
-				title: "Shulkers: 75"
+				title: "{ftbquests.sve.sve_guild_mastery.64}"
 				type: "kill"
 				value: 75L
 			}]
-			title: "A Place to Land"
+			title: "{ftbquests.sve.sve_guild_mastery.65}"
 			x: 9.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &6200 Illager raiders&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.66}"
 				""
-				"Pillagers, Vindicators, Evokers, Igniters, Engineers, Preservers, Twittollagers, Archevokers, and Magehunter Vindicators count. Machines, clones, summoned fodder, and bosses do not."
+				"{ftbquests.sve.sve_guild_mastery.67}"
 				""
-				"Uninterruptible long casts"
+				"{ftbquests.sve.sve_guild_mastery.68}"
 			]
 			icon: "irons_spellbooks:concentration_amulet"
 			id: "000509E34D9EBC08"
@@ -514,28 +514,28 @@
 				item: "irons_spellbooks:concentration_amulet"
 				type: "item"
 			}]
-			subtitle: "Keep your concentration when the battle turns against you."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.69}"
 			tasks: [{
 				entity: "minecraft:pillager"
 				id: "000416AE6DF0585D"
-				title: "Illager raiders: 200"
+				title: "{ftbquests.sve.sve_guild_mastery.70}"
 				type: "kill"
 				value: 200L
 			}]
-			title: "Hold Your Ground"
+			title: "{ftbquests.sve.sve_guild_mastery.71}"
 			x: 9.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &6200 Zombified Piglins&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.72}"
 				""
-				"Only Zombified Piglins count here. Living Piglins and Piglin Brutes are not part of this contract."
+				"{ftbquests.sve.sve_guild_mastery.73}"
 				""
-				"Piglin neutrality and improved bartering"
+				"{ftbquests.sve.sve_guild_mastery.74}"
 				""
-				"This relic starts with fixed middle-of-range base stats, at its normal starting level. Later abilities unlock as you develop it."
+				"{ftbquests.sve.sve_guild_mastery.11}"
 			]
 			icon: "relics:bastion_ring"
 			id: "00008FAFB5ACF75C"
@@ -561,28 +561,28 @@
 				}
 				type: "item"
 			}]
-			subtitle: "A token of an older Nether bargain."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.75}"
 			tasks: [{
 				entity: "minecraft:zombified_piglin"
 				id: "0004B36471684E98"
-				title: "Zombified Piglins: 200"
+				title: "{ftbquests.sve.sve_guild_mastery.76}"
 				type: "kill"
 				value: 200L
 			}]
-			title: "An Old Bastion Keepsake"
+			title: "{ftbquests.sve.sve_guild_mastery.77}"
 			x: 6.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &6125 Guardians&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.78}"
 				""
-				"Hunt these creatures on your expeditions and return here to collect the reward when your count is complete."
+				"{ftbquests.sve.sve_guild_mastery.16}"
 				""
-				"Swimming and later underwater breathing"
+				"{ftbquests.sve.sve_guild_mastery.79}"
 				""
-				"This relic starts with fixed middle-of-range base stats, at its normal starting level. Later abilities unlock as you develop it."
+				"{ftbquests.sve.sve_guild_mastery.11}"
 			]
 			icon: "relics:amphibian_boot"
 			id: "000D26A8BF3EE788"
@@ -618,26 +618,26 @@
 				}
 				type: "item"
 			}]
-			subtitle: "Learn to move with the water."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.80}"
 			tasks: [{
 				entity: "minecraft:guardian"
 				id: "000463CE2C57F22E"
-				title: "Guardians: 125"
+				title: "{ftbquests.sve.sve_guild_mastery.81}"
 				type: "kill"
 				value: 125L
 			}]
-			title: "At Home Below"
+			title: "{ftbquests.sve.sve_guild_mastery.82}"
 			x: 12.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &640 Necromancers&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.83}"
 				""
-				"Hunt these creatures on your expeditions and return here to collect the reward when your count is complete."
+				"{ftbquests.sve.sve_guild_mastery.16}"
 				""
-				"Spell cooldown support"
+				"{ftbquests.sve.sve_guild_mastery.84}"
 			]
 			icon: "irons_spellbooks:cooldown_ring"
 			id: "0006D3E216AFD466"
@@ -646,28 +646,28 @@
 				item: "irons_spellbooks:cooldown_ring"
 				type: "item"
 			}]
-			subtitle: "A spellcaster knows the value of a second chance."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.85}"
 			tasks: [{
 				entity: "irons_spellbooks:necromancer"
 				id: "000462CFB96C5CB7"
-				title: "Necromancers: 40"
+				title: "{ftbquests.sve.sve_guild_mastery.86}"
 				type: "kill"
 				value: 40L
 			}]
-			title: "No Rest for the Wicked"
+			title: "{ftbquests.sve.sve_guild_mastery.87}"
 			x: 12.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &650 Ancient Knights&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.88}"
 				""
-				"Return to the Citadel or Ancient Battleground Magic Spawners after their cooldown to continue the hunt."
+				"{ftbquests.sve.sve_guild_mastery.89}"
 				""
-				"Bouncing thrown weapon and later saw ability"
+				"{ftbquests.sve.sve_guild_mastery.90}"
 				""
-				"This relic starts with fixed middle-of-range base stats, at its normal starting level. Later abilities unlock as you develop it."
+				"{ftbquests.sve.sve_guild_mastery.11}"
 			]
 			icon: "relics:shadow_glaive"
 			id: "00096901A361B654"
@@ -699,28 +699,28 @@
 				}
 				type: "item"
 			}]
-			subtitle: "A weapon for those who have faced the citadel's defenders."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.91}"
 			tasks: [{
 				entity: "irons_spellbooks:citadel_keeper"
 				id: "0004D645EF022687"
-				title: "Ancient Knights: 50"
+				title: "{ftbquests.sve.sve_guild_mastery.92}"
 				type: "kill"
 				value: 50L
 			}]
-			title: "The Old Guard"
+			title: "{ftbquests.sve.sve_guild_mastery.93}"
 			x: 0.0d
 			y: 9.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &63 Warden&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.94}"
 				""
-				"Use a naturally generated, eligible Sculk Shrieker for repeat encounters. A player-placed ordinary shrieker is not a replacement."
+				"{ftbquests.sve.sve_guild_mastery.95}"
 				""
-				"Linked local portals"
+				"{ftbquests.sve.sve_guild_mastery.96}"
 				""
-				"This relic starts with fixed middle-of-range base stats, at its normal starting level. Later abilities unlock as you develop it."
+				"{ftbquests.sve.sve_guild_mastery.11}"
 			]
 			icon: "relics:space_dissector"
 			id: "0003C8F23AFE4196"
@@ -743,26 +743,26 @@
 				}
 				type: "item"
 			}]
-			subtitle: "The Guild has kept this curious instrument for a worthy explorer."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.97}"
 			tasks: [{
 				entity: "minecraft:warden"
 				id: "000235C5F43E1AB2"
-				title: "Warden: 3"
+				title: "{ftbquests.sve.sve_guild_mastery.98}"
 				type: "kill"
 				value: 3L
 			}]
-			title: "A Way Through the Dark"
+			title: "{ftbquests.sve.sve_guild_mastery.99}"
 			x: 3.0d
 			y: 9.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &610 Wither&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.100}"
 				""
-				"Each new Wither needs its normal summoning materials. This quest does not supply them."
+				"{ftbquests.sve.sve_guild_mastery.101}"
 				""
-				"Thundercaller: chain-lightning sword"
+				"{ftbquests.sve.sve_guild_mastery.102}"
 			]
 			icon: {
 				Count: 1
@@ -783,26 +783,26 @@
 				}
 				type: "item"
 			}]
-			subtitle: "A blade with a storm of its own."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.103}"
 			tasks: [{
 				entity: "minecraft:wither"
 				id: "000662BD5D5037BB"
-				title: "Wither: 10"
+				title: "{ftbquests.sve.sve_guild_mastery.104}"
 				type: "kill"
 				value: 10L
 			}]
-			title: "Thunder After the Storm"
+			title: "{ftbquests.sve.sve_guild_mastery.105}"
 			x: 6.0d
 			y: 9.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &610 Den Dragon&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.106}"
 				""
-				"Recharge your depleted egg with four End Crystals for another encounter. The Guild reward is separate from the Den chest: its carcass, Dragonskin, and template chance remain unchanged. The Tiara needs mana and has limited continuous flight."
+				"{ftbquests.sve.sve_guild_mastery.107}"
 				""
-				"Flugel Tiara: mana-powered limited flight, dash, glide"
+				"{ftbquests.sve.sve_guild_mastery.108}"
 			]
 			icon: "botania:flight_tiara"
 			id: "000DAC02F5279011"
@@ -811,26 +811,26 @@
 				item: "botania:flight_tiara"
 				type: "item"
 			}]
-			subtitle: "Ten battles beneath a dragon's shadow. Now take to the sky."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.109}"
 			tasks: [{
 				entity: "dragonden:den_dragon"
 				id: "00089116BCD42A72"
-				title: "Den Dragon: 10"
+				title: "{ftbquests.sve.sve_guild_mastery.110}"
 				type: "kill"
 				value: 10L
 			}]
-			title: "Earn Your Wings"
+			title: "{ftbquests.sve.sve_guild_mastery.111}"
 			x: 9.0d
 			y: 9.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &63 Dead King&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.112}"
 				""
-				"Use a Phylactery on the Dead King Soul for a return encounter. Catacombs Magic Spawners can supply the shards. Both ordinary and ominous Dead King victories count for this Guild milestone."
+				"{ftbquests.sve.sve_guild_mastery.113}"
 				""
-				"One extra spell projectile ricochet"
+				"{ftbquests.sve.sve_guild_mastery.114}"
 			]
 			icon: "irons_spellbooks:wicked_bone_ring"
 			id: "00066DCFAB4FF5B9"
@@ -839,26 +839,26 @@
 				item: "irons_spellbooks:wicked_bone_ring"
 				type: "item"
 			}]
-			subtitle: "Some echoes of a battle are worth keeping."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.115}"
 			tasks: [{
 				entity: "irons_spellbooks:dead_king"
 				id: "0008FCE22DFB6383"
-				title: "Dead King: 3"
+				title: "{ftbquests.sve.sve_guild_mastery.116}"
 				type: "kill"
 				value: 3L
 			}]
-			title: "An Unquiet Crown"
+			title: "{ftbquests.sve.sve_guild_mastery.117}"
 			x: 12.0d
 			y: 9.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &62 Echo of Tyros&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.118}"
 				""
-				"Use the reusable Cinderous Soulcaller near its Keystone to summon another encounter after the current one ends."
+				"{ftbquests.sve.sve_guild_mastery.119}"
 				""
-				"Fire-themed staff milestone"
+				"{ftbquests.sve.sve_guild_mastery.120}"
 			]
 			icon: "irons_spellbooks:pyrium_staff"
 			id: "00083D3AC1A46205"
@@ -867,26 +867,26 @@
 				item: "irons_spellbooks:pyrium_staff"
 				type: "item"
 			}]
-			subtitle: "Carry a little of the Flamebearer's power home."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.121}"
 			tasks: [{
 				entity: "irons_spellbooks:fire_boss"
 				id: "000304B821C08876"
-				title: "Echo of Tyros: 2"
+				title: "{ftbquests.sve.sve_guild_mastery.122}"
 				type: "kill"
 				value: 2L
 			}]
-			title: "An Ember Remembered"
+			title: "{ftbquests.sve.sve_guild_mastery.123}"
 			x: 3.0d
 			y: 12.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &63 Freakager/Ragno encounters&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.124}"
 				""
-				"Only the final Ragno defeat counts. Defeating Freakager alone does not complete the encounter."
+				"{ftbquests.sve.sve_guild_mastery.125}"
 				""
-				"Their existing signature equipment"
+				"{ftbquests.sve.sve_guild_mastery.126}"
 			]
 			icon: "illageandspillage:bag_of_horrors"
 			id: "00030A04AA81D0D8"
@@ -895,28 +895,28 @@
 				item: "illageandspillage:bag_of_horrors"
 				type: "item"
 			}]
-			subtitle: "The Guild would rather you kept this bag closed indoors."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.127}"
 			tasks: [{
 				entity: "illageandspillage:ragno"
 				id: "0009038023F32C29"
-				title: "Freakager/Ragno encounters: 3"
+				title: "{ftbquests.sve.sve_guild_mastery.128}"
 				type: "kill"
 				value: 3L
 			}]
-			title: "The Last Laugh"
+			title: "{ftbquests.sve.sve_guild_mastery.129}"
 			x: 9.0d
 			y: 12.0d
 		}
 		{
 			dependencies: ["000B3BC4E6F67548"]
 			description: [
-				"Defeat &6150 Drowned&r after signing on to the mastery board."
+				"{ftbquests.sve.sve_guild_mastery.130}"
 				""
-				"Hunt these creatures on your expeditions and return here to collect the reward when your count is complete."
+				"{ftbquests.sve.sve_guild_mastery.16}"
 				""
-				"Underwater combat, relic slots, and later dry-land Riptide"
+				"{ftbquests.sve.sve_guild_mastery.131}"
 				""
-				"This relic starts with fixed middle-of-range base stats, at its normal starting level. Later abilities unlock as you develop it."
+				"{ftbquests.sve.sve_guild_mastery.11}"
 			]
 			icon: "relics:drowned_belt"
 			id: "000C7D123C16F74C"
@@ -957,18 +957,18 @@
 				}
 				type: "item"
 			}]
-			subtitle: "Recovered from the depths, ready for another voyage."
+			subtitle: "{ftbquests.sve.sve_guild_mastery.132}"
 			tasks: [{
 				entity: "minecraft:drowned"
 				id: "0004BBAFD30B0F18"
-				title: "Drowned: 150"
+				title: "{ftbquests.sve.sve_guild_mastery.133}"
 				type: "kill"
 				value: 150L
 			}]
-			title: "What the Water Kept"
+			title: "{ftbquests.sve.sve_guild_mastery.134}"
 			x: 0.0d
 			y: 3.0d
 		}
 	]
-	title: "Guild Mastery Bounties"
+	title: "{ftbquests.sve.sve_guild_mastery.135}"
 }

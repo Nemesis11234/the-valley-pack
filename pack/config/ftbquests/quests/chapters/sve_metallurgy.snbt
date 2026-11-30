@@ -10,32 +10,32 @@
 	quests: [
 		{
 			description: [
-				"Smelting is convenient. A processing line gives you more choices: crush, mill, wash, melt, and cast your way from ore to useful metal."
+				"{ftbquests.sve.sve_metallurgy.1}"
 				""
-				"Metallurgy gives advanced alloys a place in the foundry. Check JEI for the current machine layouts, heat, and recipe inputs."
+				"{ftbquests.sve.sve_metallurgy.2}"
 			]
 			icon: "createmetallurgy:foundry_basin"
 			id: "0EB3A2F442EEA337"
-			subtitle: "A workshop that rewards the extra step."
+			subtitle: "{ftbquests.sve.sve_metallurgy.3}"
 			tasks: [{
 				id: "50AB027FB67197B6"
-				title: "Read and understood."
+				title: "{ftbquests.sve.sve_butchery.4}"
 				type: "checkmark"
 			}]
-			title: "Make Every Ore Count"
+			title: "{ftbquests.sve.sve_metallurgy.4}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0EB3A2F442EEA337"]
 			description: [
-				"Obtain a Foundry Basin and Foundry Lid. Use Metallurgy's Ponder scenes to assemble and heat the setup correctly."
+				"{ftbquests.sve.sve_metallurgy.5}"
 				""
-				"Plan space for fluid handling and casting before you begin filling tanks. Different recipes can require different heat levels."
+				"{ftbquests.sve.sve_metallurgy.6}"
 			]
 			icon: "createmetallurgy:foundry_basin"
 			id: "076DA55E4D6852F9"
-			subtitle: "Start with somewhere to melt."
+			subtitle: "{ftbquests.sve.sve_metallurgy.7}"
 			tasks: [
 				{
 					consume_items: false
@@ -50,20 +50,20 @@
 					type: "item"
 				}
 			]
-			title: "The Heart of the Workshop"
+			title: "{ftbquests.sve.sve_metallurgy.8}"
 			x: 2.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["076DA55E4D6852F9"]
 			description: [
-				"Set up a Casting Table with a Graphite Ingot Mold. Check the casting recipe for the fluid you intend to use."
+				"{ftbquests.sve.sve_metallurgy.9}"
 				""
-				"Most molten metals and materials will cast &610 mB per nugget, 90 mB per ingot, and 810 mB per block&r. Keep those quantities in mind when emptying a tank."
+				"{ftbquests.sve.sve_metallurgy.10}"
 			]
 			icon: "createmetallurgy:casting_table"
 			id: "22F3B418D5AE10E8"
-			subtitle: "Useful metal needs a way out."
+			subtitle: "{ftbquests.sve.sve_metallurgy.11}"
 			tasks: [
 				{
 					consume_items: false
@@ -78,20 +78,20 @@
 					type: "item"
 				}
 			]
-			title: "Give It Shape"
+			title: "{ftbquests.sve.sve_metallurgy.12}"
 			x: 5.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0EB3A2F442EEA337"]
 			description: [
-				"Like many ores, multiple processing steps improves yield. Try going from Raw to Crushed to Dirty Dust and then choose what's more important, a better yield or secondary resources. Mill crushed Bismuth into Dirty Bismuth Dust, with a chance for an extra dust."
+				"{ftbquests.sve.sve_metallurgy.13}"
 				""
-				"Washing can recover secondary resources such as &6Silver or Nether Quartz&r. Clean dust can then enter the melting chain; inspect the recipe before routing your fluids."
+				"{ftbquests.sve.sve_metallurgy.14}"
 			]
 			icon: "sve:bismuth_dust"
 			id: "167B0F71A3A3225B"
-			subtitle: "There is more in that crushed ore."
+			subtitle: "{ftbquests.sve.sve_metallurgy.15}"
 			tasks: [
 				{
 					consume_items: false
@@ -106,20 +106,20 @@
 					type: "item"
 				}
 			]
-			title: "Bismuth, Washed Clean"
+			title: "{ftbquests.sve.sve_metallurgy.16}"
 			x: 2.5d
 			y: -3.0d
 		}
 		{
 			dependencies: ["167B0F71A3A3225B"]
 			description: [
-				"Lead follows the same pattern: crushed Lead, Dirty Lead Dust, washing, and clean Lead Dust. Milling has a &625% chance&r for an extra dirty dust; washing has a &620% chance&r for a Silver Nugget."
+				"{ftbquests.sve.sve_metallurgy.17}"
 				""
-				"SVE uses Metallurgy's Molten Lead throughout the active processing chain. Dirty dust can also be melted directly if you prefer its slag output to the washing byproduct."
+				"{ftbquests.sve.sve_metallurgy.18}"
 			]
 			icon: "sve:lead_dust"
 			id: "5B36D7697FD1CC34"
-			subtitle: "Lead has a little extra to offer."
+			subtitle: "{ftbquests.sve.sve_metallurgy.19}"
 			tasks: [
 				{
 					consume_items: false
@@ -134,27 +134,27 @@
 					type: "item"
 				}
 			]
-			title: "A Silver Lining"
+			title: "{ftbquests.sve.sve_metallurgy.20}"
 			x: 5.0d
 			y: -3.0d
 		}
 		{
 			dependencies: ["22F3B418D5AE10E8"]
 			description: [
-				"SVE's Metallurgy alloy ratio is &6three parts Silver to one part Gold for one part Electrum&r. That improves on the base mixer's five Silver and three Gold per ingot."
+				"{ftbquests.sve.sve_metallurgy.21}"
 				""
-				"Use the molten recipe in JEI to plan batches. Finished ingots from any supported source can satisfy this milestone."
+				"{ftbquests.sve.sve_metallurgy.22}"
 			]
 			icon: "oreganized:electrum_ingot"
 			id: "1FB2A44C3D4D4660"
-			subtitle: "The foundry earns its place."
+			subtitle: "{ftbquests.sve.sve_metallurgy.23}"
 			tasks: [{
 				consume_items: false
 				id: "2AE54095F5C97F50"
 				item: "oreganized:electrum_ingot"
 				type: "item"
 			}]
-			title: "A Better Alloy"
+			title: "{ftbquests.sve.sve_metallurgy.24}"
 			x: 7.5d
 			y: -2.0d
 		}
@@ -164,63 +164,63 @@
 				"167B0F71A3A3225B"
 			]
 			description: [
-				"Metallurgy makes the most of your resrouces. The superheated foundry route combines &6three scraps and three ingots worth of Bismuth&r into &6two Iridium ingots&r."
+				"{ftbquests.sve.sve_metallurgy.25}"
 				""
-				"The former Gold-based mixer shortcut is gone. Plan your Bismuth supply and superheated fuel before committing to a batch."
+				"{ftbquests.sve.sve_metallurgy.26}"
 			]
 			icon: "minecraft:netherite_ingot"
 			id: "70F267392E1642D4"
-			subtitle: "Bismuth has an end-game purpose."
+			subtitle: "{ftbquests.sve.sve_metallurgy.27}"
 			tasks: [{
 				consume_items: false
 				id: "1AB5B3F424E6F392"
 				item: "minecraft:netherite_ingot"
 				type: "item"
 			}]
-			title: "Purple Heat"
+			title: "{ftbquests.sve.sve_metallurgy.28}"
 			x: 7.5d
 			y: 1.0d
 		}
 		{
 			dependencies: ["1FB2A44C3D4D4660"]
 			description: [
-				"Molten Void Steel can be cast into ingots and sheets. The Void Casing route combines molten metal with Obsidian in a Casting Basin."
+				"{ftbquests.sve.sve_metallurgy.29}"
 				""
-				"Obtain a Void Steel Ingot and inspect its casting options. Choose the form your next build actually needs."
+				"{ftbquests.sve.sve_metallurgy.30}"
 			]
 			icon: "createutilities:void_steel_ingot"
 			id: "6AE51637EAAE210D"
-			subtitle: "Beyond the ordinary ingot."
+			subtitle: "{ftbquests.sve.sve_metallurgy.31}"
 			tasks: [{
 				consume_items: false
 				id: "38458D102B9FB55B"
 				item: "createutilities:void_steel_ingot"
 				type: "item"
 			}]
-			title: "Cast into the Void"
+			title: "{ftbquests.sve.sve_metallurgy.32}"
 			x: 10.0d
 			y: -2.0d
 		}
 		{
 			dependencies: ["70F267392E1642D4"]
 			description: [
-				"Superheated alloying combines an ingot worth of molten Iridium with &6three Echo Shards&r to make an ingot worth of Molten Echo."
+				"{ftbquests.sve.sve_metallurgy.33}"
 				""
-				"Echo Ingots are needed for some Iron's Spells recipes and top tier equipment."
+				"{ftbquests.sve.sve_metallurgy.34}"
 			]
 			icon: "create_deep_dark:echo_ingot"
 			id: "21406130A979FD8A"
-			subtitle: "A reason to venture deeper."
+			subtitle: "{ftbquests.sve.sve_metallurgy.35}"
 			tasks: [{
 				consume_items: false
 				id: "718845B6C3BC95EC"
 				item: "create_deep_dark:echo_ingot"
 				type: "item"
 			}]
-			title: "An Echo in the Foundry"
+			title: "{ftbquests.sve.sve_metallurgy.36}"
 			x: 10.0d
 			y: 1.0d
 		}
 	]
-	title: "Metallurgy"
+	title: "{ftbquests.sve.sve_metallurgy.37}"
 }
