@@ -25711,7 +25711,7 @@ hash = "dcec617b361d5b1c92d5a8a36ecc0e20ce65d199ec58221a171be2bb253128b9"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/stream.js"
-hash = "f5f9a66d7f542b29f59b0d0481bbc50b4e4d09b316220aa6c2b8087c032a7f90"
+hash = "ff462fecfd5bf760b295207cd162aa73b43347cc21e172614a0f6a6164662b8a"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamAI.js"
@@ -25731,7 +25731,7 @@ hash = "f20d3ccb14f2a52f3d825a4fd8247185e45a78bd281304564be5b7136c91c314"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamCrowd.js"
-hash = "a3e7d8a3919bb81824c4b8f67de4c313992bd27688ca60fcb8cb50f29ae71df7"
+hash = "fcb5e941eb84ccae11bdeff282bfe52879d483451a37a12f1a7c9d4047e7a3fa"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamFeeHook.js"
@@ -25742,16 +25742,20 @@ file = "kubejs/server_scripts/thevalley/stream/streamMissions.js"
 hash = "6bf709615befea102222fa45f07889ea4b4f8834feb1e66df41cd2d1efe3cde6"
 
 [[files]]
+file = "kubejs/server_scripts/thevalley/stream/streamPaidSubs.js"
+hash = "5a94b3f191c627dbe745522dc8255f80ff1e809e4feeb31b36ff4c44a4c97899"
+
+[[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamPhoto.js"
 hash = "e8d4e395b050d1704275e9d5e676e82976b1fe464dbe2d6eb0a0d308465c1cc0"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamRegulars.js"
-hash = "c669baca7685212e456680f6e86261f6cf0e736ce02bd4cfe10318c2f8a9cc8b"
+hash = "4b7b1ff715307a0d62b130d3c12d39dcbc8f0d1f838bd1eaa2ad8c5cf5967362"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamRequests.js"
-hash = "c4e95af39b85edc491a6729ca6a5aae6ae37fa70a937b565000fbfb8498b45c7"
+hash = "ceed12b8f965e93089eb52a74c6d5337c3a796f8fdc5ffcac2db7bb9aba1690b"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamSituation.js"
@@ -25763,7 +25767,7 @@ hash = "87e1ac9ceed874fe26c6217dc5caa6a11aece5c17370628731c9b5ae4b7c7910"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamTemplates.js"
-hash = "2063c8d81fa63167d006ee85579a633b7ef745d830fe2e7875d0d4e6f21fcc8c"
+hash = "7e3d3058db7c3bbb5f7cb17135d1a890e07be48b3a83710f69e15fc0e56c8c5c"
 
 [[files]]
 file = "kubejs/startup_scripts/_config.js"

@@ -28,8 +28,8 @@ global.TV_ASK_LINES = {
   beg_backlash: ["또 구걸함 ㅋㅋ", "구걸 방송 ㄴㄴ", "아 이건 좀;", "나감 ㅂㅂ", "방장 오늘 왜 이럼", "구걸만 하네", "다른 방송 보러 감"],
   gift_ok: ["옜다 이거라도", "선물 보냄 ㅋㅋ", "불쌍해서 하나 줌"],
   gift_no: ["직접 캐요 ㅋㅋ", "선물은 아무나 받나", "노동해라 ㅋㅋ"],
-  sub_ok: ["구독 박음", "구독 눌렀어요", "ㅇㅋ 구독", "팔로우 함"],
-  sub_no: ["이미 했는데요 ㅋㅋ", "구독 구걸 ㄴㄴ", "아까도 말했잖아 ㅋㅋ"],
+  sub_ok: ["팔로우 박음", "팔로우 눌렀어요", "ㅇㅋ 팔로우", "팔로우 함"],
+  sub_no: ["이미 했는데요 ㅋㅋ", "팔로우 구걸 ㄴㄴ", "아까도 말했잖아 ㅋㅋ", "구독은 돈 드는데요 ㅋㅋ"],
   vote_result: ["{w}번 압승 ㅋㅋ", "{w}번이 이김", "투표 결과 {w}번", "{w}번 ㄱㄱ"],
 };
 
@@ -156,7 +156,7 @@ function tvStreamerAsk(player, msg) {
     if (!mem.lastSubAsk || now - mem.lastSubAsk > TV_ASK.subAskCooldownSec * 1000) {
       mem.lastSubAsk = now;
       tvAskPush(player, global.TV_ASK_LINES.sub_ok, 2, 3000, 800);
-      if (Math.random() < 0.4) tvChange(player, 0, 1, "구독 부탁");
+      if (Math.random() < 0.4) tvChange(player, 0, 1, "팔로우 부탁");
     } else {
       tvAskPush(player, global.TV_ASK_LINES.sub_no, 2, 3000, 800);
     }

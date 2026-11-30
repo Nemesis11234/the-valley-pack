@@ -146,6 +146,8 @@ function tvData(player) {
     pd.tvOn = TV.defaultOn ? 1 : 0;
     pd.tvChatOn = 1;
     pd.tvSubs = TV.startSubs;
+    pd.tvPaidSubs = 0;
+    pd.tvPaidPlaySec = 0;
     pd.tvHype = 0;
     pd.tvPending = 0;
     pd.tvDonatedTotal = 0;
@@ -373,7 +375,8 @@ function tvUpdateSidebar(server) {
   server.runCommandSilent(
     `scoreboard objectives add tv_viewers dummy ${tvJson({ text: "시청자 순위", color: "#FF5555" })}`
   );
-  server.runCommandSilent("scoreboard objectives setdisplay sidebar tv_viewers");
+  // 오른쪽 순위는 바닐라 사이드바 대신 각자 켜고 끌 수 있는 화면 표시로 (tvRenderRank, 2026-12-01)
+  server.runCommandSilent("scoreboard objectives setdisplay sidebar");
   server.runCommandSilent(`team add tv_afk ${tvJson({ text: "잠수" })}`);
   server.runCommandSilent(`team modify tv_afk prefix ${tvJson({ text: "[잠수] ", color: "gray" })}`);
 }
@@ -385,6 +388,39 @@ function tvSetSidebarScore(player) {
   } else {
     server.runCommandSilent(`scoreboard players reset ${tvName(player)} tv_viewers`);
   }
+}
+
+// 화면 오른쪽 "시청자 순위" (각자 /방송 메뉴나 /방송 순위 켜기·끄기로)
+const TV_RANK_MAX = 8;
+function tvRankOn(player) {
+  let v = tvData(player).tvRankOn;
+  return v === undefined || v === null || Number(v) != 0;
+}
+function tvRenderRank(player) {
+  let paint = {};
+  let rows = [];
+  if (tvRankOn(player)) {
+    player.server.players.forEach((p) => {
+      if (p.isFake() || !tvIsOn(p)) return;
+      rows.push({ name: tvName(p), v: tvViewers(p), afk: tvAfkSec(p) > TV.afkHardSec });
+    });
+    rows.sort((a, b) => b.v - a.v);
+  }
+  let title = rows.length ? "시청자 순위" : "";
+  paint.tvRankTitle = { type: "text", x: -5, y: -60, text: title, color: "#FF5555", alignX: "right", alignY: "center", scale: 0.9 };
+  for (let i = 0; i < TV_RANK_MAX; i++) {
+    let r = rows[i];
+    let me = r && r.name == tvName(player);
+    let text = r ? `${r.afk ? "§7[잠수] " : ""}${me ? "§e" : "§f"}${r.name} §c${tvFmt(r.v)}` : "";
+    paint["tvRank" + i] = { type: "text", x: -5, y: -48 + i * 10, text: text, color: "#FFFFFF", alignX: "right", alignY: "center", scale: 0.9 };
+  }
+  player.paint(paint);
+}
+function tvToggleRank(player, on) {
+  tvData(player).tvRankOn = on ? 1 : 0;
+  tvRenderRank(player);
+  player.tell(Text.of(`[방송] 화면 오른쪽 시청자 순위 ${on ? "켬" : "끔"}`).gray());
+  return 1;
 }
 
 // ───────────── 최근 행동 기록 (AI 상황 설명용, 최근 90초) ─────────────
@@ -436,7 +472,7 @@ function tvChange(player, hypeDelta, subsDelta, reason) {
   if (mem.changes.length > 12) mem.changes.shift();
   if (diff != 0 || subsDelta) {
     let sign = diff >= 0 ? "+" : "";
-    let subsText = subsDelta ? `  (구독자 ${subsDelta > 0 ? "+" : ""}${subsDelta})` : "";
+    let subsText = subsDelta ? `  (팔로워 ${subsDelta > 0 ? "+" : ""}${subsDelta})` : "";
     tvActionbar(player, `${sign}${tvFmt(diff)} 시청자 · ${reason}${subsText}`, diff >= 0 ? "#7EE0A1" : "#F28B82");
   }
   tvSessionNote(player, diff, reason);
@@ -465,6 +501,7 @@ function tvEvent(player, hype, subs, reason, category, vars) {
   if (!tvIsOn(player)) return;
   tvMarkActive(player);
   tvChange(player, hype, subs, reason);
+  if (hype > 0 && typeof tvPaidOnEvent == "function") tvPaidOnEvent(player, hype); // 큰 장면에 가끔 유료 구독
   if (Math.abs(hype) >= 15) tvMem(player).bigEventAt = tvNow(); // 큰 장면 직후엔 딴소리(평화롭다 등) 안 함
   // 큰 장면은 AI가 이어서 반응 (템플릿은 1줄만 먼저)
   let aiUsed = Math.abs(hype) >= TV.aiEventMinHype && global.tvAiRequest && global.tvAiRequest(player, "event", reason);
@@ -500,8 +537,10 @@ function tvDonate(player, opt) {
   let pd = tvData(player);
   let mem = tvMem(player);
   let amount = tvPickDonation(player, (opt && opt.boost) || 0);
-  let viewer = tvPickDonor(player, amount);
+  // 가끔 다른 플레이어 방송 단골이 와서 후원 (→ 그 방송에 "외화 유출" 알림)
+  let viewer = (typeof tvLeakStealDonor == "function" && tvLeakStealDonor(player, amount)) || tvPickDonor(player, amount);
   let regular = tvRegDonated(player, viewer.name, amount);
+  if (typeof tvLeakNotify == "function") tvLeakNotify(player, viewer.name, amount);
 
   let troll = !(opt && (opt.reason || opt.begged)) && Math.random() < TV.trollChance;
   pd.tvPending = Number(pd.tvPending) + amount;
@@ -990,6 +1029,8 @@ function tvSecond(player) {
   pd.tvHype = tvHype(player) * factor;
   if (pd.tvHype < 0.05) pd.tvHype = 0;
 
+  // 화면 오른쪽 시청자 순위 (방송을 안 켜도 보임, 각자 끄기 가능) 5초마다
+  if (player.age % (TV_TICKS_PER_SEC * 5) < TV_TICKS_PER_SEC) tvRenderRank(player);
   if (!on) return;
 
   // 잠수 단계
@@ -1548,7 +1589,7 @@ function tvRecapLines(r) {
   let lines = [
     "§c━━━━━━ 오늘 방송 결산 ━━━━━━",
     `§f방송 시간 §e${min >= 60 ? Math.floor(min / 60) + "시간 " + (min % 60) + "분" : min + "분"}§f · 최고 시청자 §e${tvFmt(r.peak)}§f명`,
-    `§f구독자 §e${tvFmt(r.subsStart)} → ${tvFmt(r.subsEnd)}§f (${r.subsEnd - r.subsStart >= 0 ? "+" : ""}${tvFmt(r.subsEnd - r.subsStart)})`,
+    `§f팔로워 §e${tvFmt(r.subsStart)} → ${tvFmt(r.subsEnd)}§f (${r.subsEnd - r.subsStart >= 0 ? "+" : ""}${tvFmt(r.subsEnd - r.subsStart)})`,
     `§f받은 후원 §e${tvFmt(r.donated)}§f (${r.donations}회) · 미션 성공 §e${r.missions}§f번`,
   ];
   if (r.topDonation) lines.push(`§f최고 후원 §e${tvFmt(r.topDonation.amount)}§f · ${r.topDonation.from}`);
@@ -1586,7 +1627,7 @@ function tvRecapAi(player, recap) {
   let parts = [
     `방송 ${min}분`,
     `최고 시청자 ${recap.peak}명`,
-    `구독자 ${recap.subsStart}→${recap.subsEnd}`,
+    `팔로워 ${recap.subsStart}→${recap.subsEnd}`,
     `후원 ${recap.donations}회 ${recap.donated}원`,
     `미션 성공 ${recap.missions}번`,
   ];
@@ -1620,7 +1661,7 @@ function tvCheckTrophies(player) {
     let name = tvName(player);
     player.server.runCommandSilent(`give ${name} ${t.block}{BlockEntityTag:{Trophy:"${t.id}"}}`);
     player.server.runCommandSilent(
-      `tellraw @a ${tvJson([{ text: "[방송] ", color: "#FF5555" }, { text: `${name}님 구독자 ${tvFmt(t.subs)}명 달성! `, color: "#FFFFFF" }, { text: t.name, color: t.color, bold: true }])}`
+      `tellraw @a ${tvJson([{ text: "[방송] ", color: "#FF5555" }, { text: `${name}님 팔로워 ${tvFmt(t.subs)}명 달성! `, color: "#FFFFFF" }, { text: t.name, color: t.color, bold: true }])}`
     );
     player.server.runCommandSilent(`execute as ${name} at @s run playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 1 1`);
     tvViewerChat(player, "trophy", { item: t.name }, 4, 6);
@@ -1736,7 +1777,8 @@ function tvStats(player) {
   let mem = tvMem(player);
   let lines = [
     `§c[방송 통계]§r ${tvIsOn(player) ? "§aON" : "§7OFF"}`,
-    `§f시청자 §e${tvFmt(tvViewers(player))}§f = 구독자 §e${tvFmt(tvSubs(player))}§f × 화제성 §e${(1 + tvHype(player) / 100).toFixed(2)}배`,
+    `§f시청자 §e${tvFmt(tvViewers(player))}§f = 팔로워 §e${tvFmt(tvSubs(player))}§f × 화제성 §e${(1 + tvHype(player) / 100).toFixed(2)}배`,
+    typeof tvPaidStatusLine == "function" ? tvPaidStatusLine(player) : "",
     `§f등급 §e${tier.name}§f (정산 수수료 ${Math.round(tier.fee * 100)}%)`,
     `§f미정산 후원금 §e${tvFmt(pd.tvPending)}§7 (병원비는 계좌에서 먼저, 모자라면 여기서)`,
     `§f누적 후원 §e${tvFmt(pd.tvDonatedTotal)}§f · 해골 광산 최고 ${pd.tvSkullBest}구간`,
@@ -1744,9 +1786,11 @@ function tvStats(player) {
   ];
   mem.changes.slice(-6).reverse().forEach((c) => {
     let sign = c.diff >= 0 ? "§a+" : "§c";
-    lines.push(`  ${sign}${tvFmt(c.diff)}§7 · ${c.reason}${c.subs ? ` (구독자 ${c.subs > 0 ? "+" : ""}${c.subs})` : ""}`);
+    lines.push(`  ${sign}${tvFmt(c.diff)}§7 · ${c.reason}${c.subs ? ` (팔로워 ${c.subs > 0 ? "+" : ""}${c.subs})` : ""}`);
   });
-  lines.forEach((l) => player.tell(l));
+  lines.forEach((l) => {
+    if (l) player.tell(l);
+  });
   if (Number(pd.tvPending) > 0) tvSettleHint(player, false);
   return 1;
 }
@@ -1796,7 +1840,8 @@ function tvOpenMenu(player) {
         slot.resetClickHandlers();
         slot.item = tvMenuItem(on ? "minecraft:redstone_torch" : "minecraft:lever", on ? "● 방송 중" : "방송 꺼짐", on ? "#FF5555" : "#AAAAAA", [
           `시청자 ${tvFmt(tvViewers(player))}명`,
-          `구독자 ${tvFmt(tvSubs(player))}명 · 등급 ${tier.name}`,
+          `팔로워 ${tvFmt(tvSubs(player))}명 · 등급 ${tier.name}`,
+          typeof tvPaidSubs == "function" ? `구독자 ${tvFmt(tvPaidSubs(player))}명 (방송 2시간마다 1명당 50원)` : "",
           `누적 후원 ${tvFmt(pd.tvDonatedTotal)}`,
         ]);
       });
@@ -1815,6 +1860,11 @@ function tvOpenMenu(player) {
       let chatOn = Number(pd.tvChatOn) == 1;
       tvBtn(gui, 6, 1, tvMenuItem("minecraft:oak_sign", chatOn ? "방송 채팅창 끄기" : "방송 채팅창 켜기", "#FFFFFF", [chatOn ? "화면 왼쪽 채팅창을 숨겨요" : "화면 왼쪽 채팅창을 보여요"]), (e) => {
         tvToggleChat(player, Number(tvData(player).tvChatOn) != 1);
+        draw();
+      });
+      let rankOn = tvRankOn(player);
+      tvBtn(gui, 2, 2, tvMenuItem("minecraft:item_frame", rankOn ? "시청자 순위 끄기" : "시청자 순위 켜기", "#FF8A80", [rankOn ? "화면 오른쪽 순위를 숨겨요" : "화면 오른쪽 순위를 보여요"]), (e) => {
+        tvToggleRank(player, !tvRankOn(player));
         draw();
       });
       let ov = tvOverlay(player);
@@ -1895,7 +1945,7 @@ function tvResetPlayer(player) {
   }
   tvSetSidebarScore(player);
   tvRenderChat(player);
-  player.tell(Text.of("[방송] 방송 데이터가 초기화됐어요 (구독자·후원금·기록).").yellow());
+  player.tell(Text.of("[방송] 방송 데이터가 초기화됐어요 (팔로워·구독자·후원금·기록).").yellow());
 }
 
 function tvResetAll(server, by) {
@@ -1920,6 +1970,11 @@ ServerEvents.commandRegistry((event) => {
       .then(Commands.literal(words.stats).executes(run(tvStats)))
       .then(Commands.literal(words.settle).executes(run(tvSettle)))
       .then(Commands.literal(words.send).executes(run(tvRequestSend)))
+      .then(
+        Commands.literal(words.rank)
+          .then(Commands.literal(words.on).executes(run((p) => tvToggleRank(p, true))))
+          .then(Commands.literal(words.off).executes(run((p) => tvToggleRank(p, false))))
+      )
       .then(Commands.literal("ai").requires((src) => src.hasPermission(2)).executes(run((p) => (global.tvAiStats ? global.tvAiStats(p) : 0))))
       .then(
         Commands.literal(words.reset)
@@ -1944,8 +1999,8 @@ ServerEvents.commandRegistry((event) => {
           .then(Commands.literal(words.on).executes(run((p) => tvToggleChat(p, true))))
           .then(Commands.literal(words.off).executes(run((p) => tvToggleChat(p, false))))
       );
-  event.register(build("stream", { on: "on", off: "off", stats: "stats", settle: "settle", chat: "chat", reset: "reset", all: "all", send: "send" }));
-  event.register(build("방송", { on: "켜기", off: "끄기", stats: "통계", settle: "정산", chat: "채팅", reset: "초기화", all: "전원", send: "보내기" }));
+  event.register(build("stream", { on: "on", off: "off", stats: "stats", settle: "settle", chat: "chat", reset: "reset", all: "all", send: "send", rank: "rank" }));
+  event.register(build("방송", { on: "켜기", off: "끄기", stats: "통계", settle: "정산", chat: "채팅", reset: "초기화", all: "전원", send: "보내기", rank: "순위" }));
 });
 
 ServerEvents.loaded((e) => {
