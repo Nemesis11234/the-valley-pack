@@ -25711,7 +25711,7 @@ hash = "dcec617b361d5b1c92d5a8a36ecc0e20ce65d199ec58221a171be2bb253128b9"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/stream.js"
-hash = "3a446deb9572ec93e2a7d11c55c3cb2a163d1c7effdd8dda262ed8e66842e2d9"
+hash = "f5a3ee853a717b64eb57af3574961678b70a8b4b98d4d4af0c5ccedcdc381bcf"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamAI.js"
@@ -25743,7 +25743,7 @@ hash = "6bf709615befea102222fa45f07889ea4b4f8834feb1e66df41cd2d1efe3cde6"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamPaidSubs.js"
-hash = "5a94b3f191c627dbe745522dc8255f80ff1e809e4feeb31b36ff4c44a4c97899"
+hash = "5a8983acd514d0432f652eefbd3c6d25ccd2f04108378c29f34ffbec03cd1b2e"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamPhoto.js"
