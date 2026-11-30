@@ -12,7 +12,7 @@ const TV_REG = {
   chatShare: 0.35, // 시청자 채팅 중 단골이 치는 비율
   donateShare: 0.5, // 후원 중 단골이 하는 비율
   bigDonorShare: 0.35, // 5천원 이상 후원 중 큰손(후원 상위 5명 단골, 지갑이 되는 사람)이 하는 비율
-  newRegularMin: 5000, // 단골 아닌 시청자가 이 이상 후원하면 단골이 됨
+  newRegularMin: 2000, // 단골 아닌 시청자가 이 이상 후원하면 단골이 됨 (경제 초반엔 후원 최대가 2천 원대라 낮춤)
   greetCount: [2, 4], // 방송 켤 때 인사하는 단골 수
   memoryMax: 15, // 기억해 두는 장면 수
   memoryChatChance: 0.08, // 평소 잡담 중 기억 꺼내는 비율
@@ -68,8 +68,8 @@ function tvRegViewer(name) {
 function tvRegBigDonors(player, n) {
   let regs = tvRegGet(player);
   return Object.keys(regs)
-    .filter((k) => regs[k].d > 0)
-    .sort((a, b) => regs[b].d - regs[a].d)
+    .filter((k) => Number(regs[k].b) > 0) // 큰손 = 큰 후원(3천 원 이상)을 한 단골
+    .sort((a, b) => Number(regs[b].b) - Number(regs[a].b))
     .slice(0, n || 2);
 }
 
@@ -133,7 +133,13 @@ function tvPickDonor(player, amount) {
   let now = tvNow();
   let others = amount >= 3000 ? tvOtherBigDonors(player) : {};
   let banned = (n) => typeof tvIsBanned == "function" && tvIsBanned(player, n);
-  let recentBig = (n) => amount >= 3000 && mem.bigDonors && mem.bigDonors[n] && now - mem.bigDonors[n] < 1800000;
+  // 큰 후원 뒤 30분은 쉬고, 그 뒤 1시간에 걸쳐 천천히 다시 할 마음이 생김 (쿨타임 끝나자마자 후원 X)
+  let recentBig = (n) => {
+    if (amount < 3000 || !mem.bigDonors || !mem.bigDonors[n]) return false;
+    let gap = now - mem.bigDonors[n];
+    if (gap < 1800000) return true;
+    return Math.random() > Math.min(1, (gap - 1800000) / 3600000);
+  };
   let fits = (v) => v && !banned(v.name) && !recentBig(v.name) && !others[v.name] && tvWalletMax(player, v) >= amount;
   let pick = null;
   if (amount >= 5000 && Math.random() < TV_REG.bigDonorShare) {
@@ -166,50 +172,29 @@ function tvPickDonor(player, amount) {
   return pick;
 }
 
-// ───────────── 외화 유출 ─────────────
-// 내 방송 단골이 다른 플레이어 방송에서 후원하면 내 채팅에 "다른 방(OO)에 「닉」 외화 유출" (가끔)
-const TV_LEAK = {
-  stealChance: 0.08, // 다른 사람이 방송 중일 때, 후원(3천 원 미만) 중 그 사람 단골이 와서 하는 비율
-  noticeChance: 0.5, // 단골이 다른 방에서 후원했을 때 내 채팅에 알림이 뜰 확률
-  gapMs: 1500000, // 한 방송에 알림은 25분에 한 번
-  minAmount: 500, // 이보다 작은 후원은 알림 안 함
-  lines: ["외화 유출 ㄷㄷ", "배신이다 ㅋㅋㅋ", "@{x} 여기도 좀 쏴줘요", "방장 서운하겠다 ㅋㅋ", "외화 유출 막아라", "{x}님 거기서 뭐 함 ㅋㅋ", "양다리 ㄷㄷ", "우리 방엔 언제 쏨 ㅋㅋ", "ㅋㅋㅋ 외화 유출"],
+// ───────────── 다른 방에서 온 후원 ─────────────
+// 다른 플레이어가 방송 중이면, 가끔 그 방송 단골이 내 방송에 와서 후원하며 "OO님 방에서 왔어요" (2026-12-01)
+const TV_VISIT = {
+  chance: 0.08, // 다른 사람이 방송 중일 때, 후원(3천 원 미만) 중 그 사람 단골이 와서 하는 비율
+  messages: ["{o}님 방에서 왔어요 ㅎㅎ", "{o}님 방송 보다가 넘어왔어요", "{o}님 방 단골인데 여기도 재밌네요", "{o}님이 여기 재밌다고 해서 와 봄", "{o}님 방에서 놀러 옴 ㅋㅋ", "{o}님 방 갔다가 들렀어요", "{o}님 방송 잠깐 쉬길래 왔어요"],
 };
-// 이번 후원을 다른 방송의 단골이 하게 할지 (하면 그 시청자, 아니면 null)
-function tvLeakStealDonor(player, amount) {
-  if (amount >= 3000 || Math.random() >= TV_LEAK.stealChance) return null;
+// 이번 후원을 다른 방송 단골이 하게 할지. 하면 { viewer, from } 아니면 null
+function tvVisitDonor(player, amount) {
+  if (amount >= 3000 || Math.random() >= TV_VISIT.chance) return null;
   let cands = [];
   try {
     player.server.players.forEach((o) => {
       if (o.isFake() || String(o.username) == String(player.username) || !tvIsOn(o)) return;
       Object.keys(tvRegGet(o)).forEach((n) => {
-        if (!tvRegGet(player)[n] && !(typeof tvIsBanned == "function" && tvIsBanned(player, n))) cands.push(n);
+        if (!tvRegGet(player)[n] && !(typeof tvIsBanned == "function" && tvIsBanned(player, n))) cands.push({ n: n, from: tvName(o) });
       });
     });
   } catch (err) {
     return null;
   }
-  return cands.length ? tvRegViewer(tvRand(cands)) : null;
-}
-// 후원이 끝난 뒤: 그 시청자가 단골인 다른 방송에 알림
-function tvLeakNotify(player, viewerName, amount) {
-  try {
-    player.server.players.forEach((o) => {
-      if (o.isFake() || String(o.username) == String(player.username) || !tvIsOn(o)) return;
-      if (amount < TV_LEAK.minAmount || !tvRegGet(o)[viewerName]) return;
-      let om = tvMem(o);
-      if (tvNow() - (om.leakAt || 0) < TV_LEAK.gapMs || Math.random() >= TV_LEAK.noticeChance) return;
-      om.leakAt = tvNow();
-      tvPushChat(o, "[알림]", "#FF8A65", `다른 방(${tvName(player)})에 「${viewerName}」 외화 유출 ${tvFmt(amount)}원`, true);
-      for (let i = 0; i < 1 + Math.floor(Math.random() * 2); i++) {
-        let w = tvPickViewer(o);
-        if (w.name == viewerName) continue;
-        om.queue.push({ at: tvNow() + 1500 + Math.random() * 3500, name: w.name, color: w.color, msg: tvFill(tvRand(TV_LEAK.lines), { x: viewerName }) });
-      }
-    });
-  } catch (err) {
-    // 무시
-  }
+  if (!cands.length) return null;
+  let c = tvRand(cands);
+  return { viewer: tvRegViewer(c.n), from: c.from };
 }
 
 // 후원 기록. 단골이면 누적, 아니면 큰 후원일 때 새 단골. 단골이면 true
@@ -217,6 +202,7 @@ function tvRegDonated(player, name, amount) {
   let regs = tvRegGet(player);
   if (regs[name]) {
     regs[name].d = (Number(regs[name].d) || 0) + amount;
+    if (amount >= 3000) regs[name].b = (Number(regs[name].b) || 0) + amount; // 큰 후원만 따로
     tvRegSave(player, regs);
     return true;
   }
@@ -227,7 +213,7 @@ function tvRegDonated(player, name, amount) {
     names.sort((a, b) => regs[a].v + regs[a].d / 1000 - (regs[b].v + regs[b].d / 1000));
     delete regs[names[0]];
   }
-  regs[name] = { v: 1, d: amount };
+  regs[name] = { v: 1, d: amount, b: amount >= 3000 ? amount : 0 };
   tvRegSave(player, regs);
   let mem = tvMem(player);
   let v = tvRegViewer(name);

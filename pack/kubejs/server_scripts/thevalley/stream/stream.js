@@ -523,12 +523,43 @@ function tvRoundCoins(n) {
 
 // 후원 금액 뽑기: 100원 ~ 최대치 사이 랜덤 (파레토 분포: 작은 금액이 대부분, 큰 금액은 드묾)
 // boost: 큰 장면 보너스 배수
+// 서버 경제에 맞춘 후원 최대 금액 (2026-12-01): 접속 중인 플레이어 계좌 잔액의 중간값으로 정함
+//  - 초반(잔액이 적을 때)엔 후원도 작게, 다들 돈이 쌓이면 점점 크게. 5분마다 다시 계산
+//  - 최대 = clamp(econBase + 중간값 × econRatio, econMin, donationMax)
+let tvEconCache = { at: 0, cap: 0, median: 0 };
+function tvDonationCap(player) {
+  let now = tvNow();
+  if (now - tvEconCache.at < 300000 && tvEconCache.cap > 0) return tvEconCache.cap;
+  let bals = [];
+  try {
+    player.server.players.forEach((p) => {
+      if (p.isFake()) return;
+      try {
+        let acc = global.getPersonalOrCurioAccount(p.level, p);
+        if (acc) bals.push(Number(acc.getBalance()) || 0);
+      } catch (err) {
+        // 계좌 없음
+      }
+    });
+  } catch (err) {
+    bals = [];
+  }
+  bals.sort((a, b) => a - b);
+  let median = bals.length ? bals[Math.floor(bals.length / 2)] : 0;
+  let cap = Math.round(Math.max(TV.econMin, Math.min(TV.donationMax, TV.econBase + median * TV.econRatio)) / 100) * 100;
+  tvEconCache = { at: now, cap: cap, median: median };
+  return cap;
+}
+
 function tvPickDonation(player, boost) {
   let alpha = TV.donationAlphaLow - (TV.donationAlphaLow - TV.donationAlphaHigh) * tvBusy(player);
   let u = Math.max(1e-9, Math.random());
   let amount = TV.donationMin / Math.pow(u, 1 / alpha);
   amount *= boost ? 1 + boost : 1;
-  return Math.min(TV.donationMax, tvRoundCoins(amount));
+  // 경제 초반엔 금액 전체를 줄임 (최대가 2,300원이면 약 0.4배, 1만 원이면 1배)
+  let cap = tvDonationCap(player);
+  amount *= Math.max(0.4, cap / TV.donationMax);
+  return Math.max(TV.donationMin, Math.min(cap, tvRoundCoins(amount)));
 }
 
 function tvDonate(player, opt) {
@@ -537,10 +568,10 @@ function tvDonate(player, opt) {
   let pd = tvData(player);
   let mem = tvMem(player);
   let amount = tvPickDonation(player, (opt && opt.boost) || 0);
-  // 가끔 다른 플레이어 방송 단골이 와서 후원 (→ 그 방송에 "외화 유출" 알림)
-  let viewer = (typeof tvLeakStealDonor == "function" && tvLeakStealDonor(player, amount)) || tvPickDonor(player, amount);
+  // 가끔 다른 플레이어 방송 단골이 와서 후원 ("OO님 방에서 왔어요")
+  let visit = typeof tvVisitDonor == "function" ? tvVisitDonor(player, amount) : null;
+  let viewer = visit ? visit.viewer : tvPickDonor(player, amount);
   let regular = tvRegDonated(player, viewer.name, amount);
-  if (typeof tvLeakNotify == "function") tvLeakNotify(player, viewer.name, amount);
 
   let troll = !(opt && (opt.reason || opt.begged)) && Math.random() < TV.trollChance;
   pd.tvPending = Number(pd.tvPending) + amount;
@@ -553,6 +584,8 @@ function tvDonate(player, opt) {
     let done = tvTroll(player, viewer);
     let why = { home: "집이라서 봐줌", boss: "보스전이라 봐줌", hp: "피 없어서 봐줌", sleep: "자는 중이라 봐줌" }[mem.trollSkip];
     message = done ? done : why && Math.random() < 0.7 ? why : tvRand(global.TV_TEMPLATES.troll_skip);
+  } else if (visit) {
+    message = tvFill(tvRand(TV_VISIT.messages), { o: visit.from });
   } else if (opt && opt.begged) {
     message = tvRand(global.TV_ASK_LINES.beg_donate); // 스트리머가 졸라서 받은 후원
   } else if (opt && opt.reason) {
