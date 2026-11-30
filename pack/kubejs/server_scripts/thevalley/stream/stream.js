@@ -1146,6 +1146,52 @@ const TV_RARE_ORES = {
   "minecraft:ancient_debris": "고대 잔해",
 };
 
+// ───────────── 무슨 일을 하는지 더 정확히 (2026-12-01) ─────────────
+// 블록을 놓는다고 다 건축이 아니고, 나무 블록을 부순다고 다 벌목이 아님
+//  - 내가 놓은 블록을 다시 부수면 "철거" (벌목·광질·수확으로 안 셈, 광석 이벤트·미션도 X)
+//  - 원목은 주변에 나뭇잎이 있을 때만 "벌목" (나무집 원목 부수기는 철거)
+//  - 발밑에 놓는 블록은 "발판"(기둥 타기·다리 놓기), 횃불·상자·작업대 같은 건 "설치" → 건축으로 안 셈
+//  - 덜 자란 작물을 부수면 수확이 아니라 "덜 자란 작물"
+function tvPosKey(b) {
+  return `${Math.floor(b.x)},${Math.floor(b.y)},${Math.floor(b.z)}`;
+}
+function tvPlacedMap(player) {
+  let mem = tvMem(player);
+  return mem.placedPos || (mem.placedPos = {});
+}
+function tvWasPlaced(player, b) {
+  let m = tvPlacedMap(player);
+  let k = tvPosKey(b);
+  let t = m[k];
+  return !!(t && tvNow() - t < 3600000);
+}
+function tvNaturalLog(b) {
+  // 원목 근처(옆·위 6칸)에 나뭇잎이 있으면 자연 나무로 봄
+  let offs = [[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2], [1, 1], [-1, -1]];
+  for (let k = 0; k <= 6; k++) {
+    for (let i = 0; i < offs.length; i++) {
+      try {
+        let id = String(b.offset(offs[i][0], k, offs[i][1]).id);
+        if (/leaves|wart_block|shroomlight/.test(id)) return true;
+      } catch (err) {
+        return true; // 확인 못 하면 예전처럼 벌목으로
+      }
+    }
+  }
+  return false;
+}
+function tvRipeCrop(b) {
+  try {
+    let bs = b.blockState;
+    let bl = bs.block;
+    if (typeof bl.isMaxAge === "function") return !!bl.isMaxAge(bs);
+  } catch (err) {
+    // 확인 못 하면 수확으로
+  }
+  return true;
+}
+const TV_UTILITY_BLOCK = /torch|lantern|chest|barrel|crafting_table|furnace|smoker|anvil|bed$|_bed|sign|campfire|hopper|rail|ladder|scaffolding|shipping_bin|sprinkler|water_|bucket|jukebox|enchanting|brewing|composter|grindstone|stonecutter|loom|smithing|cartography|fletching|lectern|bell|spawner|item_frame|flower_pot|candle/;
+
 BlockEvents.broken((e) => {
   let player = e.player;
   if (!player || player.isFake()) return;
@@ -1161,8 +1207,17 @@ BlockEvents.broken((e) => {
   } catch (err) {
     // 태그 확인 실패
   }
+  if (tvWasPlaced(player, e.block)) {
+    // 내가 놓았던 블록 → 철거 (광석·나무로 안 셈). 표시는 그대로 둠 (다른 스크립트도 같은 판정을 하게)
+    tvNote(player, `철거 ${koBlock}`, 1);
+    return;
+  }
+  if (isLog && !tvNaturalLog(e.block)) {
+    tvNote(player, `철거 ${koBlock}`, 1);
+    return;
+  }
   if (isLog) tvNote(player, `벤 나무 ${koBlock}`, 1);
-  else if (isCrop || /crop|wheat|carrot|potato|beetroot|melon|pumpkin|berry|grape|tomato|rice/.test(short)) tvNote(player, `수확 ${koBlock}`, 1);
+  else if (isCrop || /crop|wheat|carrot|potato|beetroot|melon|pumpkin|berry|grape|tomato|rice/.test(short)) tvNote(player, tvRipeCrop(e.block) ? `수확 ${koBlock}` : `덜 자란 작물 ${koBlock}`, 1);
   else if (/dirt|grass_block|sand|gravel|clay|mud|farmland|podzol/.test(short)) tvNote(player, `판 흙 ${koBlock}`, 1);
   else if (/leaves|grass|fern|flower|vine|torch|snow$/.test(short)) {
     // 잎·풀·횃불 등은 기록 안 함
@@ -1175,7 +1230,7 @@ BlockEvents.broken((e) => {
     let first = tvFirst(player, "ore:" + id);
     tvEvent(player, Math.round(20 * tvDaily(player, "ore:" + id)), first ? 3 : 0, first ? `첫 ${label}!` : label, "rare_ore", { item: label });
   }
-  if (id.indexOf("_ore") >= 0 || id == "minecraft:ancient_debris" || e.block.hasTag("minecraft:logs")) tvMissionProgress(player, "mine", 1);
+  if (id.indexOf("_ore") >= 0 || id == "minecraft:ancient_debris" || isLog) tvMissionProgress(player, "mine", 1);
 });
 
 EntityEvents.death((e) => {
@@ -1282,7 +1337,26 @@ BlockEvents.placed((e) => {
     crop = false;
   }
   let koPlaced = tvBlockName(e.block.id);
+  let pm = tvPlacedMap(e.player);
+  // 작물·묘목 자리는 표시 안 함 (나중에 수확·자란 나무를 철거로 착각하지 않게)
+  if (!(crop || /crop|sapling|seed|propagule|fungus/.test(pid))) pm[tvPosKey(e.block)] = tvNow();
+  else delete pm[tvPosKey(e.block)];
+  let pk = Object.keys(pm);
+  if (pk.length > 600) pk.forEach((k) => {
+    if (tvNow() - pm[k] > 3600000) delete pm[k];
+  });
+  // 발밑(내 바로 아래 칸 근처)에 놓으면 기둥 타기·다리 놓기
+  let footing = false;
+  try {
+    let px = Math.floor(Number(e.player.x)), py = Math.floor(Number(e.player.y)), pz = Math.floor(Number(e.player.z));
+    let bx = Math.floor(e.block.x), by = Math.floor(e.block.y), bz = Math.floor(e.block.z);
+    footing = (by == py - 1 || by == py - 2) && Math.abs(bx - px) <= 1 && Math.abs(bz - pz) <= 1;
+  } catch (err) {
+    footing = false;
+  }
   if (crop || /crop|sapling|seed/.test(pid)) tvNote(e.player, `심은 작물 ${koPlaced}`, 1);
+  else if (TV_UTILITY_BLOCK.test(pid)) tvNote(e.player, `설치 ${koPlaced}`, 1);
+  else if (footing) tvNote(e.player, `발판 ${koPlaced}`, 1);
   else tvNote(e.player, `놓은 블록 ${koPlaced}`, 1);
 });
 
