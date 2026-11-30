@@ -90,7 +90,32 @@ async function download(url, dest, label) {
   });
   const tmp = dest + '.part';
   await pipeline(body, fs.createWriteStream(tmp));
+  // 끝까지 받았는지 확인 (중간에 끊기거나 백신이 건드리면 압축 풀 때 "invalid stored block lengths")
+  if (total && got !== total) {
+    await fsp.rm(tmp, { force: true });
+    throw new Error(`다운로드가 중간에 끊겼어요 (${got}/${total} 바이트): ${label}`);
+  }
   await fsp.rename(tmp, dest);
+}
+
+// zip 받아서 풀기. 깨졌으면 최대 3번 다시 받음
+async function downloadAndExtract(url, zip, dir, label, stage) {
+  let lastErr;
+  for (let i = 1; i <= 3; i++) {
+    try {
+      await download(url, zip, i > 1 ? `${label} (다시 시도 ${i}/3)` : label);
+      progress(stage, '압축 푸는 중', null);
+      await fsp.rm(dir, { recursive: true, force: true });
+      await extract(zip, { dir });
+      await fsp.rm(zip, { force: true });
+      return;
+    } catch (e) {
+      lastErr = e;
+      log('다운로드/압축 풀기 실패', `${i}/3`, e.message);
+      await fsp.rm(zip, { force: true });
+    }
+  }
+  throw new Error(`${lastErr.message} — 3번 시도했지만 실패했어요. 백신 실시간 감시를 잠깐 끄고 다시 해보세요.`);
 }
 
 async function sha1File(p) {
@@ -292,11 +317,7 @@ async function ensureJava() {
   if (java) return java;
   progress('Java 17 설치 중', '다운로드 준비', 0);
   const zip = path.join(BASE, 'downloads', 'java17.zip');
-  await download('https://api.adoptium.net/v3/binary/latest/17/ga/windows/x64/jre/hotspot/normal/eclipse', zip, 'Java 17 다운로드 중');
-  progress('Java 17 설치 중', '압축 푸는 중', null);
-  await fsp.rm(JAVA_DIR, { recursive: true, force: true });
-  await extract(zip, { dir: JAVA_DIR });
-  await fsp.rm(zip, { force: true });
+  await downloadAndExtract('https://api.adoptium.net/v3/binary/latest/17/ga/windows/x64/jre/hotspot/normal/eclipse', zip, JAVA_DIR, 'Java 17 다운로드 중', 'Java 17 설치 중');
   java = findJava();
   if (!java) throw new Error('Java 설치 후에도 javaw.exe를 찾지 못했어요.');
   return java;
@@ -312,17 +333,13 @@ async function ensurePrism() {
   const asset = pick(/Windows-MinGW-w64-Portable.*\.zip$/i) || pick(/Windows-MSVC-Portable.*\.zip$/i) || pick(/Windows.*Portable.*\.zip$/i);
   if (!asset) throw new Error('Prism 포터블 파일을 찾지 못했어요.');
   const zip = path.join(BASE, 'downloads', asset.name);
-  await download(asset.browser_download_url, zip, 'Prism 다운로드 중');
-  progress('Prism 설치 중', '압축 푸는 중', null);
   const tmp = path.join(BASE, 'prism_tmp');
-  await fsp.rm(tmp, { recursive: true, force: true });
-  await extract(zip, { dir: tmp });
+  await downloadAndExtract(asset.browser_download_url, zip, tmp, 'Prism 다운로드 중', 'Prism 설치 중');
   const exe = findFile(tmp, 'prismlauncher.exe', 2);
   if (!exe) throw new Error('Prism 실행 파일을 찾지 못했어요.');
   await fsp.rm(PRISM_DIR, { recursive: true, force: true });
   await fsp.rename(path.dirname(exe), PRISM_DIR);
   await fsp.rm(tmp, { recursive: true, force: true });
-  await fsp.rm(zip, { force: true });
   return prismExe();
 }
 
