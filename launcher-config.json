@@ -12,6 +12,12 @@
   "notices": [
     {
       "tag": "공지",
+      "text": "서버 운영 시각은 18시~24시 입니다",
+      "date": "",
+      "highlight": true
+    },
+    {
+      "tag": "공지",
       "text": "게임 안에서 채팅창에 /방송 을 치면 방송을 할 수 있어요",
       "date": "",
       "highlight": true
