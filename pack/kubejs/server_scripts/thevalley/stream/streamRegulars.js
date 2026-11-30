@@ -11,7 +11,7 @@ const TV_REG = {
   maxCount: 10, // 최대 단골 수
   chatShare: 0.35, // 시청자 채팅 중 단골이 치는 비율
   donateShare: 0.5, // 후원 중 단골이 하는 비율
-  bigDonorShare: 0.6, // 1만원 이상 후원 중 큰손(후원 1·2위 단골)이 하는 비율
+  bigDonorShare: 0.6, // 5천원 이상 후원 중 큰손(후원 1·2위 단골)이 하는 비율
   newRegularMin: 5000, // 단골 아닌 시청자가 이 이상 후원하면 단골이 됨
   greetCount: [2, 4], // 방송 켤 때 인사하는 단골 수
   memoryMax: 15, // 기억해 두는 장면 수
@@ -75,6 +75,15 @@ function tvRegBigDonors(player, n) {
 
 // 채팅할 시청자 뽑기 (단골 우선)
 function tvPickViewer(player) {
+  // 밴한 시청자는 다시 안 나옴 (streamBan.js)
+  for (let i = 0; i < 8; i++) {
+    let v = tvPickViewerRaw(player);
+    if (typeof tvIsBanned != "function" || !tvIsBanned(player, v.name)) return v;
+  }
+  return tvPickViewerRaw(player);
+}
+
+function tvPickViewerRaw(player) {
   // 단골 비율은 방송이 커질수록 줄어듦 (사람이 많아지면 단골 채팅이 묻힘)
   let t = typeof tvCrowdTier === "function" ? tvCrowdTier(player) : 0;
   if (Math.random() < TV_REG.chatShare * [1, 0.7, 0.45, 0.3][t]) {
@@ -86,11 +95,11 @@ function tvPickViewer(player) {
 
 // 후원할 시청자 뽑기
 function tvPickDonor(player, amount) {
-  if (amount >= 10000 && Math.random() < TV_REG.bigDonorShare) {
-    let big = tvRegBigDonors(player, 2);
+  if (amount >= 5000 && Math.random() < TV_REG.bigDonorShare) {
+    let big = tvRegBigDonors(player, 2).filter((n) => typeof tvIsBanned != "function" || !tvIsBanned(player, n));
     if (big.length) return tvRegViewer(tvRand(big));
   }
-  let names = Object.keys(tvRegGet(player));
+  let names = Object.keys(tvRegGet(player)).filter((n) => typeof tvIsBanned != "function" || !tvIsBanned(player, n));
   if (names.length && Math.random() < TV_REG.donateShare) return tvRegViewer(tvRand(names));
   // 후원 성향이 높은 시청자일수록 후원을 잘 함
   for (let i = 0; i < 10; i++) {
