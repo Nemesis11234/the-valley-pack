@@ -726,8 +726,9 @@ function tvMissionStart(player) {
   if (String(player.level.dimension) == "minecraft:overworld") types.push("goto");
   let type = tvRand(types);
   let m = tvPhotoMission(player);
+  if (!m && typeof tvMissionPick == "function") m = tvMissionPick(player); // 상황에 맞는 미션 (streamMissions.js)
   if (m) {
-    // 사진 미션 (카메라가 있을 때만)
+    // 사진 미션(카메라가 있을 때) 또는 상황 미션
   } else if (type == "goto") {
     let a = Math.random() * 6.283185307179586;
     let r = 80 + Math.random() * 100;
@@ -748,6 +749,7 @@ function tvMissionStart(player) {
   m.ends = tvNow() + m.sec * 1000;
   m.reward = tvRoundCoins(Math.min(TV.missionRewardMax, Math.max(TV.missionRewardMin, tvViewers(player) * 2)) * (m.rewardMult || 1));
   mem.mission = m;
+  mem.lastMissionType = m.type;
 
   let id = tvBossbarId(player);
   let s = player.server;
@@ -757,7 +759,8 @@ function tvMissionStart(player) {
   s.runCommandSilent(`bossbar set ${id} max ${m.sec}`);
   s.runCommandSilent(`bossbar set ${id} value ${m.sec}`);
   s.runCommandSilent(`bossbar set ${id} players ${tvName(player)}`);
-  tvPushChat(player, "[미션] " + viewer.name, viewer.color, `미션: ${m.text}! 성공하면 ${tvFmt(m.reward)}`, true);
+  let say = typeof tvMissionSay == "function" ? tvMissionSay(m) : `미션: ${m.text}! 성공하면 ${tvFmt(m.reward)}`;
+  tvPushChat(player, "[미션] " + viewer.name, viewer.color, say, true);
   tvViewerChat(player, "mission_start", {}, 2, 5);
 }
 
@@ -952,7 +955,10 @@ function tvMissionTick(player) {
   } else if (m.type == "goto") {
     let dx = player.x - m.tx, dz = player.z - m.tz;
     if (Math.sqrt(dx * dx + dz * dz) < 8) return tvMissionEnd(player, true);
+  } else if (typeof tvMissionTickExtra == "function" && /^(high|deep|sleep|nohit)$/.test(m.type)) {
+    if (tvMissionTickExtra(player, m) == "ok") return tvMissionEnd(player, true);
   } else {
+    if (m.type == "travel" && typeof tvMissionTickExtra == "function" && tvMissionTickExtra(player, m) == "ok") return tvMissionEnd(player, true);
     player.server.runCommandSilent(
       `bossbar set ${tvBossbarId(player)} name ${tvJson({ text: `[미션] ${m.text} (${m.progress}/${m.goal})  보상 ${tvFmt(m.reward)}`, color: "#FFD54F" })}`
     );
