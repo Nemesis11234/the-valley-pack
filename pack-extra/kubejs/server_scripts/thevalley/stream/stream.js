@@ -563,9 +563,9 @@ function tvPickDonation(player, boost) {
   let u = Math.max(1e-9, Math.random());
   let amount = TV.donationMin / Math.pow(u, 1 / alpha);
   amount *= boost ? 1 + boost : 1;
-  // 경제 초반엔 금액 전체를 줄임 (최대가 2,300원이면 약 0.4배, 1만 원이면 1배)
+  // 경제 초반엔 금액 전체를 줄임 (최소 0.6배 ~ 최대가 1만 원이면 1배). 2026-12-01 0.4배는 너무 짜서 0.6으로
   let cap = tvDonationCap(player);
-  amount *= Math.max(0.4, cap / TV.donationMax);
+  amount *= Math.max(0.6, cap / TV.donationMax);
   return Math.max(TV.donationMin, Math.min(cap, tvRoundCoins(amount)));
 }
 
