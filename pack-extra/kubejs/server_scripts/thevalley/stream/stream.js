@@ -1331,6 +1331,13 @@ EntityEvents.death((e) => {
   // 스트리머가 죽음
   if (entity.isPlayer()) {
     if (entity.isFake && entity.isFake()) return;
+    // 다른 플레이어한테 죽었으면 streamPvp.js가 처리 (사망 -30 대신 PvP 반응)
+    let pk = e.source ? e.source.player : null;
+    if (pk && pk.isPlayer() && !pk.isFake() && String(pk.uuid) != String(entity.uuid) && typeof tvPvpKill == "function") {
+      let pm = tvMem(entity).mission;
+      if (pm && pm.type != "request") tvMissionEnd(entity, false);
+      return;
+    }
     let boss = tvBossNearby(entity);
     if (boss) {
       tvEvent(entity, 10, 0, "보스전 사망 (레전드 장면)", "death_boss", {});
