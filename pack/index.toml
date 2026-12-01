@@ -25767,7 +25767,7 @@ hash = "e8d4e395b050d1704275e9d5e676e82976b1fe464dbe2d6eb0a0d308465c1cc0"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamPvp.js"
-hash = "d3253a7c057f47475e13a56feff73ad2aeb848cb5ddfb2b97a7f64c08b37c130"
+hash = "4ab25165db2279be78f6698aae9589c92e142cbdc09ec7dab6acb56972f28290"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamQna.js"
