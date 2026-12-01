@@ -25699,7 +25699,7 @@ hash = "7131d239e4d5ff79d7a84b38812621a38b7b8b106b4c97027ab616394ed0acab"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/deathBackup.js"
-hash = "6378b445512c113947f5180a9fe66d0304c8ab812729bf0076fe36831b5ce553"
+hash = "10710e28fcf52cca9313fdab4361f14eb3558d2f71487620d68f1ede5ceef760"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/enhance/enhance.js"
