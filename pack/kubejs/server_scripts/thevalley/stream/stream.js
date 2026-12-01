@@ -1371,11 +1371,34 @@ function tvSwearCheck(player, msg) {
   return true;
 }
 
+// 채팅 이벤트는 마크가 채팅 전용 스레드(메인 스레드 아님)에서 부름.
+// 거기서 블록·청크를 읽으면 메인 스레드를 기다리는데, 메인 스레드는 스크립트 잠금을 기다려서 서로 멈춤 → 2분 뒤 서버 강제 종료
+// (2026-12-01 22:55 실제로 터짐: 39Melt 채팅 + 마그마 위 슬라임 데미지 이벤트). 그래서 채팅은 받아 두기만 하고 메인 스레드(틱)에서 처리.
+let tvChatInbox = [];
 PlayerEvents.chat((e) => {
-  let player = e.player;
+  tvChatInbox.push({ uuid: String(e.player.uuid), msg: String(e.message) });
+});
+ServerEvents.tick((e) => {
+  if (!tvChatInbox.length) return;
+  let list = tvChatInbox;
+  tvChatInbox = [];
+  list.forEach((c) => {
+    let player = null;
+    e.server.players.forEach((p) => {
+      if (String(p.uuid) == c.uuid) player = p;
+    });
+    if (!player) return;
+    try {
+      tvHandleStreamerChat(player, c.msg);
+    } catch (err) {
+      console.error(`[TheValley] chat error: ${err}`);
+    }
+  });
+});
+
+function tvHandleStreamerChat(player, msg) {
   tvMarkActive(player);
   if (!tvIsOn(player)) return;
-  let msg = String(e.message);
   if (TV.chatLog) console.info(`[TVCHAT] ${tvName(player)} ${tvViewers(player)} | >> 스트리머: ${msg}`);
   if (tvSwearCheck(player, msg)) return;
   if (tvStreamerAsk(player, msg)) return; // 시청자에게 하는 부탁 (ㅋㅋ 쳐줘, 투표, 후원 구걸 등)
@@ -1401,7 +1424,7 @@ PlayerEvents.chat((e) => {
       mem.queue.push({ at: tvNow() + 1200 + Math.random() * 3500, name: v.name, color: v.color, msg: lines[i] });
     }
   }
-});
+}
 
 ItemEvents.rightClicked((e) => {
   if (e.player && !e.player.isFake()) tvMarkActive(e.player);
