@@ -157,6 +157,7 @@ function tvData(player) {
     pd.tvDaily = "{}";
     pd.tvDailyDay = -1;
     pd.tvRegulars = "";
+    pd.tvDonorTot = "";
     pd.tvMemories = "[]";
   }
   // 숫자가 깨졌으면(NaN) 복구
@@ -293,7 +294,7 @@ function tvRenderChat(player) {
     let y = titleY + step + 3 + i * step;
     let id = `tvChat${i}`;
     if (line) {
-      let body = `${tvMcCode(line.color)}${line.name}§f: ${line.gold ? "§e" : ""}${line.msg}`;
+      let body = `${tvDonorCode(player, line.name)}${line.name}§r§f: ${line.gold ? "§e" : ""}${line.msg}`;
       paint[id + "Shadow"] = { type: "text", x: x + 1, z: -1, y: y + 1, text: line.name + ": " + line.msg, color: "#000000", alignX: alignX, alignY: alignY, scale: ov.scale };
       paint[id] = { type: "text", x: x, y: y, text: body, color: "#FFFFFF", alignX: alignX, alignY: alignY, scale: ov.scale };
     } else {
@@ -579,6 +580,7 @@ function tvDonate(player, opt) {
   let visit = typeof tvVisitDonor == "function" ? tvVisitDonor(player, amount) : null;
   let viewer = visit ? visit.viewer : tvPickDonor(player, amount);
   let regular = tvRegDonated(player, viewer.name, amount);
+  tvDonorAdd(player, viewer.name, amount);
 
   let troll = !(opt && (opt.reason || opt.begged)) && Math.random() < TV.trollChance;
   pd.tvPending = Number(pd.tvPending) + amount;
@@ -2014,6 +2016,7 @@ function tvResetPlayer(player) {
   if (chatOn != null) pd.tvChatOn = chatOn;
   let mem = tvMem(player);
   mem.changes = [];
+  mem.donTot = null;
   mem.session = tvIsOn(player) ? null : mem.session;
   if (tvIsOn(player)) tvSessionStart(player);
   if (mem.mission) {
