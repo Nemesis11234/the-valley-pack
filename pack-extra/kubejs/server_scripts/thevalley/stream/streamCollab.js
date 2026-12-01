@@ -208,7 +208,7 @@ function tvCoFacts(player, partner) {
   });
   if (Math.max(a.skull, b.skull) >= 3 && Math.abs(a.skull - b.skull) >= 3) out.push({ k: "skull", a: a.skull, b: b.skull, meWorse: a.skull < b.skull });
   let ma = tvCoBalance(player), mb = tvCoBalance(partner);
-  if (!isNaN(ma) && !isNaN(mb) && Math.max(ma, mb) >= 1000 && Math.max(ma, mb) >= Math.min(ma, mb) * 2) out.push({ k: "money", a: ma, b: mb, meWorse: ma < mb });
+  if (!isNaN(ma) && !isNaN(mb) && Math.max(ma, mb) >= 5000 && Math.max(ma, mb) >= Math.min(ma, mb) * 3 && Math.random() < 0.3) out.push({ k: "money", a: ma, b: mb, meWorse: ma < mb });
   return out;
 }
 
@@ -230,7 +230,7 @@ function tvCollabChat(player) {
   let mem = tvMem(player);
   let now = tvNow();
   let last = mem.coFactAt || (mem.coFactAt = {});
-  let facts = tvCoFacts(player, partner).filter((f) => !last[f.k] || now - last[f.k] > (f.k == "money" ? 20 : TV_COLLAB.factCooldownMin) * 60000);
+  let facts = tvCoFacts(player, partner).filter((f) => !last[f.k] || now - last[f.k] > (f.k == "money" ? 120 : TV_COLLAB.factCooldownMin) * 60000);
   let B = (typeof tvStyleCallFor == "function" && tvStyleCallFor(player, partner)) || tvCoCall(partner); // 소문난 별명이 있으면 가끔 별명으로
   let line;
   if (facts.length && Math.random() < 0.75) {
