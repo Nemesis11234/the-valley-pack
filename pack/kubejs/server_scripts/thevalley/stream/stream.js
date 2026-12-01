@@ -148,6 +148,7 @@ function tvData(player) {
     pd.tvSubs = TV.startSubs;
     pd.tvPaidSubs = 0;
     pd.tvPaidPlaySec = 0;
+    pd.tvTrain = "{}";
     pd.tvHype = 0;
     pd.tvPending = 0;
     pd.tvDonatedTotal = 0;
@@ -156,6 +157,7 @@ function tvData(player) {
     pd.tvDaily = "{}";
     pd.tvDailyDay = -1;
     pd.tvRegulars = "";
+    pd.tvDonorTot = "";
     pd.tvMemories = "[]";
   }
   // 숫자가 깨졌으면(NaN) 복구
@@ -292,7 +294,7 @@ function tvRenderChat(player) {
     let y = titleY + step + 3 + i * step;
     let id = `tvChat${i}`;
     if (line) {
-      let body = `${tvMcCode(line.color)}${line.name}§f: ${line.gold ? "§e" : ""}${line.msg}`;
+      let body = `${tvDonorCode(player, line.name)}${line.name}§r§f: ${line.gold ? "§e" : ""}${line.msg}`;
       paint[id + "Shadow"] = { type: "text", x: x + 1, z: -1, y: y + 1, text: line.name + ": " + line.msg, color: "#000000", alignX: alignX, alignY: alignY, scale: ov.scale };
       paint[id] = { type: "text", x: x, y: y, text: body, color: "#FFFFFF", alignX: alignX, alignY: alignY, scale: ov.scale };
     } else {
@@ -326,6 +328,11 @@ function tvPushChat(player, name, color, msg, gold) {
   let mem = tvMem(player);
   // 시청자 채팅만 (후원·매니저·@답장·시스템 줄은 그대로)
   if (!gold && msg && !/^[\[@●]/.test(String(msg)) && String(name).indexOf("[") < 0) {
+    // 스트리머 조련(애칭·인사·규칙·혼낸 말) 반영 (streamTrain.js). null이면 안 나옴
+    if (typeof tvTrainFilter == "function") {
+      msg = tvTrainFilter(player, name, msg);
+      if (msg == null) return;
+    }
     let seen = mem.msgSeen || (mem.msgSeen = {});
     let key = String(msg);
     let nowT = tvNow();
@@ -502,6 +509,7 @@ function tvEvent(player, hype, subs, reason, category, vars) {
   tvMarkActive(player);
   tvChange(player, hype, subs, reason);
   if (hype > 0 && typeof tvPaidOnEvent == "function") tvPaidOnEvent(player, hype); // 큰 장면에 가끔 유료 구독
+  if (typeof tvTrainOnEvent == "function") tvTrainOnEvent(player, category); // 약속한 반응 ("다이아 캐면 ㅊㅋ")
   if (Math.abs(hype) >= 15) tvMem(player).bigEventAt = tvNow(); // 큰 장면 직후엔 딴소리(평화롭다 등) 안 함
   // 큰 장면은 AI가 이어서 반응 (템플릿은 1줄만 먼저)
   let aiUsed = Math.abs(hype) >= TV.aiEventMinHype && global.tvAiRequest && global.tvAiRequest(player, "event", reason);
@@ -556,9 +564,9 @@ function tvPickDonation(player, boost) {
   let u = Math.max(1e-9, Math.random());
   let amount = TV.donationMin / Math.pow(u, 1 / alpha);
   amount *= boost ? 1 + boost : 1;
-  // 경제 초반엔 금액 전체를 줄임 (최대가 2,300원이면 약 0.4배, 1만 원이면 1배)
+  // 경제 초반엔 금액 전체를 줄임 (최소 0.6배 ~ 최대가 1만 원이면 1배). 2026-12-01 0.4배는 너무 짜서 0.6으로
   let cap = tvDonationCap(player);
-  amount *= Math.max(0.4, cap / TV.donationMax);
+  amount *= Math.max(0.6, cap / TV.donationMax);
   return Math.max(TV.donationMin, Math.min(cap, tvRoundCoins(amount)));
 }
 
@@ -572,6 +580,7 @@ function tvDonate(player, opt) {
   let visit = typeof tvVisitDonor == "function" ? tvVisitDonor(player, amount) : null;
   let viewer = visit ? visit.viewer : tvPickDonor(player, amount);
   let regular = tvRegDonated(player, viewer.name, amount);
+  tvDonorAdd(player, viewer.name, amount);
 
   let troll = !(opt && (opt.reason || opt.begged)) && Math.random() < TV.trollChance;
   pd.tvPending = Number(pd.tvPending) + amount;
@@ -1089,8 +1098,8 @@ function tvSecond(player) {
     mem.queue = mem.queue.filter((q) => q.at > now);
     let spoke = mem.spokeAt || (mem.spokeAt = {});
     ready.forEach((q) => {
-      // 한 사람이 몇 초 안에 연달아 치지 않게 (진짜 채팅은 사람마다 텀이 있음)
-      if (String(q.name).indexOf("[") != 0 && spoke[q.name] && now - spoke[q.name] < 7000) {
+      // 한 사람이 몇 초 안에 연달아 치지 않게 (진짜 채팅은 사람마다 텀이 있음). keep이면 그 사람 그대로 (질문 답한 사람 기억용)
+      if (!q.keep && String(q.name).indexOf("[") != 0 && spoke[q.name] && now - spoke[q.name] < 7000) {
         for (let k = 0; k < 3; k++) {
           let v = tvPickViewer(player);
           if (!spoke[v.name] || now - spoke[v.name] >= 7000) {
@@ -1812,6 +1821,7 @@ function tvStats(player) {
     `§c[방송 통계]§r ${tvIsOn(player) ? "§aON" : "§7OFF"}`,
     `§f시청자 §e${tvFmt(tvViewers(player))}§f = 팔로워 §e${tvFmt(tvSubs(player))}§f × 화제성 §e${(1 + tvHype(player) / 100).toFixed(2)}배`,
     typeof tvPaidStatusLine == "function" ? tvPaidStatusLine(player) : "",
+    typeof tvTrainStatusLine == "function" ? tvTrainStatusLine(player) : "",
     `§f등급 §e${tier.name}§f (정산 수수료 ${Math.round(tier.fee * 100)}%)`,
     `§f미정산 후원금 §e${tvFmt(pd.tvPending)}§7 (병원비는 계좌에서 먼저, 모자라면 여기서)`,
     `§f누적 후원 §e${tvFmt(pd.tvDonatedTotal)}§f · 해골 광산 최고 ${pd.tvSkullBest}구간`,
@@ -2006,6 +2016,7 @@ function tvResetPlayer(player) {
   if (chatOn != null) pd.tvChatOn = chatOn;
   let mem = tvMem(player);
   mem.changes = [];
+  mem.donTot = null;
   mem.session = tvIsOn(player) ? null : mem.session;
   if (tvIsOn(player)) tvSessionStart(player);
   if (mem.mission) {

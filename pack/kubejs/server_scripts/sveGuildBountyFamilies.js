@@ -40,7 +40,7 @@
     var file = ServerQuestFile.INSTANCE;
     if (!file) return;
     var task = file.getTask(taskId);
-    var team = file.getOrCreateTeamData(player);
+    var team = file.getOrCreateTeamData(player.getUUID());
     if (!task || !team || team.isLocked() || !team.canStartTasks(task.getQuest()) || team.isCompleted(task)) return;
     team.addProgress(task, 1);
   });
