@@ -25651,7 +25651,7 @@ hash = "81874bea9fe106f22ebf2d568bfaa999a4d13b75022f05e14fac3db4c90ffab1"
 
 [[files]]
 file = "kubejs/server_scripts/sveGuildBountyFamilies.js"
-hash = "acca5c7432e88a8d6db955ed33fbb3eec78c6d72ef264926ca3baa7149fd138d"
+hash = "94ae427ec99f1ac0078d0691a5f64e0f16790cb394fe47d862475dc16c6abe61"
 
 [[files]]
 file = "kubejs/server_scripts/sveGuildRewardRecipes.js"
