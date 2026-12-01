@@ -57,6 +57,8 @@ function tvStreamerAsk(player, msg) {
   if (typeof tvBanCommand == "function" && tvBanCommand(player, m)) return true;
   // 시청자 조련: 애칭·인사·약속·규칙·칭찬/혼내기 (streamTrain.js)
   if (typeof tvTrainCommand == "function" && tvTrainCommand(player, m)) return true;
+  // 게임 질문: 시청자들이 진짜·가짜 섞어서 답함 (streamQna.js)
+  if (typeof tvQnaAsk == "function" && tvQnaAsk(player, m)) return true;
   let mem = tvMem(player);
   let now = tvNow();
   let ai = (type, outcome) => global.tvAiRequest && global.tvAiRequest(player, "chat", msg, { request: type, outcome: outcome });

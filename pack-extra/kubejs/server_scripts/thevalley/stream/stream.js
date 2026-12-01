@@ -1098,8 +1098,8 @@ function tvSecond(player) {
     mem.queue = mem.queue.filter((q) => q.at > now);
     let spoke = mem.spokeAt || (mem.spokeAt = {});
     ready.forEach((q) => {
-      // 한 사람이 몇 초 안에 연달아 치지 않게 (진짜 채팅은 사람마다 텀이 있음)
-      if (String(q.name).indexOf("[") != 0 && spoke[q.name] && now - spoke[q.name] < 7000) {
+      // 한 사람이 몇 초 안에 연달아 치지 않게 (진짜 채팅은 사람마다 텀이 있음). keep이면 그 사람 그대로 (질문 답한 사람 기억용)
+      if (!q.keep && String(q.name).indexOf("[") != 0 && spoke[q.name] && now - spoke[q.name] < 7000) {
         for (let k = 0; k < 3; k++) {
           let v = tvPickViewer(player);
           if (!spoke[v.name] || now - spoke[v.name] >= 7000) {

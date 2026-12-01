@@ -75,6 +75,11 @@ function tvBanFind(player, typed) {
     if (!n || n.indexOf("[") == 0) continue;
     if (names.indexOf(n) < 0) names.push(n);
   }
+  // 방금 질문에 답한 사람도 찾을 수 있게 (채팅이 빨리 흘러가도 "그 구라쟁이" 밴 가능, streamQna.js)
+  let qa = tvMem(player).qaRoles || {};
+  Object.keys(qa).forEach((n) => {
+    if (names.indexOf(n) < 0) names.push(n);
+  });
   if (names.indexOf(typed) >= 0) return typed;
   let hit = names.filter((n) => n.indexOf(typed) == 0);
   if (hit.length) return hit[0];
@@ -130,6 +135,10 @@ function tvBanCommand(player, msg) {
   let teaseSet = {};
   ((global.TV_PERSONA_LINES && global.TV_PERSONA_LINES.tease) || []).forEach((l) => (teaseSet[String(l)] = 1));
   let teasing = /못함|못하|노잼|실력|이슈|발컨|뭐함|ㅉ|억까|구걸|거지|별로|답답|한심|노답|고집|접어|감 잃|손 안 풀|훈수/.test(last) || (mem.chat || []).filter((l) => l.name == name).slice(-3).some((l) => teaseSet[String(l.msg)]);
+  // 방금 게임 질문에 가짜로 답한 사람이면 정의구현, 진짜로 답한 사람이면 억울 (streamQna.js)
+  let qaRole = typeof tvQnaRole == "function" ? tvQnaRole(player, name) : null;
+  if (qaRole == "fake") teasing = true;
+  if (qaRole == "true") teasing = false;
   list.push(name);
   tvBanSave(player, list);
   mem.banSet = null;
@@ -139,6 +148,8 @@ function tvBanCommand(player, msg) {
   mem.queue = (mem.queue || []).filter((q) => q.name != name);
   mem.queue.push({ at: now + 300, name: "[매니저]", color: "#55FF55", msg: `${name}님이 밴 되었습니다` });
   let pool = regular ? global.TV_BAN_LINES.regular : teasing ? global.TV_BAN_LINES.justice : global.TV_BAN_LINES.innocent;
+  if (qaRole == "fake") mem.queue.push({ at: now + 1500, name: tvPickViewer(player).name, color: "#CCCCCC", msg: tvRand(["구라쟁이 처단 ㅋㅋ", "거짓말하더니 ㅋㅋ", "낚시꾼 퇴장 ㅋㅋ", "역시 구라였네"]) });
+  if (qaRole == "true") mem.queue.push({ at: now + 1500, name: tvPickViewer(player).name, color: "#CCCCCC", msg: tvRand(["그분 맞는 말 했는데 ㅋㅋ", "정답 말한 사람을 밴하네 ㅋㅋ", "진짜 알려 준 사람인데 ㅠ"]) });
   let n = 2 + (typeof tvCrowdTier == "function" ? tvCrowdTier(player) : 0) + (regular ? 2 : 0);
   let used = {};
   for (let i = 0; i < n; i++) {
