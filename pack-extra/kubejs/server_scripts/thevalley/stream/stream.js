@@ -876,6 +876,52 @@ function tvMissionEnd(player, success) {
   }
 }
 
+// ───────────── 미션·사연 저장 (2026-12-02) ─────────────
+// 서버 재시작·스크립트 다시 불러오기 때 진행 중이던 미션·사연이 사라지던 것을 막음.
+// 1초마다 남은 시간과 함께 persistentData.tvMissionSave에 적어 두고, 다음에 접속(또는 다시 불러온 뒤 첫 초)할 때 이어서 진행.
+// 서버가 꺼져 있던 시간은 안 셈 (남은 시간 그대로 이어짐)
+function tvMissionSave(player, mem) {
+  let pd = tvData(player);
+  let m = mem.mission;
+  if (!m) {
+    if (pd.tvMissionSave) pd.tvMissionSave = "";
+    return;
+  }
+  let left = Math.max(0, m.ends - tvNow());
+  pd.tvMissionSave = JSON.stringify({ m: m, left: left });
+}
+
+function tvMissionRestore(player, mem) {
+  let pd = tvData(player);
+  let raw = String(pd.tvMissionSave || "");
+  if (!raw || mem.mission) return;
+  pd.tvMissionSave = "";
+  if (!tvIsOn(player)) return;
+  let saved = null;
+  try {
+    saved = JSON.parse(raw);
+  } catch (err) {
+    return;
+  }
+  if (!saved || !saved.m || !(saved.left > 5000)) return;
+  let m = saved.m;
+  m.ends = tvNow() + saved.left;
+  delete m.lx; // 이동 거리 기준점은 새로
+  delete m.lz;
+  mem.mission = m;
+  let req = m.type == "request";
+  let id = tvBossbarId(player);
+  let s = player.server;
+  let left = Math.ceil(saved.left / 1000);
+  s.runCommandSilent(`bossbar remove ${id}`);
+  s.runCommandSilent(`bossbar add ${id} ${tvJson({ text: `${req ? "[사연]" : "[미션]"} ${m.text}  보상 ${tvFmt(m.reward)}`, color: req ? "#FFB3E6" : "#FFD54F" })}`);
+  s.runCommandSilent(`bossbar set ${id} color ${req ? "pink" : "yellow"}`);
+  s.runCommandSilent(`bossbar set ${id} max ${m.sec}`);
+  s.runCommandSilent(`bossbar set ${id} value ${Math.min(m.sec, left)}`);
+  s.runCommandSilent(`bossbar set ${id} players ${tvName(player)}`);
+  player.tell(Text.of(`[방송] 하던 ${req ? "사연" : "미션"} 이어서 해요: ${m.text} (남은 시간 ${Math.ceil(left / 60)}분)`).gray());
+}
+
 // ───────────── 시청자 사연 (택배 요청) ─────────────
 // 시청자가 선릿 밸리 아이템을 보내 달라고 함. 모아서 [보내기]를 누르면 출하 가격보다 비싸게(×requestPriceMult) 사 감.
 // 절반 이상은 지금 가방에 있는 팔 수 있는 아이템 중에서 골라서, 할 수 있는 요청이 나오게 함.
@@ -1169,11 +1215,16 @@ function tvSecond(player) {
   // 미션
   // 스크립트를 다시 불러오면 진행 중이던 미션 기억이 사라지는데 화면 위 미션 바는 남아서 숫자가 멈춘 채로 보였음 (2026-12-01 "이동하기 미션 숫자가 안 올라감")
   // → 기억에 미션이 없으면 한 번 지움
+  if (!mem.missionRestored) {
+    mem.missionRestored = true;
+    tvMissionRestore(player, mem);
+  }
   if (!mem.mission && !mem.barCleaned) {
     mem.barCleaned = true;
     player.server.runCommandSilent(`bossbar remove ${tvBossbarId(player)}`);
   }
   tvMissionTick(player);
+  tvMissionSave(player, mem);
 
   // 단골 선물 (잠수 중엔 안 옴)
   if (tvIsOn(player) && afk < TV.afkSoftSec) tvGiftTick(player);
