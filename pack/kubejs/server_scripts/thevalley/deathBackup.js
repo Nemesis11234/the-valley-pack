@@ -154,7 +154,9 @@ function tvDbButton(id, name) {
 }
 
 function tvDbIsUi(st) {
-  return st && !st.isEmpty() && st.hasTag() && st.getTag().getBoolean("tvDbUi");
+  if (!st || st.isEmpty()) return false;
+  let t = st.nbt; // getTag()는 이 서버에서 안 보임 (enhance.js 참고)
+  return !!(t && t.getBoolean("tvDbUi"));
 }
 
 // 열린 상자 화면 그리기: ui.page = heads | deaths | items
