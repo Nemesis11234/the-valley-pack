@@ -1554,10 +1554,17 @@ global.tvOnFished = (player, itemIds) => {
       label = id;
     }
     let first = tvFirst(player, "fish:" + id);
-    let hype = Math.max(1, Math.min(40, Math.round(value / 16))) * (first ? 2 : 1) * tvDaily(player, "fish:" + id);
+    // 2026-12-01 "낚시 시청자 너무 잘 는다": 값 기준을 낮추고(16→48, 최대 40→15), 10분 안에 많이 낚을수록 덜 오름
+    let mem = tvMem(player);
+    let nowF = tvNow();
+    mem.fishTimes = (mem.fishTimes || []).filter((t) => nowF - t < 600000);
+    mem.fishTimes.push(nowF);
+    let streak = 1 / (1 + (mem.fishTimes.length - 1) * 0.35);
+    let hype = Math.max(1, Math.min(15, Math.round(value / 48))) * (first ? 2 : 1) * tvDaily(player, "fish:" + id) * streak;
     let cat = value >= 160 ? "fish_big" : "fish_small";
     if (first) cat = value >= 160 ? "fish_first" : "fish_first_small";
-    tvEvent(player, Math.round(hype), first ? 2 : 0, first ? `처음 낚은 ${label}` : label, cat, { item: label });
+    // 처음 낚은 물고기 팔로워 +2 → 비싼 물고기만 +1
+    tvEvent(player, Math.max(hype >= 0.5 ? 1 : 0, Math.round(hype)), first && value >= 160 ? 1 : 0, first ? `처음 낚은 ${label}` : label, cat, { item: label });
     tvMissionProgress(player, "fish", 1);
     tvNote(player, `낚음 ${label}`, 1);
   });
