@@ -148,6 +148,7 @@ function tvData(player) {
     pd.tvSubs = TV.startSubs;
     pd.tvPaidSubs = 0;
     pd.tvPaidPlaySec = 0;
+    pd.tvTrain = "{}";
     pd.tvHype = 0;
     pd.tvPending = 0;
     pd.tvDonatedTotal = 0;
@@ -326,6 +327,11 @@ function tvPushChat(player, name, color, msg, gold) {
   let mem = tvMem(player);
   // 시청자 채팅만 (후원·매니저·@답장·시스템 줄은 그대로)
   if (!gold && msg && !/^[\[@●]/.test(String(msg)) && String(name).indexOf("[") < 0) {
+    // 스트리머 조련(애칭·인사·규칙·혼낸 말) 반영 (streamTrain.js). null이면 안 나옴
+    if (typeof tvTrainFilter == "function") {
+      msg = tvTrainFilter(player, name, msg);
+      if (msg == null) return;
+    }
     let seen = mem.msgSeen || (mem.msgSeen = {});
     let key = String(msg);
     let nowT = tvNow();
@@ -502,6 +508,7 @@ function tvEvent(player, hype, subs, reason, category, vars) {
   tvMarkActive(player);
   tvChange(player, hype, subs, reason);
   if (hype > 0 && typeof tvPaidOnEvent == "function") tvPaidOnEvent(player, hype); // 큰 장면에 가끔 유료 구독
+  if (typeof tvTrainOnEvent == "function") tvTrainOnEvent(player, category); // 약속한 반응 ("다이아 캐면 ㅊㅋ")
   if (Math.abs(hype) >= 15) tvMem(player).bigEventAt = tvNow(); // 큰 장면 직후엔 딴소리(평화롭다 등) 안 함
   // 큰 장면은 AI가 이어서 반응 (템플릿은 1줄만 먼저)
   let aiUsed = Math.abs(hype) >= TV.aiEventMinHype && global.tvAiRequest && global.tvAiRequest(player, "event", reason);
@@ -1812,6 +1819,7 @@ function tvStats(player) {
     `§c[방송 통계]§r ${tvIsOn(player) ? "§aON" : "§7OFF"}`,
     `§f시청자 §e${tvFmt(tvViewers(player))}§f = 팔로워 §e${tvFmt(tvSubs(player))}§f × 화제성 §e${(1 + tvHype(player) / 100).toFixed(2)}배`,
     typeof tvPaidStatusLine == "function" ? tvPaidStatusLine(player) : "",
+    typeof tvTrainStatusLine == "function" ? tvTrainStatusLine(player) : "",
     `§f등급 §e${tier.name}§f (정산 수수료 ${Math.round(tier.fee * 100)}%)`,
     `§f미정산 후원금 §e${tvFmt(pd.tvPending)}§7 (병원비는 계좌에서 먼저, 모자라면 여기서)`,
     `§f누적 후원 §e${tvFmt(pd.tvDonatedTotal)}§f · 해골 광산 최고 ${pd.tvSkullBest}구간`,
