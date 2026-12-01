@@ -1167,6 +1167,12 @@ function tvSecond(player) {
   }
 
   // 미션
+  // 스크립트를 다시 불러오면 진행 중이던 미션 기억이 사라지는데 화면 위 미션 바는 남아서 숫자가 멈춘 채로 보였음 (2026-12-01 "이동하기 미션 숫자가 안 올라감")
+  // → 기억에 미션이 없으면 한 번 지움
+  if (!mem.mission && !mem.barCleaned) {
+    mem.barCleaned = true;
+    player.server.runCommandSilent(`bossbar remove ${tvBossbarId(player)}`);
+  }
   tvMissionTick(player);
 
   // 단골 선물 (잠수 중엔 안 옴)
