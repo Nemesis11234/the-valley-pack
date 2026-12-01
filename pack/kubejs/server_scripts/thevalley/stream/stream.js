@@ -916,6 +916,16 @@ function tvTradeValue(id) {
   return t ? Number(t.value) || 0 : 0;
 }
 
+// 이 팩에 실제로 있는 아이템인지 (팩 가격표에는 있지만 모드가 빠져서 없는 아이템이면 "Air"로 나옴, 2026-12-01 "Air 16개" 사연)
+function tvItemExists(id) {
+  try {
+    let st = Item.of(id);
+    return !!st && !st.isEmpty() && String(st.id) != "minecraft:air";
+  } catch (err) {
+    return false;
+  }
+}
+
 function tvRequestPick(player) {
   let cand = [];
   let inv = player.inventory;
@@ -931,7 +941,7 @@ function tvRequestPick(player) {
   [global.crops, global.animalProducts, global.cooking].forEach((list) => {
     (list || []).forEach((e) => {
       let v = tvTradeValue(e.item);
-      if (v >= TV.requestValueMin && v <= TV.requestValueMax) pool.push(String(e.item));
+      if (v >= TV.requestValueMin && v <= TV.requestValueMax && tvItemExists(e.item)) pool.push(String(e.item));
     });
   });
   if (!pool.length) return cand.length ? tvRand(cand) : null;
@@ -942,7 +952,7 @@ function tvRequestStart(player) {
   let mem = tvMem(player);
   if (mem.mission || !tvIsOn(player)) return;
   let id = tvRequestPick(player);
-  if (!id) return;
+  if (!id || !tvItemExists(id)) return;
   let value = tvTradeValue(id);
   let target = Math.min(TV.requestTargetMax, TV.requestTargetBase + tvViewers(player) * 3);
   let goal = Math.max(1, Math.min(64, Math.round(target / value)));

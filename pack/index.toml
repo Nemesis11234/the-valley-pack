@@ -25719,7 +25719,7 @@ hash = "1409fac696f4dacd88edc603c9f0271526b82a280c3163f230a9dd294574664c"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/stream.js"
-hash = "a24ce1274ccb56be125dbedaa31cc65f1cec52c36dc1d3dfa73816954421d926"
+hash = "97dac112160a34f292b49d24bc35b3cb8707ae55a9cfc459169bc74a0b45de3c"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamAI.js"
