@@ -25698,6 +25698,10 @@ file = "kubejs/server_scripts/tags/sveVoidSteelMaterialTags.js"
 hash = "7131d239e4d5ff79d7a84b38812621a38b7b8b106b4c97027ab616394ed0acab"
 
 [[files]]
+file = "kubejs/server_scripts/thevalley/deathBackup.js"
+hash = "6378b445512c113947f5180a9fe66d0304c8ab812729bf0076fe36831b5ce553"
+
+[[files]]
 file = "kubejs/server_scripts/thevalley/enhance/enhance.js"
 hash = "1d98b50a16137efead5a97cf6a9ee56c79571f9909fe003db951ccd2289b8744"
 
