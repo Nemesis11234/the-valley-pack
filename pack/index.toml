@@ -25702,6 +25702,10 @@ file = "kubejs/server_scripts/thevalley/enhance/enhance.js"
 hash = "1d98b50a16137efead5a97cf6a9ee56c79571f9909fe003db951ccd2289b8744"
 
 [[files]]
+file = "kubejs/server_scripts/thevalley/openHours.js"
+hash = "cc82f4104f7d26862fe9cb26b60bbc35b1c0d852a265737ae03327de7a53b64a"
+
+[[files]]
 file = "kubejs/server_scripts/thevalley/pauseWhenEmpty.js"
 hash = "ce756bcd339389cc58a49fed302602430fb84a3fac6954e45295b47bf1b351c4"
 
