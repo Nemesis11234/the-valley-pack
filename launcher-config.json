@@ -11,6 +11,12 @@
   "closeOnLaunch": true,
   "notices": [
     {
+      "tag": "패치",
+      "text": "지금까지 총 13번에 걸쳐 시청자의 말투를 교정했습니다",
+      "date": "12/1",
+      "highlight": true
+    },
+    {
       "tag": "공지",
       "text": "서버 운영 시각은 18시~24시 입니다",
       "date": "",
