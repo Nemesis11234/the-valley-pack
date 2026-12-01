@@ -1,8 +1,8 @@
 // priority: 6
 // The Valley 방송: 플레이어끼리 싸워서 죽이면 시청자가 오름 (2026-12-01 재현 요청 "유저랑 싸워도 어느 정도 올라가게, 살해 기준")
-//  - 죽인 사람: 화제성 +25 (같은 사람을 오늘 또 죽일수록 1/2, 1/3… 덜 오름 → 짜고 반복 사냥 방지)
+//  - 죽인 사람: 화제성 +25 (같은 사람을 그날 2번째 +13, 3번째부터 0 → 짜고 반복 사냥 방지)
 //  - 복수(30분 안에 나를 죽인 사람을 죽임): +15 더, "복수 성공"
-//  - 죽은 사람: 평소 사망(-30) 대신 -8 (싸움 구경은 재밌으니 덜 깎임), 시청자는 "복수 ㄱ"
+//  - 죽은 사람: 평소 사망(-30) 대신 -8, 같은 사람한테 2번째 -4, 3번째부터 0. 시청자는 "복수 ㄱ"
 //  - 다른 스트리머 방송 시청자도 "○○님이 ○○님 잡았대" 소식에 조금 반응
 // 주의: 이 Rhino는 블록({ }) 안의 const를 오류로 처리함. let만.
 
@@ -12,6 +12,7 @@ const TV_PVP = {
   revengeMs: 1800000,
   victimHype: -8,
   newsHype: 2,
+  repeatMult: [1, 0.5, 0], // 같은 상대 그날 1번째, 2번째, 3번째부터
 };
 
 const TV_PVP_LINES = {
@@ -43,12 +44,16 @@ function tvPvpKill(killer, victim) {
   let wave = (p) => 2 + (typeof tvCrowdTier == "function" ? tvCrowdTier(p) : 0);
   // 죽인 사람
   if (tvIsOn(killer)) {
-    let mult = tvDaily(killer, "pvp:" + String(victim.uuid)); // 1, 1/2, 1/3…
+    // 같은 사람을 그날 반복해서 죽이면: 1번째 100%, 2번째 50%, 3번째부터 0 (짜고 반복해서 시청자 올리기 방지, 2026-12-02)
+    let n = Math.round(1 / tvDaily(killer, "pvp:" + String(victim.uuid)));
+    let mult = TV_PVP.repeatMult[Math.min(n, TV_PVP.repeatMult.length) - 1];
     let km = tvMem(killer);
     let revenge = km.pvpKilledBy && km.pvpKilledBy[String(victim.uuid)] && tvNow() - km.pvpKilledBy[String(victim.uuid)] < TV_PVP.revengeMs;
     if (revenge) delete km.pvpKilledBy[String(victim.uuid)];
+    // 복수 보너스도 같은 상대에게는 하루 한 번
+    if (revenge && Math.round(1 / tvDaily(killer, "pvpRevenge:" + String(victim.uuid))) > 1) revenge = false;
     let hype = Math.round(TV_PVP.killHype * mult + (revenge ? TV_PVP.revengeBonus : 0));
-    tvChange(killer, hype, 0, revenge ? `${vName}님한테 복수` : `${vName}님 처치 (PvP)`);
+    if (hype != 0) tvChange(killer, hype, 0, revenge ? `${vName}님한테 복수` : `${vName}님 처치 (PvP)`);
     tvPvpSay(killer, revenge ? TV_PVP_LINES.revenge : mult < 1 ? TV_PVP_LINES.again : TV_PVP_LINES.kill, vars, wave(killer));
     if (mult == 1 && typeof tvRemember == "function") tvRemember(killer, `${vName}님 잡은 거`);
   }
@@ -57,7 +62,11 @@ function tvPvpKill(killer, victim) {
   vm.pvpKilledBy = vm.pvpKilledBy || {};
   vm.pvpKilledBy[String(killer.uuid)] = tvNow();
   if (tvIsOn(victim)) {
-    tvChange(victim, TV_PVP.victimHype, 0, `${kName}님한테 당함`);
+    // 같은 사람한테 그날 반복해서 죽으면 깎이는 것도 1번째 100%, 2번째 50%, 3번째부터 0
+    let vn = Math.round(1 / tvDaily(victim, "pvpDied:" + String(killer.uuid)));
+    let vmult = TV_PVP.repeatMult[Math.min(vn, TV_PVP.repeatMult.length) - 1];
+    let vh = Math.round(TV_PVP.victimHype * vmult);
+    if (vh != 0) tvChange(victim, vh, 0, `${kName}님한테 당함`);
     tvPvpSay(victim, TV_PVP_LINES.victim, vars, wave(victim));
   }
   // 다른 방송
