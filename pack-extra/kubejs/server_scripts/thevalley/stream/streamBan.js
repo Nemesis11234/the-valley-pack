@@ -23,7 +23,10 @@ global.TV_BAN_LINES = {
   altSay: ["저 아님 ㅋㅋ", "새로 왔어요 ㅎㅇ", "처음 와 봤어요 ㅎㅎ", "ㅎㅇ", "여기 재밌네요", "저 뉴비예요 ㅎㅎ", "누구세요? ㅋㅋ"],
   altReact: ["부계 ㅋㅋㅋ", "이름 보소 ㅋㅋ", "@{a} 들켰다 ㅋㅋ", "밴 피해서 돌아옴 ㄷㄷ", "방장 이거 부계임", "{n} 아님? ㅋㅋ", "닉 바꾸면 모를 줄 알았냐 ㅋㅋ", "집념 ㄷㄷ"],
   tyrant: ["독재 방송 ㄷㄷ", "무서워서 채팅 못 치겠다", "밴 파티 ㅋㅋ", "방장 오늘 예민함", "나 나갈래 ㅋㅋ", "채팅 치기 겁나네", "숙청 들어갔다 ㄷㄷ", "다음은 나인가"],
-  plea: ["{n}님 밴 풀어주세요 ㅠㅠ", "{n} 밴 좀 풀어줘요 ㅠㅠ", "{n} 반성했대요 밴 풀어주세요", "{n}님 착한 사람이에요 ㅠㅠ 풀어주세요", "방장 {n} 불쌍해요 ㅠ 밴 풀어줘요", "{n} 밴 풀어주세요 제발 ㅠㅠ", "{n}님 없으니까 허전해요 ㅠ"],
+  // 밴 풀어달라는 말은 밴하고 한참 뒤에, 무슨 일인지 짚으면서 (2026-12-01: 밴 2분 뒤 뜬금없이 나오던 문제)
+  plea: ["아까 밴당한 {n}님 풀어주면 안 돼요? ㅠㅠ", "{n}님 아까 그냥 장난친 거였는데 ㅠ 밴 풀어주세요", "{n} 제 친군데 밴 풀어주세요 ㅠㅠ", "{n}님 반성 많이 했대요 ㅠ 풀어주세요", "{n}님 없으니까 채팅 허전해요 ㅠ 풀어주세요", "방장 아까 {n}님 밴한 거 너무했다 ㅠ 풀어줘요", "{n}님 디코에서 울고 있대요 ㅋㅋ 풀어주세요"],
+  pleaRegular: ["{n}님 매일 오던 분인데 밴 풀어주세요 ㅠㅠ", "단골 {n}님 밴 풀어주세요 ㅠ 방장 섭섭하대요", "{n}님 없으니까 방송 이상해요 ㅠ 풀어줘요"],
+  pleaAlt: ["저 {n}인데요 ㅠㅠ 밴 풀어주세요", "반성했어요 ㅠ 밴 풀어주세요", "부계로 와서 죄송한데 밴 풀어주세요 ㅠㅠ"],
   pleaAgree: ["ㅇㅈ 풀어줘요", "풀어줘라 ㅋㅋ", "저도 찬성 ㅠ", "한 번만 봐줘요", "풀어주자 ㅋㅋ"],
   pleaDisagree: ["ㄴㄴ 밴 유지", "그냥 둬요 ㅋㅋ", "그럴 만했음", "방장 마음이지 ㅋㅋ"],
 };
@@ -35,6 +38,8 @@ const TV_BAN = {
   tyrantCount: 3, // 이 안에 이만큼 밴하면 역효과
   pleaGapMs: 1200000, // 밴 풀어달라는 부탁은 20분에 한 번 이하
   pleaChancePerMin: 0.06,
+  pleaMinAfterMs: 1200000, // 밴하고 최소 20분은 지나야
+  pleaWeight: { regular: 3, innocent: 2, justice: 0.3 }, // 억울해 보일수록 부탁이 잘 나옴
 };
 
 function tvBanList(player) {
@@ -128,6 +133,8 @@ function tvBanCommand(player, msg) {
   list.push(name);
   tvBanSave(player, list);
   mem.banSet = null;
+  let bi = mem.banInfo || (mem.banInfo = {});
+  bi[name] = { at: now, kind: regular ? "regular" : teasing ? "justice" : "innocent" };
   // 큐에 남아 있던 그 사람 말은 지움
   mem.queue = (mem.queue || []).filter((q) => q.name != name);
   mem.queue.push({ at: now + 300, name: "[매니저]", color: "#55FF55", msg: `${name}님이 밴 되었습니다` });
@@ -219,22 +226,40 @@ function tvBanMinute(player) {
     let alt = tvRand([a.n + "2", a.n + "_2", a.n + "부계", "부계" + a.n, "새" + a.n, a.n + "ㅋ"]);
     if (tvIsBanned(player, alt)) continue;
     mem.queue.push({ at: now + 2000, name: alt, color: a.color, msg: tvRand(global.TV_BAN_LINES.altSay) });
+    if (mem.banInfo && mem.banInfo[a.n]) mem.banInfo[a.n].alt = { name: alt, color: a.color, at: now };
     if (Math.random() < 0.6) mem.queue.push({ at: now + 30000 + Math.random() * 60000, name: alt, color: a.color, msg: tvRand(["ㅋㅋ", "ㅎㅎ", "오", "재밌다", "아 들켰나", "ㅋㅋㅋ 아님"]) });
     tvBanReact(player, global.TV_BAN_LINES.altReact, { a: alt, n: a.n }, 2, 6000);
     break;
   }
-  // 밴 풀어달라는 부탁
+  // 밴 풀어달라는 부탁: 이번 방송에서 밴하고 20분 넘게 지난 사람, 한 사람에 한 번만
   if (now - (mem.pleaAt || 0) < TV_BAN.pleaGapMs) return;
-  let list = tvBanList(player).slice(-20);
-  if (!list.length) return;
-  let regs = typeof tvRegGet == "function" ? tvRegGet(player) : {};
-  let chance = TV_BAN.pleaChancePerMin * (list.some((n) => regs[n]) ? 2 : 1);
-  if (Math.random() >= chance) return;
-  let reg = list.filter((n) => regs[n]);
-  let target = reg.length && Math.random() < 0.7 ? tvRand(reg) : tvRand(list);
+  let bi = mem.banInfo || {};
+  let banned = tvBanList(player);
+  let cands = Object.keys(bi).filter((n) => banned.indexOf(n) >= 0 && !bi[n].pleaded && now - bi[n].at >= TV_BAN.pleaMinAfterMs);
+  if (!cands.length) return;
+  let total = 0;
+  cands.forEach((n) => (total += TV_BAN.pleaWeight[bi[n].kind] || 1));
+  if (Math.random() >= TV_BAN.pleaChancePerMin * Math.min(3, total)) return;
+  let r = Math.random() * total;
+  let target = cands[cands.length - 1];
+  for (let i = 0; i < cands.length; i++) {
+    r -= TV_BAN.pleaWeight[bi[cands[i]].kind] || 1;
+    if (r <= 0) {
+      target = cands[i];
+      break;
+    }
+  }
+  bi[target].pleaded = now;
   mem.pleaAt = now;
-  tvBanReact(player, global.TV_BAN_LINES.plea, { n: target }, 1, 500);
-  if (Math.random() < 0.7) tvBanReact(player, Math.random() < 0.65 ? global.TV_BAN_LINES.pleaAgree : global.TV_BAN_LINES.pleaDisagree, {}, 1 + Math.floor(Math.random() * 2), 5000);
+  let info = bi[target];
+  if (info.alt && now - info.alt.at < 1800000 && Math.random() < 0.5) {
+    // 부계로 돌아온 본인이 직접 부탁
+    mem.queue.push({ at: now + 800, name: info.alt.name, color: info.alt.color, msg: tvFill(tvRand(global.TV_BAN_LINES.pleaAlt), { n: target }) });
+  } else {
+    tvBanReact(player, info.kind == "regular" && Math.random() < 0.6 ? global.TV_BAN_LINES.pleaRegular : global.TV_BAN_LINES.plea, { n: target }, 1, 500);
+  }
+  let agree = info.kind == "justice" ? 0.3 : 0.65;
+  if (Math.random() < 0.7) tvBanReact(player, Math.random() < agree ? global.TV_BAN_LINES.pleaAgree : global.TV_BAN_LINES.pleaDisagree, {}, 1 + Math.floor(Math.random() * 2), 5000);
 }
 
 PlayerEvents.tick((e) => {
