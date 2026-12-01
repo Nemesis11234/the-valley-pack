@@ -25702,6 +25702,10 @@ file = "kubejs/server_scripts/thevalley/enhance/enhance.js"
 hash = "1d98b50a16137efead5a97cf6a9ee56c79571f9909fe003db951ccd2289b8744"
 
 [[files]]
+file = "kubejs/server_scripts/thevalley/noReload.js"
+hash = "7ca0e88879b790e6e2d4900e2288cb39a19be733304cffb64e500c2ef4eb0657"
+
+[[files]]
 file = "kubejs/server_scripts/thevalley/openHours.js"
 hash = "cc82f4104f7d26862fe9cb26b60bbc35b1c0d852a265737ae03327de7a53b64a"
 
@@ -25719,7 +25723,7 @@ hash = "1409fac696f4dacd88edc603c9f0271526b82a280c3163f230a9dd294574664c"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/stream.js"
-hash = "bf14bf9d13ede49d6d37498029d039a9e49f74d330c21d7ac0ecb874ececf012"
+hash = "f5e8b3c875f024e8f90ab5ff8efb2bd46ba21797df848c2ef83735b4a1ee3b5a"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamAI.js"
