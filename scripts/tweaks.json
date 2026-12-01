@@ -46,8 +46,8 @@
     {
       "file": "kubejs/server_scripts/sveGuildBountyFamilies.js",
       "find": "var team = file.getOrCreateTeamData(player);",
-      "with": "var team = file.getOrCreateTeamData(player.getUUID());",
-      "why": "원본 버그: ServerPlayer로 넘기면 Entity/UUID 중 어느 함수인지 애매해서 오류 → 길드 현상금 처치가 안 셈 (2026-12-01)"
+      "with": "var team = file.getOrCreateTeamData(Java.loadClass(\"java.util.UUID\").fromString(String(player.uuid)));",
+      "why": "원본 버그: ServerPlayer로 넘기면 Entity/UUID 중 어느 함수인지 애매해서 오류 → 길드 현상금 처치가 안 셈 (2026-12-01) / 2026-12-02 player.getUUID()는 KubeJS에서 없는 함수로 나와서 UUID 객체를 직접 만들어 넘김"
     }
   ]
 }
