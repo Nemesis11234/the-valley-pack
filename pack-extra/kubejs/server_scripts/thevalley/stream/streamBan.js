@@ -4,14 +4,37 @@
 //  - "언밴 닉네임" → 다시 나올 수 있음
 //  - 닉네임은 최근 채팅에 나온 이름에서 찾음 (앞부분만 쳐도 됨: "밴 감자" → 감자러버)
 //  - 시청자 반응: 방금 놀리던 사람이면 "정의구현", 멀쩡한 사람이면 "왜 밴함??", 단골이면 더 크게
+//  - "타임아웃 닉네임 [N분]" (또는 "채금 닉네임") → N분(기본 10분) 동안만 못 나옴, 풀리면 돌아와서 한마디 (2026-12-01)
+//  - 밴당한 사람이 가끔 부계정("닉2", "닉_부계" …)으로 돌아옴 → 시청자들이 알아봄, 또 밴할 수 있음
+//  - 10분 안에 3명 넘게 밴하면 "독재 방송 ㄷㄷ" 역효과 (화제성·팔로워 감소)
+//  - 가끔 다른 시청자가 "○○님 밴 풀어주세요 ㅠㅠ" 부탁 (단골일수록 자주)
 // 저장: player.persistentData.tvBans (JSON 문자열, 이름 목록)
 // 주의: 이 Rhino는 블록({ }) 안의 const를 오류로 처리함. let만.
 
 global.TV_BAN_LINES = {
-  justice: ["정의구현 ㅋㅋ", "ㅂㅂ ㅋㅋ", "잘 가라 ㅋㅋ", "밴 ㄷㄷ", "말 조심해야겠다", "역시 방장 단호하네", "ㅋㅋㅋ 바로 밴"],
-  innocent: ["??? 왜 밴함", "억울하겠다 ㅋㅋ", "아무 말도 안 했는데 ㅋㅋ", "방장 무섭네", "기분파 방장 ㄷㄷ", "나도 밴당할 듯 ㅋㅋ", "밴 사유 공개해라 ㅋㅋ"],
-  regular: ["단골을 밴함??", "헐 단골 밴 ㄷㄷ", "방장 미쳤냐 ㅋㅋ", "그분 매일 오던 분인데", "레전드 사건 ㅋㅋ", "단골도 가차없네"],
-  unban: ["언밴 ㅋㅋ", "돌아왔다 ㅋㅋ", "방장 마음 약하네", "사면 ㄷㄷ"],
+  justice: ["정의구현 ㅋㅋ", "ㅂㅂ ㅋㅋ", "잘 가라 ㅋㅋ", "밴 ㄷㄷ", "말 조심해야겠다", "역시 방장 단호하네", "ㅋㅋㅋ 바로 밴", "속 시원하다", "그럴 만했음", "참교육 ㅋㅋ", "밴 각이었지", "ㅋㅋㅋㅋ 사라짐"],
+  innocent: ["??? 왜 밴함", "억울하겠다 ㅋㅋ", "아무 말도 안 했는데 ㅋㅋ", "방장 무섭네", "기분파 방장 ㄷㄷ", "나도 밴당할 듯 ㅋㅋ", "밴 사유 공개해라 ㅋㅋ", "손 미끄러졌나", "엥 왜?", "그분 뭐 했음?", "채팅 조심해야지 ㄷㄷ"],
+  regular: ["단골을 밴함??", "헐 단골 밴 ㄷㄷ", "방장 미쳤냐 ㅋㅋ", "그분 매일 오던 분인데", "레전드 사건 ㅋㅋ", "단골도 가차없네", "클립 따야겠다 ㄷㄷ", "역대급 사건", "단골 손절 ㄷㄷ", "이거 뉴스감임 ㅋㅋ"],
+  unban: ["언밴 ㅋㅋ", "돌아왔다 ㅋㅋ", "방장 마음 약하네", "사면 ㄷㄷ", "풀려났다 ㅋㅋ", "자비로운 방장", "다시 기회 줌 ㅋㅋ", "환영합니다 ㅋㅋ"],
+  unbanSelf: ["감사합니다 ㅠㅠ", "다시는 안 그럴게요", "풀어줘서 고마워요 ㅠ", "살았다 ㅋㅋ", "반성했습니다"],
+  timeout: ["타임아웃 ㅋㅋ", "{m}분 반성해라 ㅋㅋ", "채금 ㄷㄷ", "조용해졌다 ㅋㅋ", "잠깐 쉬다 와요 ㅋㅋ", "벌 받는 중 ㅋㅋ", "타임아웃이면 봐준 거임", "ㅋㅋㅋ 채금"],
+  timeoutBack: ["풀려났다 ㅋㅋ", "돌아왔습니다", "다시는 안 그럴게요 ㅋㅋ", "타임아웃 억울했다", "반성하고 옴", "조용히 볼게요 ㅠ", "저 왔어요 ㅎㅎ"],
+  timeoutBackReact: ["어서 와 ㅋㅋ", "반성은 했냐 ㅋㅋ", "돌아왔네", "또 그러면 밴임 ㅋㅋ", "출소 축하 ㅋㅋ"],
+  altSay: ["저 아님 ㅋㅋ", "새로 왔어요 ㅎㅇ", "처음 와 봤어요 ㅎㅎ", "ㅎㅇ", "여기 재밌네요", "저 뉴비예요 ㅎㅎ", "누구세요? ㅋㅋ"],
+  altReact: ["부계 ㅋㅋㅋ", "이름 보소 ㅋㅋ", "@{a} 들켰다 ㅋㅋ", "밴 피해서 돌아옴 ㄷㄷ", "방장 이거 부계임", "{n} 아님? ㅋㅋ", "닉 바꾸면 모를 줄 알았냐 ㅋㅋ", "집념 ㄷㄷ"],
+  tyrant: ["독재 방송 ㄷㄷ", "무서워서 채팅 못 치겠다", "밴 파티 ㅋㅋ", "방장 오늘 예민함", "나 나갈래 ㅋㅋ", "채팅 치기 겁나네", "숙청 들어갔다 ㄷㄷ", "다음은 나인가"],
+  plea: ["{n}님 밴 풀어주세요 ㅠㅠ", "{n} 밴 좀 풀어줘요 ㅠㅠ", "{n} 반성했대요 밴 풀어주세요", "{n}님 착한 사람이에요 ㅠㅠ 풀어주세요", "방장 {n} 불쌍해요 ㅠ 밴 풀어줘요", "{n} 밴 풀어주세요 제발 ㅠㅠ", "{n}님 없으니까 허전해요 ㅠ"],
+  pleaAgree: ["ㅇㅈ 풀어줘요", "풀어줘라 ㅋㅋ", "저도 찬성 ㅠ", "한 번만 봐줘요", "풀어주자 ㅋㅋ"],
+  pleaDisagree: ["ㄴㄴ 밴 유지", "그냥 둬요 ㅋㅋ", "그럴 만했음", "방장 마음이지 ㅋㅋ"],
+};
+const TV_BAN = {
+  timeoutDefaultMin: 10,
+  altChance: 0.35, // 밴 1번에 부계로 돌아올 확률
+  altDelayMin: [10, 40],
+  tyrantWindowMs: 600000, // 10분
+  tyrantCount: 3, // 이 안에 이만큼 밴하면 역효과
+  pleaGapMs: 1200000, // 밴 풀어달라는 부탁은 20분에 한 번 이하
+  pleaChancePerMin: 0.06,
 };
 
 function tvBanList(player) {
@@ -29,6 +52,8 @@ function tvBanSave(player, list) {
 
 function tvIsBanned(player, name) {
   let mem = tvMem(player);
+  let to = mem.timeouts && mem.timeouts[String(name)];
+  if (to && tvNow() < to) return true;
   if (!mem.banSet) {
     mem.banSet = {};
     tvBanList(player).forEach((n) => (mem.banSet[n] = 1));
@@ -58,6 +83,8 @@ function tvBanSay(player, text, color) {
 
 // 채팅이 밴 명령이면 처리하고 true
 function tvBanCommand(player, msg) {
+  let tm = String(msg).trim().match(/^(타임아웃|채금|채팅 ?금지)\s+(\S+)(?:\s+([0-9]{1,3})\s*분?)?$/);
+  if (tm) return tvTimeoutCommand(player, tm[2].replace(/^@/, ""), tm[3] ? Number(tm[3]) : TV_BAN.timeoutDefaultMin);
   let m = String(msg).trim().match(/^(밴|강퇴|언밴|밴해제|밴 해제)\s+(.+)$/);
   if (!m) return false;
   let unban = m[1] != "밴" && m[1] != "강퇴";
@@ -77,6 +104,9 @@ function tvBanCommand(player, msg) {
     mem.queue.push({ at: now + 300, name: "[매니저]", color: "#55FF55", msg: `${name}님의 밴이 풀렸어요` });
     let v = tvPickViewer(player);
     mem.queue.push({ at: now + 1500 + Math.random() * 2000, name: v.name, color: v.color, msg: tvRand(global.TV_BAN_LINES.unban) });
+    if (Math.random() < 0.6) {
+      mem.queue.push({ at: now + 4000 + Math.random() * 4000, name: name, color: back0(player, name), msg: tvRand(global.TV_BAN_LINES.unbanSelf) });
+    }
     return true;
   }
   let name = tvBanFind(player, typed);
@@ -91,7 +121,10 @@ function tvBanCommand(player, msg) {
   // 반응 종류: 단골 / 방금 놀리던 사람 / 멀쩡한 사람
   let regular = typeof tvRegGet == "function" && !!tvRegGet(player)[name];
   let last = (mem.chat || []).filter((l) => l.name == name).slice(-3).map((l) => String(l.msg)).join(" ");
-  let teasing = /ㅋ|못함|노잼|실력|이슈|발컨|뭐함|ㅉ|억까|구걸|거지|별로/.test(last);
+  // 놀리던 사람인지: ㅋ만으로는 판단 안 함 (2026-12-01 "ㅋㅋ 귀엽다"도 정의구현 되던 문제)
+  let teaseSet = {};
+  ((global.TV_PERSONA_LINES && global.TV_PERSONA_LINES.tease) || []).forEach((l) => (teaseSet[String(l)] = 1));
+  let teasing = /못함|못하|노잼|실력|이슈|발컨|뭐함|ㅉ|억까|구걸|거지|별로|답답|한심|노답|고집|접어|감 잃|손 안 풀|훈수/.test(last) || (mem.chat || []).filter((l) => l.name == name).slice(-3).some((l) => teaseSet[String(l.msg)]);
   list.push(name);
   tvBanSave(player, list);
   mem.banSet = null;
@@ -112,5 +145,106 @@ function tvBanCommand(player, msg) {
   if (regular) tvChange(player, -5, 0, `단골 ${name} 밴`);
   else if (teasing) tvChange(player, 2, 0, `${name} 밴 (정의구현)`);
   else tvChange(player, -2, 0, `${name} 밴`);
+  // 연속 밴 역효과
+  mem.banTimes = (mem.banTimes || []).filter((t) => now - t < TV_BAN.tyrantWindowMs);
+  mem.banTimes.push(now);
+  if (mem.banTimes.length >= TV_BAN.tyrantCount) {
+    tvBanReact(player, global.TV_BAN_LINES.tyrant, {}, 3, 5000);
+    tvChange(player, -8, -1, `연속 밴 ${mem.banTimes.length}명 (독재 방송)`);
+  }
+  // 가끔 부계정으로 돌아옴
+  if (!String(name).match(/2$|부계|_2$/) && Math.random() < TV_BAN.altChance) {
+    let d = TV_BAN.altDelayMin;
+    let alts = mem.altReturns || (mem.altReturns = []);
+    alts.push({ at: now + (d[0] + Math.random() * (d[1] - d[0])) * 60000, n: name, color: back0(player, name) });
+  }
   return true;
 }
+
+function back0(player, name) {
+  try {
+    let v = tvViewerByName(name);
+    return v && v.color ? v.color : "#AAAAAA";
+  } catch (err) {
+    return "#AAAAAA";
+  }
+}
+
+function tvBanReact(player, pool, vars, n, delay) {
+  let mem = tvMem(player);
+  let left = pool.slice();
+  for (let i = 0; i < n && left.length; i++) {
+    let v = tvPickViewer(player);
+    let line = left.splice(Math.floor(Math.random() * left.length), 1)[0];
+    mem.queue.push({ at: tvNow() + (delay || 1200) + Math.random() * 4000 + i * 500, name: v.name, color: v.color, msg: tvFill(line, vars || {}) });
+  }
+}
+
+// 타임아웃: N분 동안만 못 나옴
+function tvTimeoutCommand(player, typed, min) {
+  let mem = tvMem(player);
+  let name = tvBanFind(player, typed);
+  if (!name) {
+    tvBanSay(player, `최근 채팅에서 '${typed}'을(를) 못 찾았어요.`);
+    return true;
+  }
+  min = Math.max(1, Math.min(120, Math.round(min) || TV_BAN.timeoutDefaultMin));
+  let to = mem.timeouts || (mem.timeouts = {});
+  to[name] = tvNow() + min * 60000;
+  mem.queue = (mem.queue || []).filter((q) => q.name != name);
+  mem.queue.push({ at: tvNow() + 300, name: "[매니저]", color: "#55FF55", msg: `${name}님 ${min}분 타임아웃` });
+  tvBanReact(player, global.TV_BAN_LINES.timeout, { m: min }, 2 + (typeof tvCrowdTier == "function" ? tvCrowdTier(player) : 0), 1200);
+  return true;
+}
+
+// 1분마다: 타임아웃 풀림, 부계 복귀, 밴 풀어달라는 부탁
+function tvBanMinute(player) {
+  let mem = tvMem(player);
+  let now = tvNow();
+  // 타임아웃 끝난 사람 돌아옴
+  let to = mem.timeouts || {};
+  Object.keys(to).forEach((n) => {
+    if (now < to[n]) return;
+    delete to[n];
+    mem.banSet = null;
+    mem.queue.push({ at: now + 1000 + Math.random() * 5000, name: n, color: back0(player, n), msg: tvRand(global.TV_BAN_LINES.timeoutBack) });
+    if (Math.random() < 0.7) tvBanReact(player, global.TV_BAN_LINES.timeoutBackReact, {}, 1, 6000);
+  });
+  // 부계 복귀 (원래 이름이 아직 밴 상태일 때만)
+  let alts = mem.altReturns || [];
+  for (let i = alts.length - 1; i >= 0; i--) {
+    if (now < alts[i].at) continue;
+    let a = alts.splice(i, 1)[0];
+    if (tvBanList(player).indexOf(a.n) < 0) continue;
+    let alt = tvRand([a.n + "2", a.n + "_2", a.n + "부계", "부계" + a.n, "새" + a.n, a.n + "ㅋ"]);
+    if (tvIsBanned(player, alt)) continue;
+    mem.queue.push({ at: now + 2000, name: alt, color: a.color, msg: tvRand(global.TV_BAN_LINES.altSay) });
+    if (Math.random() < 0.6) mem.queue.push({ at: now + 30000 + Math.random() * 60000, name: alt, color: a.color, msg: tvRand(["ㅋㅋ", "ㅎㅎ", "오", "재밌다", "아 들켰나", "ㅋㅋㅋ 아님"]) });
+    tvBanReact(player, global.TV_BAN_LINES.altReact, { a: alt, n: a.n }, 2, 6000);
+    break;
+  }
+  // 밴 풀어달라는 부탁
+  if (now - (mem.pleaAt || 0) < TV_BAN.pleaGapMs) return;
+  let list = tvBanList(player).slice(-20);
+  if (!list.length) return;
+  let regs = typeof tvRegGet == "function" ? tvRegGet(player) : {};
+  let chance = TV_BAN.pleaChancePerMin * (list.some((n) => regs[n]) ? 2 : 1);
+  if (Math.random() >= chance) return;
+  let reg = list.filter((n) => regs[n]);
+  let target = reg.length && Math.random() < 0.7 ? tvRand(reg) : tvRand(list);
+  mem.pleaAt = now;
+  tvBanReact(player, global.TV_BAN_LINES.plea, { n: target }, 1, 500);
+  if (Math.random() < 0.7) tvBanReact(player, Math.random() < 0.65 ? global.TV_BAN_LINES.pleaAgree : global.TV_BAN_LINES.pleaDisagree, {}, 1 + Math.floor(Math.random() * 2), 5000);
+}
+
+PlayerEvents.tick((e) => {
+  let p = e.player;
+  if (p.age % 1200 != 600 || p.isFake()) return;
+  try {
+    if (!tvIsOn(p)) return;
+    if (typeof tvIsSpectator == "function" && tvIsSpectator(p)) return;
+    tvBanMinute(p);
+  } catch (err) {
+    console.error(`[TheValley] ban tick error: ${err}`);
+  }
+});
