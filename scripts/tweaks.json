@@ -46,8 +46,8 @@
     {
       "file": "kubejs/server_scripts/sveGuildBountyFamilies.js",
       "find": "var team = file.getOrCreateTeamData(player);",
-      "with": "var team = file.getOrCreateTeamData(Java.loadClass(\"java.util.UUID\").fromString(String(player.uuid)));",
-      "why": "원본 버그: ServerPlayer로 넘기면 Entity/UUID 중 어느 함수인지 애매해서 오류 → 길드 현상금 처치가 안 셈 (2026-12-01) / 2026-12-02 player.getUUID()는 KubeJS에서 없는 함수로 나와서 UUID 객체를 직접 만들어 넘김"
+      "with": "var $tvTeamOpt = Java.loadClass(\"dev.ftb.mods.ftbteams.api.FTBTeamsAPI\").api().getManager().getTeamForPlayer(player); var team = $tvTeamOpt.isPresent() ? file.getOrCreateTeamData($tvTeamOpt.get().getId()) : null;",
+      "why": "원본 버그: player를 넘기면 어느 함수인지 애매해서 오류 → 길드 현상금 처치가 안 셈. 플레이어가 속한 FTB 팀(파티면 파티)의 id로 찾음 (2026-12-02)"
     }
   ]
 }

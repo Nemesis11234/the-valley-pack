@@ -40,7 +40,7 @@
     var file = ServerQuestFile.INSTANCE;
     if (!file) return;
     var task = file.getTask(taskId);
-    var team = file.getOrCreateTeamData(Java.loadClass("java.util.UUID").fromString(String(player.uuid)));
+    var $tvTeamOpt = Java.loadClass("dev.ftb.mods.ftbteams.api.FTBTeamsAPI").api().getManager().getTeamForPlayer(player); var team = $tvTeamOpt.isPresent() ? file.getOrCreateTeamData($tvTeamOpt.get().getId()) : null;
     if (!task || !team || team.isLocked() || !team.canStartTasks(task.getQuest()) || team.isCompleted(task)) return;
     team.addProgress(task, 1);
   });
