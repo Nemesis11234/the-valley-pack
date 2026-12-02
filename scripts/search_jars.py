@@ -1,5 +1,5 @@
 """모드 jar 안에서 문자열을 찾아 어느 파일에 있는지 출력 (번역 조사용). 사용: python scripts/search_jars.py <폴더> <찾을 문자열>"""
-import os, sys, zipfile
+import gzip, os, sys, zipfile
 pat = sys.argv[2].encode()
 DUMP = sys.argv[2].startswith("DUMPJAR:")  # DUMPJAR:<jar 이름 일부> 이면 그 jar 클래스의 문자열 상수를 전부 출력
 sys_dump = sys.argv[2].split(":",1)[1] if sys.argv[2].startswith("DUMPJAR:") else ""
@@ -24,6 +24,9 @@ for jar in sorted(os.listdir(d)):
     for n in z.namelist():
         try: b = z.read(n)
         except Exception: continue
+        if n.endswith(".nbt"):
+            try: b = gzip.decompress(b)
+            except Exception: pass
         i = b.find(pat)
         if i >= 0:
             print(f"{jar} :: {n} :: {b[max(0,i-300):i+300]!r}")
