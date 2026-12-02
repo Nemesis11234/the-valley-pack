@@ -1,6 +1,8 @@
 """모드 jar 안에서 문자열을 찾아 어느 파일에 있는지 출력 (번역 조사용). 사용: python scripts/search_jars.py <폴더> <찾을 문자열>"""
 import os, sys, zipfile
 pat = sys.argv[2].encode()
+DUMP = sys.argv[2].startswith("DUMPJAR:")  # DUMPJAR:<jar 이름 일부> 이면 그 jar 클래스의 문자열 상수를 전부 출력
+sys_dump = sys.argv[2].split(":",1)[1] if sys.argv[2].startswith("DUMPJAR:") else ""
 sys.argv = [sys.argv[0], sys.argv[1]]
 import boot_test  # noqa: E402
 boot_test.install_mods()
@@ -9,6 +11,15 @@ for jar in sorted(os.listdir(d)):
     if not jar.endswith(".jar"): continue
     try: z = zipfile.ZipFile(os.path.join(d, jar))
     except Exception: continue
+    if DUMP:
+        if sys_dump not in jar: continue
+        import re as _re
+        for n in z.namelist():
+            if n.endswith(".class") or n.endswith(".json"):
+                b = z.read(n)
+                strs = sorted(set(x.decode("utf-8","ignore") for x in _re.findall(rb"[ -~]{6,}", b)))
+                print(n, "::", [x for x in strs if not x.startswith(("(L","L","()","[L")) ][:400])
+        continue
     for n in z.namelist():
         try: b = z.read(n)
         except Exception: continue
