@@ -3,6 +3,9 @@ name: 한국어 빠진 이름 조사 (수동)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   list:
     runs-on: ubuntu-latest
@@ -14,7 +17,13 @@ jobs:
           python-version: "3.12"
       - name: 조사
         run: cd scripts && python -u missing_ko.py "$RUNNER_TEMP/server" "$RUNNER_TEMP/missing_ko.json"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: missing-ko
-          path: ${{ runner.temp }}/missing_ko.json
+      - name: 결과를 data/missing-ko 브랜치에 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan data/missing-ko
+          git rm -rfq .
+          cp "$RUNNER_TEMP/missing_ko.json" missing_ko.json
+          git add missing_ko.json
+          git commit -qm "한국어 빠진 이름 목록"
+          git push -f origin data/missing-ko

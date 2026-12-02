@@ -28,6 +28,13 @@ for jar in glob.glob(os.path.join(boot_test.SERVER, "mods", "*.jar")):
 for f in glob.glob(os.path.join(ROOT, "pack", "kubejs", "assets", "*", "lang", "ko_kr.json")) + glob.glob(os.path.join(ROOT, "pack-extra", "kubejs", "assets", "*", "lang", "ko_kr.json")):
     for k, v in load(open(f, "rb").read()).items():
         ko[k] = v
+for rp in glob.glob(os.path.join(ROOT, "pack", "resourcepacks", "*.zip")):
+    try: z = zipfile.ZipFile(rp)
+    except Exception: continue
+    for n in z.namelist():
+        m = LANG.search(n)
+        if m and m.group(2) == "ko_kr":
+            for k, v in load(z.read(n)).items(): ko[k] = v
 missing = {k: {"en": v[0], "jar": v[1]} for k, v in en.items() if k not in ko}
 json.dump(missing, open(out_path, "w"), ensure_ascii=False, indent=0)
 from collections import Counter
