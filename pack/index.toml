@@ -25303,7 +25303,7 @@ hash = "5bad017800a8a0f4cc7e5fa579b0175e93fee92569b9423de843758dfb9c9cd2"
 
 [[files]]
 file = "kubejs/server_scripts/itemEvents/geodeCracking.js"
-hash = "4881a93a5c8024db6d9e1337e25a7a4e36c5de5cfc814ba0be0ad46ab2f143f5"
+hash = "8187d5740636b6b2095111d3eed8ece98b6a66259718fbb85edd849d145045d5"
 
 [[files]]
 file = "kubejs/server_scripts/itemEvents/lootOpening.js"
