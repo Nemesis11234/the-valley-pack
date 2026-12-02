@@ -1,0 +1,20 @@
+name: 한국어 빠진 이름 조사 (수동)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 조사
+        run: cd scripts && python -u missing_ko.py "$RUNNER_TEMP/server" "$RUNNER_TEMP/missing_ko.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: missing-ko
+          path: ${{ runner.temp }}/missing_ko.json
