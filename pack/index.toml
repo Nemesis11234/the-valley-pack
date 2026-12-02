@@ -7470,18 +7470,6 @@ file = "kubejs/assets/terrablender/lang/ko_kr.json"
 hash = "a5110290311a5256c6f5e34574ea9315fb1762a7d30ef2ddde190479ce16817d"
 
 [[files]]
-file = "kubejs/assets/thevalley/textures/item/enhance_stone_high.png"
-hash = "1fcfacc8f1ee7b8ee50992e1e368e189745e836c1d7fa2faad9e481244eb32b4"
-
-[[files]]
-file = "kubejs/assets/thevalley/textures/item/enhance_stone_low.png"
-hash = "597b042ef56a6994fb3655a37967b2d97edfbb86fbbd973eb554c4520b7909ca"
-
-[[files]]
-file = "kubejs/assets/thevalley/textures/item/enhance_stone_mid.png"
-hash = "8e0b85de1f24d8af64b6bad4bd0217eaeb1c43cf84a9316919b87c030e037221"
-
-[[files]]
 file = "kubejs/assets/thevalley_quests/lang/en_us.json"
 hash = "a0174a4724614605d14578b27a8d07451d127f5d77d267fb848c0c487c1a75c7"
 
@@ -7988,10 +7976,6 @@ hash = "84189bc7613c2433973476e8359230dd9e1283f69b4e6f18d3e5ce320b86adf0"
 [[files]]
 file = "kubejs/client_scripts/sveMinceDisplay.js"
 hash = "c8abefeb22d55fa637a8d428093646561a0d410979a78c93a20a736456d1bb5e"
-
-[[files]]
-file = "kubejs/client_scripts/thevalley/enhanceTooltip.js"
-hash = "3b09d4220f0a4376277b997a9e4c9735c133fdc5d6da6c018b4d12a5ff0378d2"
 
 [[files]]
 file = "kubejs/client_scripts/tooltips/addAdvancedTooltips.js"
@@ -25699,11 +25683,7 @@ hash = "7131d239e4d5ff79d7a84b38812621a38b7b8b106b4c97027ab616394ed0acab"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/deathBackup.js"
-hash = "99a9ea4dc823806c6fd7d5bad8bb989d428d7a5f99d93ead74d95c4cae255406"
-
-[[files]]
-file = "kubejs/server_scripts/thevalley/enhance/enhance.js"
-hash = "353d98f3943d334dd531635ed6cf67c67df810ad10066293c779790e6b5eba19"
+hash = "76af8351e1d5eb8baded8b99e23e13551cb1901ab599ba7806d423c9858895fe"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/noReload.js"
@@ -25779,11 +25759,11 @@ hash = "4ab25165db2279be78f6698aae9589c92e142cbdc09ec7dab6acb56972f28290"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamQna.js"
-hash = "771a7e15a30b41fa59d3582cc0956227d230c3a849dee00eabc5c1e1a0d665b6"
+hash = "292696718bc7bb44f647ef002d1aa73edc256793a698a2f4da877f69736439c2"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamRegulars.js"
-hash = "98677964aea71ffa330c7a91cdc73e7966dd86befb4cde04f23c4950b03c24e3"
+hash = "1603e67ffa5f5712dcc1aa7aca149723d737005fe555d5bd7314b142b2c01816"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/stream/streamRequests.js"
@@ -26228,10 +26208,6 @@ hash = "4a6b0213d15adb076e9aff3164ee298649128bc98fa65097bc0fc2ba40eba241"
 [[files]]
 file = "kubejs/startup_scripts/sveSlimeShipping.js"
 hash = "06acac92b0033b14b3285ce5c39a650fc73729f8267992b08ff839f87fbc1b81"
-
-[[files]]
-file = "kubejs/startup_scripts/thevalley/enhance.js"
-hash = "f2d98e8bf20750ad87b6891814379d590be294b0ad472d7a96d0282144c552b8"
 
 [[files]]
 file = "kubejs/startup_scripts/thevalley/streamFishing.js"
