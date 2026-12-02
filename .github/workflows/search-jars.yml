@@ -1,0 +1,22 @@
+name: 모드 파일 문자열 찾기 (수동)
+
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: 찾을 문자열
+        required: true
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 찾기
+        env:
+          TEXT: ${{ inputs.text }}
+        run: cd scripts && python -u search_jars.py "$RUNNER_TEMP/server" "$TEXT"
