@@ -10,7 +10,7 @@ global.handleSkullSleep = (e) => {
       entity.tell(
         Text.translatable("society.skull_cavern.cannot_sleep", p.username).red()
       );
-      e.cancel();
+      e.setResult(Java.loadClass("net.minecraft.world.entity.player.Player$BedSleepingProblem").OTHER_PROBLEM);
     }
   });
 };
