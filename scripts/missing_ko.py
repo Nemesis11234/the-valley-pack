@@ -23,7 +23,7 @@ for jar in glob.glob(os.path.join(boot_test.SERVER, "mods", "*.jar")):
         d = load(z.read(n))
         tgt = en if m.group(2) == "en_us" else ko
         for k, v in d.items():
-            if isinstance(v, str) and k.startswith(KEEP):
+            if isinstance(v, str) and (k.startswith(KEEP) or re.search(r"tooltip|desc|lore|info|hint|subtitle", k, re.I)):
                 tgt.setdefault(k, (v, os.path.basename(jar)) if tgt is en else v)
 for f in glob.glob(os.path.join(ROOT, "pack", "kubejs", "assets", "*", "lang", "ko_kr.json")) + glob.glob(os.path.join(ROOT, "pack-extra", "kubejs", "assets", "*", "lang", "ko_kr.json")):
     for k, v in load(open(f, "rb").read()).items():
@@ -37,7 +37,7 @@ for rp in glob.glob(os.path.join(ROOT, "pack", "resourcepacks", "*.zip")):
             for k, v in load(z.read(n)).items(): ko[k] = v
 missing = {k: {"en": v[0], "jar": v[1]} for k, v in en.items() if k not in ko}
 json.dump(missing, open(out_path, "w"), ensure_ascii=False, indent=0)
-json.dump({k: v for k, v in ko.items() if k.startswith(KEEP)}, open(os.path.join(os.path.dirname(out_path), "ko_all.json"), "w"), ensure_ascii=False, indent=0)
+json.dump({k: v for k, v in ko.items() if isinstance(v, str)}, open(os.path.join(os.path.dirname(out_path), "ko_all.json"), "w"), ensure_ascii=False, indent=0)
 json.dump({k: v[0] for k, v in en.items()}, open(os.path.join(os.path.dirname(out_path), "en_all.json"), "w"), ensure_ascii=False, indent=0)
 from collections import Counter
 c = Counter(v["jar"] for v in missing.values())
