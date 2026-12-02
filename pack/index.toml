@@ -7471,7 +7471,7 @@ hash = "a5110290311a5256c6f5e34574ea9315fb1762a7d30ef2ddde190479ce16817d"
 
 [[files]]
 file = "kubejs/assets/thevalley_ko/lang/ko_kr.json"
-hash = "e47c807a32d3b61f5a067cbba17c2868e47bbd193391093fd8ba9efe006d8161"
+hash = "947b7c05cc9e474e4ee5443707e8e503cf68aa81db63d54a89765b3dad38c9b1"
 
 [[files]]
 file = "kubejs/assets/thevalley_quests/lang/en_us.json"
@@ -7980,6 +7980,10 @@ hash = "84189bc7613c2433973476e8359230dd9e1283f69b4e6f18d3e5ce320b86adf0"
 [[files]]
 file = "kubejs/client_scripts/sveMinceDisplay.js"
 hash = "c8abefeb22d55fa637a8d428093646561a0d410979a78c93a20a736456d1bb5e"
+
+[[files]]
+file = "kubejs/client_scripts/thevalley/koTooltips.js"
+hash = "a880557842b89941883861485360499c73d8afe7d616182b8815cf0da1313d50"
 
 [[files]]
 file = "kubejs/client_scripts/tooltips/addAdvancedTooltips.js"
