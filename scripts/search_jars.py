@@ -13,6 +13,7 @@ for jar in sorted(os.listdir(d)):
     except Exception: continue
     if DUMP:
         if sys_dump not in jar: continue
+        print("JAR", jar, "files:", ", ".join(z.namelist()), flush=True)
         import re as _re
         for n in z.namelist():
             if n.endswith(".class") or n.endswith(".json"):
