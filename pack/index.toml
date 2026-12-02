@@ -7470,6 +7470,10 @@ file = "kubejs/assets/terrablender/lang/ko_kr.json"
 hash = "a5110290311a5256c6f5e34574ea9315fb1762a7d30ef2ddde190479ce16817d"
 
 [[files]]
+file = "kubejs/assets/thevalley_ko/lang/ko_kr.json"
+hash = "e47c807a32d3b61f5a067cbba17c2868e47bbd193391093fd8ba9efe006d8161"
+
+[[files]]
 file = "kubejs/assets/thevalley_quests/lang/en_us.json"
 hash = "a0174a4724614605d14578b27a8d07451d127f5d77d267fb848c0c487c1a75c7"
 
