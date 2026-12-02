@@ -304,6 +304,8 @@ function tvEnhTry(player, stack, level, protect) {
 BlockEvents.rightClicked("minecraft:smithing_table", (e) => {
   let player = e.player;
   if (!player || player.isFake() || String(e.hand).toUpperCase().indexOf("OFF") >= 0) return;
+  // 2026-12-02 "강화 반응 안 함" 확인용 기록 (원인 찾으면 지워도 됨)
+  console.info(`[TheValley] 강화 작업대 우클릭: ${player.username} 웅크림=${player.isCrouching()} 손=${player.mainHandItem.id} 종류=${tvEnhKind(player.mainHandItem)}`);
   if (!player.isCrouching()) return;
   let stack = player.mainHandItem;
   let kind = tvEnhKind(stack);
@@ -321,7 +323,12 @@ BlockEvents.rightClicked("minecraft:smithing_table", (e) => {
     tvEnhSay(player, { text: "[강화] 이미 최대 단계(+15)예요.", color: "#FFD54F" });
     return;
   }
-  tvEnhOpen(player, stack, level);
+  try {
+    tvEnhOpen(player, stack, level);
+  } catch (err) {
+    console.error(`[TheValley] 강화 창 열기 실패: ${err}`);
+    tvEnhSay(player, { text: "[강화] 창을 여는 중 오류가 났어요. 관리자에게 알려 주세요.", color: "#FF5555" });
+  }
 });
 
 // ───────────── 강화석 드롭 ─────────────
