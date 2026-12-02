@@ -155,7 +155,7 @@ function tvDbButton(id, name) {
 
 function tvDbIsUi(st) {
   if (!st || st.isEmpty()) return false;
-  let t = st.nbt; // getTag()는 이 서버에서 안 보임 (enhance.js 참고)
+  let t = st.nbt; // getTag()는 이 서버 KubeJS에서 안 보여서 nbt로 읽음
   return !!(t && t.getBoolean("tvDbUi"));
 }
 

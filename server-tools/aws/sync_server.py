@@ -131,6 +131,22 @@ def sync_pack_files():
         src = f"{PACK}/{sub}"
         if os.path.isdir(src):
             shutil.copytree(src, f"{SERVER}/{sub}", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.pw.toml"))
+    # 우리가 만든 thevalley 스크립트·에셋은 저장소와 똑같이 맞춤 (저장소에서 지운 파일은 서버에서도 지움, 2026-12-02 강화 기능 제거 때 추가)
+    removed = 0
+    for sub in ["kubejs/server_scripts/thevalley", "kubejs/startup_scripts/thevalley", "kubejs/client_scripts/thevalley", "kubejs/assets/thevalley"]:
+        dst = f"{SERVER}/{sub}"
+        if not os.path.isdir(dst):
+            continue
+        for root, dirs, files in os.walk(dst, topdown=False):
+            for f in files:
+                rel = os.path.relpath(os.path.join(root, f), SERVER)
+                if not os.path.exists(f"{PACK}/{rel}"):
+                    os.remove(os.path.join(root, f))
+                    removed += 1
+            if root != dst and not os.listdir(root):
+                os.rmdir(root)
+    if removed:
+        log(f"저장소에서 지운 스크립트·에셋 {removed}개 서버에서도 지움")
     os.makedirs(f"{SERVER}/thevalley_ai", exist_ok=True)
     shutil.copy(f"{REPO}/server-tools/thevalley-ai/thevalley-ai.jar", f"{SERVER}/thevalley_ai/thevalley-ai.jar")
     log("설정·스크립트 최신으로 맞춤")

@@ -335,11 +335,8 @@ const TV_GIFT = {
     { id: "minecraft:cookie", n: [6, 12], name: "쿠키" },
     { id: "minecraft:pumpkin_pie", n: [1, 3], name: "호박 파이" },
     { id: "minecraft:bone_meal", n: [8, 16], name: "뼛가루" },
-    { id: "thevalley:enhance_stone_low", n: [1, 1], name: "하급 강화석" },
   ],
   rare: [
-    { id: "thevalley:enhance_stone_low", n: [2, 3], name: "하급 강화석" },
-    { id: "thevalley:enhance_stone_mid", n: [1, 1], name: "중급 강화석" },
     { id: "minecraft:golden_apple", n: [1, 1], name: "황금 사과" },
     { id: "minecraft:diamond", n: [1, 2], name: "다이아몬드" },
   ],
