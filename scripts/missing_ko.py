@@ -23,7 +23,7 @@ for jar in glob.glob(os.path.join(boot_test.SERVER, "mods", "*.jar")):
         d = load(z.read(n))
         tgt = en if m.group(2) == "en_us" else ko
         for k, v in d.items():
-            if isinstance(v, str) and (k.startswith(KEEP) or re.search(r"tooltip|desc|lore|info|hint|subtitle|tab|group", k, re.I)):
+            if isinstance(v, str):  # 모든 문구 (화면에 보이는 영어 전부 한글화)
                 tgt.setdefault(k, (v, os.path.basename(jar)) if tgt is en else v)
 for f in glob.glob(os.path.join(ROOT, "pack", "kubejs", "assets", "*", "lang", "ko_kr.json")) + glob.glob(os.path.join(ROOT, "pack-extra", "kubejs", "assets", "*", "lang", "ko_kr.json")):
     for k, v in load(open(f, "rb").read()).items():
