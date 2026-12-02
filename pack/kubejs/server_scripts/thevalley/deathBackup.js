@@ -262,7 +262,8 @@ function tvDbCheck(ui) {
 }
 
 function tvDbOpen(p) {
-  let box = new $TvSimpleContainer(54);
+  // new SimpleContainer(54)는 KubeJS가 54를 아이템으로 바꿔 1칸짜리가 됨 → 상자 메뉴가 만드는 54칸 보관함을 빌려 씀
+  let box = $TvChestMenu.sixRows(0, p.inventory).getContainer();
   let ui = { player: p, box: box, page: "heads", uuid: null, death: 0, pageNo: 0, dur: 0, slots: [], busy: false, pending: false };
   tvDbUi[String(p.uuid)] = ui;
   box.addListener((c) => {

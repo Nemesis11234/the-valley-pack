@@ -25691,7 +25691,7 @@ hash = "7131d239e4d5ff79d7a84b38812621a38b7b8b106b4c97027ab616394ed0acab"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/deathBackup.js"
-hash = "76af8351e1d5eb8baded8b99e23e13551cb1901ab599ba7806d423c9858895fe"
+hash = "9611062db817147fa879b473f425d4f021250689a59600efbc4c81b06fbea845"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/noReload.js"
@@ -26183,7 +26183,7 @@ hash = "eea2a8195290f490d789b0730db093d06f30823dc3886eac1c76b09a7f018bcc"
 
 [[files]]
 file = "kubejs/startup_scripts/skullCavernSleep.js"
-hash = "3ab279c9a6f9b5c842f987f54b76ed18059a557f1c6332582056656ada7bdb1c"
+hash = "24b8afeaba87a08cbf49aafd0d148e9e88b1f9575db55c541c5f03db81c76524"
 
 [[files]]
 file = "kubejs/startup_scripts/sveBismuthItems.js"
