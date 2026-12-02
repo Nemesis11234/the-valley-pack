@@ -1,0 +1,502 @@
+{
+"Bountiful-6.0.4+1.20.1-forge.jar::io/ejekta/bountiful/content/BountyItem.class": [
+"\u0001 Bounty "
+],
+"Patchouli-1.20.1-85-FORGE.jar::vazkii/patchouli/common/item/ItemModBook.class": [
+"Book ID: \u0001"
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/AmberSmalldinosaurItem.class": [
+"§o§7A tiny dinosaur preserved in hardened tree resin. ",
+"§o§7Specimen might offer clues about Mesozoic ecosystems. "
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/AmberinsectItem.class": [
+"§o§7 (Meganeura)",
+"§o§7Fossilized Meganeura, a giant dragonfly, encased in amber. ",
+"§o§7Provides evidence of larger insect life in the past."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/AmberleafItem.class": [
+"§o§7Ancient Ginkgo leaf trapped in amber.",
+"§o§7A living fossil"
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/AmethystGeodeItem.class": [
+"§o§7Formed over millions of years through",
+"§o§7mineral-rich water deposits."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/ArcheologistHatItem$Helmet.class": [
+"A stylish and cool paleontologists hat,",
+"for your fossil adventures without me I guess."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/ArmFossilItem.class": [
+"§o§7 (Tyrannosaurus Rex)",
+"§o§7The forelimb bone of a Tyrannosaurus Rex",
+"§o§7Powerful predator of the Late Cretaceous."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/AtlasbeetleItem.class": [
+"§o§7Notable for its large, triangular body and wing patterns."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/BSGreatAukItem.class": [
+"§o§7Used on the Sample Infuser to make eggs"
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/BSMammothItem.class": [
+"§o§7Used on the Sample Infuser to make eggs"
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/BSMoaItem.class": [
+"§o§7Used on the Sample Infuser to make eggs"
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/BaldEagleFeatherItem.class": [
+"§o§7Bald eagles can soar up to 10k feet in ",
+"§o§7the air and spot prey from miles away."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/BandedWoollyBearCaterpillarItem.class": [
+"§o§7 Caterpillar known for its distinctive banding pattern,",
+"§o§7often used as a folklore predictor of winter severity."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/BarnOwlFeatherItem.class": [
+"§o§7Barn Owls have almost near silent flight.",
+"§o§7Their feathers make them be extremely stealthy. "
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/BettaItem.class": [
+"§o§7Native to Southeast Asia. Known for its ",
+"§o§7aggressive behavior and need for calm waters."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/BirchSawflyItem.class": [
+"§o§7A herbivorous insect that lays eggs using a saw-like ovipositor.",
+"§o§7Primarily feeds on birch leaves."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/BlahajItem.class": [
+"§o§7The best plushie you can get your hands on! ",
+"§o§7Hug, meow and be happy :3"
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/BlueJayFeatherItem.class": [
+"§o§7Blue Jays use their intelligence to mimic",
+"§o§7predators and warn other birds of danger."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/BlueMorphoItem.class": [
+"§o§7(Menelaus blue morpho)",
+"§o§7Adults are known for feeding on rotting fruit",
+"§o§7as opposed to the typical flower nectar."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/BookOfKnowledgeItem.class": [
+"(this item is currently not offered in trades)"
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/BugNetItem.class": [
+"§o§7Catch and transport bugs without harming them!"
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/CabbageWhiteItem.class": [
+"§o§7(Pieris rapae)",
+"§o§7Members of this species have a unique mutation",
+"§o§7which allows them to break down mustard oils."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/CardinalFeatherItem.class": [
+"§o§7Unlike most songbirds, both males and females",
+"§o§7sing, often duetting during mating season."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/ChanterelleItem.class": [
+"§o§7Edible, recognized for its fruity aroma."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/ClayTableProphecyItem.class": [
+"§o§7Foretells the arrival of a strong warrior.",
+"§o§7The description of the warrior is broken."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/ClayTabletLetterItem.class": [
+"§o§7A person writing a letter to an important ",
+"§o§7figure. "
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/ClayTabletRecipeItem.class": [
+"§o§7It's writing describes a recipe for a lentil soup."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/ClayTabletbattleItem.class": [
+"§o§7Depicts a dispute between two groups. ",
+"§o§7The text of the winning group have faded."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/ClayTabletdivineItem.class": [
+"§o§7Depicts the blessing and protections of the Gods upon the people."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/CompsognathusExoticItem.class": [
+"§o§7One of the smallest and most agile dinosaurs.",
+"§o§7It had hollow light bones that allowed it to move fast."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/CordycepsItem.class": [
+"§o§7A parasitic fungus that infects insects, eventually taking",
+"§o§7over their bodies and sprouting from them. Known for its",
+"§o§7unique life cycle and potential medicinal properties."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/CrowFeatherItem.class": [
+"§o§7Crows use tools, recognize patterns,",
+"§o§7and even remember human faces for years."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/DDropAndRunItem.class": [
+"§o§7Highly radioactive cobalt-60 rod. Emits deadly",
+"§o§7gamma radiation. Extremely dangerous."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/DNASGreatAukItem.class": [
+"§o§7Used on the Sample Infuser to make eggs"
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/DNASMoaItem.class": [
+"§o§7Used on the Sample Infuser to make eggs"
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/DinosssssItem$Helmet.class": [
+"§o§7An intact tyrannosaurus skull"
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/DungBeetleItem.class": [
+"§o§7Essential for ecosystem health,",
+"§o§7recycling nutrients through dung consumption."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/FemurFossilItem.class": [
+"§o§7Large herbivore with three horns.",
+"§o§7lived during the late Maastrichtian age of the Late Cretaceous."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/FireflyItem.class": [
+"§o§7Bioluminescent beetle producing light through a chemical reaction. ",
+"§o§7This ability is used for attracting mates and prey."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/GeigerCounterItem.class": [
+"§o§7Portable instrument used to detect and measure ionizing radiation",
+"§o§7It works by counting the number of radiation particles",
+"§o§7that strike a sensitive detector."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/GreatAukFeatherItem.class": [
+"§o§eThis can be used to make a DNA sample."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/HerculesbeetleItem.class": [
+"§o§7Largest beetle species known for its impressive horn."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/IronMeteoriteItem.class": [
+"§o§7A dense meteorite composed mainly of iron and nickel,",
+"§o§7which are forged in the hearts of stars."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/LadybugItem.class": [
+"§o§7Beneficial predator of aphids and other garden pests. ",
+"§o§7Often used as a symbol of good luck. "
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/LeafExoticItem.class": [
+"§o§7The Glossopteris grew in forests that",
+"§o§7stretched across what is now Antarctica."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/LionfishItem.class": [
+"§o§7A venomous marine fish. Invasive in the Atlantic,",
+"§o§7where it threatens reef ecosystems."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/LionsManeItem.class": [
+"§o§7Has interesting nerve growth benefits and",
+"§o§7medicinal uses."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/LunarMeteoriteItem.class": [
+"§o§7A fragment from the Moon, containing anorthosite,",
+"§o§7basalt and lunar regolith."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/MaripositeItem.class": [
+"§o§7Contains high ammouts of mica.",
+"§o§7Also associated with gold deposits."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/MartianMeteoriteItem.class": [
+"§o§7A rare meteorite from Mars, featuring rust-red iron oxide,",
+"§o§7basaltic rock, and traces of Martian atmosphere."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/MeganeuraItem.class": [
+"§o§7The largest flying bug to ever exist.",
+"§o§7With a wingspan of over two feet."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/MoaFeatherItem.class": [
+"§o§eThis can be used to make a DNA sample."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/MonarchItem.class": [
+"§o§7(Danaus plexippus)",
+"§o§7Exhibits one of the most intricate migration",
+"§o§7pattern of any known insect."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/MorchellaItem.class": [
+"§o§7Morels are prized in gourmet cooking and",
+"§o§7often found in forests during spring."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/OldHoneyItem.class": [
+"§o§7Honey can last indefinitely in a ceramic pot.",
+"§o§7The oldest honey found is still technically edible."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/OldHookItem.class": [
+"§o§7Was once property of a legendary fisherman.",
+"§o§7Today, it's just an old hook"
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/OldPotClosedItem.class": [
+"§o§7Unknown contents. Whatever is inside",
+"§o§7will be preserved with good care."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/OldPotEgyptianBlueItem.class": [
+"§o§7Made by heating a mixture of copper, lime, ",
+"§o§7sand (silica), and an alkali at high temperatures."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/OldPotOpenItem.class": [
+"§o§7A ceramic pot, used for storing goods.",
+"§o§7Found in ancient homes and dig sites."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/OldPotRedOchreItem.class": [
+"§o§7A natural, ancient iron oxide pigment,",
+"§o§7used all across human history."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/OldPotRoyalPurpleItem.class": [
+"§o§7Obtained by crushing the shells of a species",
+"§o§7of sea snail. It is now an ancient lost pigment."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/OldPotSaffronItem.class": [
+"§o§7A very expensive and hard to harvest spice.",
+"§o§7Also known for it's rich and stunning yellow tint."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/OldWineItem.class": [
+"§o§7Although wines like these aren't safe to drink.",
+"§o§7They are a collectible from ancient times."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/OldpotCharcoalblackItem.class": [
+"§o§7Used by humans since the beginning.",
+"§o§7Made by crushing charcoal and charred bones."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/OrbitalEngineItem.class": [
+"§o§7A powerful engine utilizing liquid oxygen and hydrogen fuel.",
+"§o§7Visible re-entry burns can be spotted."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/OrbitalScrapItem.class": [
+"§o§7Debris and discarded materials from spacecraft,",
+"§o§7satellites, etc. Unknown origins."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/OrbitalcablesItem.class": [
+"§o§7High-strength cables designed for space applications,",
+"§o§7used for tethering and data transmission."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/PahoehoeItem.class": [
+"§o§7Formed from slow-moving basaltic flows."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/PalaeoscolexExoticItem.class": [
+"§o§7Its body was covered in tiny, ring-like scales",
+"§o§7that helped it burrow through the seabed."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/PermafrosttissueItem.class": [
+"§o§eThis can be used to make a DNA sample."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/PiranhaItem.class": [
+"§o§7A freshwater fish with sharp teeth and a powerful bite."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/PlutoniumCoreItem.class": [
+"§o§7Highly fissile plutonium core with a high risk of criticality.",
+"§o§7Extremely dangerous. Handle with extreme caution."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/QueenAlexandrasbirdwingItem.class": [
+"§o§7(Ornithoptera alexandrae)",
+"§o§7The Queen Alexandra's birdwing is the ",
+"§o§7largest species of butterfly in the world."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/QueenBeetleItem.class": [
+"§o§7Large, metallic green beetle native to Australia.",
+"§o§7Often referred to as a Christmas beetle for its seasonal appearance."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/RadPillsItem.class": [
+"§o§7Used to protect the thyroid gland from radioactive iodine",
+"§o§7exposure in case of a nuclear emergency. ",
+"§o§7Does not protect against other forms of radiation."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/RedHawkFeatherItem.class": [
+"§o§7Red-tailed hawks can spot prey from over 100",
+"§o§7feet in the air thanks to their exceptional eyesight."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/RedJasperItem.class": [
+"§o§7Formed from deep sedimentary quartz stained with iron."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/RhinocerosBeetleItem.class": [
+"§o§7Powerful beetle with a distinctive horn on the male's head. ",
+"§o§7Capable of lifting up to 850 times its own body weight"
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/RhizinaundulataItem.class": [
+"§o§7Parasitic on conifer roots. Avoid consumption."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/RoseQuartzItem.class": [
+"§o§7A pretty quartz with a pink hue. The colour",
+"§o§7originates from dumoritierite, titanium or manganese."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/RosyMapleItem.class": [
+"§o§7(Dryocampa rubicunda)",
+"§o§7Their flashy colours evolved to match",
+"§o§7those of the pink maple tree seeds."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/SardonyxItem.class": [
+"§o§7Formed through volcanic activity."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/SatinItem.class": [
+"§o§7(Leucoma salicis)",
+"§o§7One of the few invasive types of moths out there."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/SeahorseItem.class": [
+"§o§7Males carry the young in a brood pouch."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/SpikyshellItem.class": [
+"§o§7A spiky shell. Unidentified."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/StagbeetleItem.class": [
+"§o§7Distinguished by large mandibles resembling deer antlers."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/StoneAmmoniteItem.class": [
+"§o§7Spiral-shaped shell of an extinct marine invertebrate.",
+"§o§7Common in Mesozoic marine environments."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/StoneFishItem.class": [
+"§o§7Ancient fish fossil with lobe fins.",
+"§o§7Living fossils with an incredibly long evolutionary history."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/StonePalaItem.class": [
+"§o§7An extinct genus of brittle stars.",
+"§o§7Lived during the Middle Triassic to Early Jurassic Periods."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/StoneteethItem.class": [
+"§o§7Large, sharp teeth of a Mosasaurus.",
+"§o§7Aquatic reptile apex predator of the Late Cretaceous."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/TeethFossilItem.class": [
+"§o§7Fish-eating dinosaur with a sail-like structure.",
+"§o§7lived during the Cenomanian stage of the Late Cretaceous."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/TeethMegalodonItem.class": [
+"§o§7(Otodus megalodon)",
+"§o§7Megalodon was the largest fish ever known. Maximum",
+"§o§7body length estimates range between 14.2 and 24.3 metres."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/TigerseyeItem.class": [
+"§o§7A kind of quartz formed along iron oxidation."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/TroutItem.class": [
+"§o§7A common freshwater fish."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/UppakrabowlItem.class": [
+"§o§7Made somewhere along the black sea.",
+"§o§7A relic from the old world."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/UraniumOreItem.class": [
+"§o§7Naturally occurring rock containing primarily Uranium-238,",
+"§o§7a radioactive isotope with a very long half-life.",
+"§o§7Emits low levels of radiation."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/VelociraptorExoticItem.class": [
+"§o§7Velociraptor was a feathered, two-meter-long predator",
+"§o§7with a sickle-shaped claw for gripping prey."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/WormItem.class": [
+"§o§7Many worm species reproduce asexually through",
+"§o§7fragmentation or budding."
+],
+"collectors_caravan-8.3.0-forge-1.20.1.jar::net/mcreator/collectorscaravan/item/ZebraJasperItem.class": [
+"§o§7Typically formed in volcanic or sedimentary rock ",
+"§o§7deposits with high levels of silica and iron oxide."
+],
+"create-1.20.1-6.0.8.jar::com/simibubi/create/content/schematics/SchematicItem.class": [
+"Failed to read schematic"
+],
+"create_bitterballen+1.20.1-1.0.4.jar::com/pyzpre/createbitterballen/item/EnderballItem.class": [
+"§9Unanchored (0:30)"
+],
+"create_bitterballen+1.20.1-1.0.4.jar::com/pyzpre/createbitterballen/item/FryingOilBottleItem.class": [
+"§cPoison (0:10)",
+"§cOiled Up (1:00)"
+],
+"create_bitterballen+1.20.1-1.0.4.jar::com/pyzpre/createbitterballen/item/KetchupItem.class": [
+"§9Fire Resistance (0:10)"
+],
+"create_bitterballen+1.20.1-1.0.4.jar::com/pyzpre/createbitterballen/item/KetchupMayoItem.class": [
+"§9Resistance (0:10)",
+"§9Fire Resistance (0:10)"
+],
+"create_bitterballen+1.20.1-1.0.4.jar::com/pyzpre/createbitterballen/item/MayoItem.class": [
+"§9Resistance (0:10)"
+],
+"create_bitterballen+1.20.1-1.0.4.jar::com/pyzpre/createbitterballen/item/wrapped/WrappedKetchupItem.class": [
+"§9Fire Resistance (0:10)"
+],
+"create_bitterballen+1.20.1-1.0.4.jar::com/pyzpre/createbitterballen/item/wrapped/WrappedKetchupMayoItem.class": [
+"§9Resistance (0:10)",
+"§9Fire Resistance (0:10)"
+],
+"create_bitterballen+1.20.1-1.0.4.jar::com/pyzpre/createbitterballen/item/wrapped/WrappedMayoItem.class": [
+"§9Resistance (0:10)"
+],
+"create_deep_dark-1.7.0-forge-1.20.1.jar::create_deep_dark/item/EchoArmorItem$Boots.class": [
+"§7With full set on:",
+"§7- §aResistance II §7(infinite)",
+"§7- §aStrength II §7(infinite)"
+],
+"create_deep_dark-1.7.0-forge-1.20.1.jar::create_deep_dark/item/EchoArmorItem$Chestplate.class": [
+"§7With full set on:",
+"§7- §aResistance II §7(infinite)",
+"§7- §aStrength II §7(infinite)"
+],
+"create_deep_dark-1.7.0-forge-1.20.1.jar::create_deep_dark/item/EchoArmorItem$Helmet.class": [
+"§7With full set on:",
+"§7- §aResistance II §7(infinite)",
+"§7- §aStrength II §7(infinite)"
+],
+"create_deep_dark-1.7.0-forge-1.20.1.jar::create_deep_dark/item/EchoArmorItem$Leggings.class": [
+"§7With full set on:",
+"§7- §aResistance II §7(infinite)",
+"§7- §aStrength II §7(infinite)"
+],
+"create_deep_dark-1.7.0-forge-1.20.1.jar::create_deep_dark/item/EchoCakeItem.class": [
+"§7Superior version of the Blaze Cake",
+"§7Burns for 19 200 ticks (16min.)"
+],
+"create_deep_dark-1.7.0-forge-1.20.1.jar::create_deep_dark/item/EchoSwordItem.class": [
+"§7On hit, inflicts to target:",
+"§7- §cWeakness II §7(5 sec.)",
+"§7- §cDarkness II §7(5 sec.)"
+],
+"exposure-1.20.1-1.7.16-forge.jar::io/github/mortuusars/exposure/item/FilmRollItem.class": [
+"Cannot add more frames than film could fit. Size: \u0001"
+],
+"exposure-1.20.1-1.7.16-forge.jar::io/github/mortuusars/exposure/item/PhotographItem.class": [
+"No Id or Texture is defined. - {}",
+"Texture: \u0001",
+"Exposure Id: \u0001"
+],
+"gag-forge-3.0.0-build.13.jar::ky/someone/mods/gag/item/TemporalPouchItem.class": [
+"%dh %dm %ds",
+"%dm %ds",
+"If I could save time in a ",
+" bundle..."
+],
+"irons_spellbooks-1.20.1-3.16.3.jar::io/redspace/ironsspellbooks/item/ArchevokerLogbookItem.class": [
+"Archevoker Logbook"
+],
+"item-filters-forge-2001.1.0-build.59.jar::dev/latvian/mods/itemfilters/item/BaseFilterItem.class": [
+"Filter matches: "
+],
+"letsdo-candlelight-forge-2.0.2.jar::net/satisfy/candlelight/item/ClosedLetterItem.class": [
+"for \u0001"
+],
+"letsdo-wildernature-forge-1.0.5.jar::net/satisfy/wildernature/item/CompendiumItem.class": [
+"Work in Progress!"
+],
+"sophisticatedbackpacks-1.20.1-3.24.60.1982.jar::net/p3pp3rf1y/sophisticatedbackpacks/backpack/BackpackItem.class": [
+"Reflection get of pickupDelay (pickupDelay) from ItemEntity returned null",
+"UUID: \u0001"
+],
+"sophisticatedstorage-1.20.1-1.4.74.1997.jar::net/p3pp3rf1y/sophisticatedstorage/item/ShulkerBoxItem.class": [
+"UUID: \u0001"
+],
+"sophisticatedstorage-1.20.1-1.4.74.1997.jar::net/p3pp3rf1y/sophisticatedstorage/item/WoodStorageBlockItem.class": [
+"UUID: \u0001"
+],
+"species-3.5.jar::com/ninni/species/server/item/SpectraliburItem.class": [
+"Weapon modifier"
+],
+"supplementaries-1.20-3.1.43-forge.jar::net/mehvahdjukaar/supplementaries/common/items/JarItem.class": [
+" Bucket",
+" Bottle",
+"Bucket of "
+],
+"titanium-1.20.1-3.8.32.jar::com/hrznstudio/titanium/item/BasicItem.class": [
+"Hold \u0001\u0001\u0001 for more information"
+],
+"waterframes-FORGE-mc1.20.1-v2.1.20.jar::me/srrapero720/waterframes/common/item/RemoteControl.class": [
+"NBT data is invalid, ensure your set pos as a long-int and the dimension as a resource location"
+],
+"zetter-1.20.1-0.21.7.jar::me/dantaeusb/zetter/item/CanvasItem.class": [
+"Sending request view packet: \u0001",
+"Create canvas called on client"
+],
+"zetter-1.20.1-0.21.7.jar::me/dantaeusb/zetter/item/PaintingItem.class": [
+"Sending request view packet: \u0001"
+]
+}
