@@ -23,7 +23,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout --orphan data/missing-ko
           git rm -rfq .
-          cp "$RUNNER_TEMP/missing_ko.json" missing_ko.json
-          git add missing_ko.json
+          cp "$RUNNER_TEMP/missing_ko.json" "$RUNNER_TEMP/ko_all.json" "$RUNNER_TEMP/en_all.json" .
+          git add missing_ko.json ko_all.json en_all.json
           git commit -qm "한국어 빠진 이름 목록"
           git push -f origin data/missing-ko

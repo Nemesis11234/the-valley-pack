@@ -37,6 +37,8 @@ for rp in glob.glob(os.path.join(ROOT, "pack", "resourcepacks", "*.zip")):
             for k, v in load(z.read(n)).items(): ko[k] = v
 missing = {k: {"en": v[0], "jar": v[1]} for k, v in en.items() if k not in ko}
 json.dump(missing, open(out_path, "w"), ensure_ascii=False, indent=0)
+json.dump({k: v for k, v in ko.items() if k.startswith(KEEP)}, open(os.path.join(os.path.dirname(out_path), "ko_all.json"), "w"), ensure_ascii=False, indent=0)
+json.dump({k: v[0] for k, v in en.items()}, open(os.path.join(os.path.dirname(out_path), "en_all.json"), "w"), ensure_ascii=False, indent=0)
 from collections import Counter
 c = Counter(v["jar"] for v in missing.values())
 print("총", len(missing))
