@@ -45,6 +45,7 @@ ItemEvents.rightClicked("society:geode_buster", e => {
     givenItem = true;
     player.stages.add('first_geode')
   }
+  if (geode === "society:omni_geode" && roll <= 0.03) reward.item = "society:prismatic_shard";
   if (!givenItem) {
     server.runCommandSilent(
       `playsound stardew_fishing:fish_escape block @a ${player.x} ${player.y} ${player.z}`

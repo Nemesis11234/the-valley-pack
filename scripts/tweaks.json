@@ -48,6 +48,12 @@
       "find": "var team = file.getOrCreateTeamData(player);",
       "with": "var $tvTeamOpt = Java.loadClass(\"dev.ftb.mods.ftbteams.api.FTBTeamsAPI\").api().getManager().getTeamForPlayer(player); var team = $tvTeamOpt.isPresent() ? file.getOrCreateTeamData($tvTeamOpt.get().getId()) : null;",
       "why": "원본 버그: player를 넘기면 어느 함수인지 애매해서 오류 → 길드 현상금 처치가 안 셈. 플레이어가 속한 FTB 팀(파티면 파티)의 id로 찾음 (2026-12-02)"
+    },
+    {
+      "file": "kubejs/server_scripts/itemEvents/geodeCracking.js",
+      "find": "    player.stages.add('first_geode')\n  }\n  if (!givenItem) {",
+      "with": "    player.stages.add('first_geode')\n  }\n  if (geode === \"society:omni_geode\" && roll <= 0.03) reward.item = \"society:prismatic_shard\";\n  if (!givenItem) {",
+      "why": "전 정동석 무지갯빛 파편 3%가 뒤 코드에 덮여 안 나오던 원본 버그 (2026-12-02)"
     }
   ]
 }
