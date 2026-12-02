@@ -25703,7 +25703,7 @@ hash = "99a9ea4dc823806c6fd7d5bad8bb989d428d7a5f99d93ead74d95c4cae255406"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/enhance/enhance.js"
-hash = "1d98b50a16137efead5a97cf6a9ee56c79571f9909fe003db951ccd2289b8744"
+hash = "353d98f3943d334dd531635ed6cf67c67df810ad10066293c779790e6b5eba19"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/noReload.js"
