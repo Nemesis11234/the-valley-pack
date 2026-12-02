@@ -1,0 +1,16 @@
+name: 몹 목록 조사 (수동)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 몹 목록
+        run: cd scripts && python -u list_entities.py "$RUNNER_TEMP/server"
