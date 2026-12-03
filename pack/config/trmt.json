@@ -1,10 +1,10 @@
 {
   "erosion": {
-    "grassEnabled": true,
-    "dirtEnabled": true,
-    "sandEnabled": true,
-    "leavesEnabled": true,
-    "vegetationEnabled": true
+    "grassEnabled": false,
+    "dirtEnabled": false,
+    "sandEnabled": false,
+    "leavesEnabled": false,
+    "vegetationEnabled": false
   },
   "deErosion": {
     "grassEnabled": true,
