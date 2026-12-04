@@ -3527,7 +3527,7 @@ hash = "3f05a62ecf2b307ec62e5bf24f645121685bde1bb8ceae1c0fc375a121dac8c8"
 
 [[files]]
 file = "config/trmt.json"
-hash = "d8526a7d56b4b97bbfcb8488a3583737d24ded8a6338e0f2bca22a2e3c345125"
+hash = "ea98285d145aa41ef74068ea39506dd805fcfe444f114c1869eba3c60f0c2614"
 
 [[files]]
 file = "config/trofers/general.json5"
