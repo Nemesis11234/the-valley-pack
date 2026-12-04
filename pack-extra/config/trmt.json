@@ -12,9 +12,9 @@
     "sandEnabled": true
   },
   "erosionMultipliers": {
-    "player": 0.5,
-    "mounted": 2.0,
-    "leash": 1.5
+    "player": 0.0,
+    "mounted": 0.0,
+    "leash": 0.0
   },
   "erosionThresholds": {
     "grass": {
