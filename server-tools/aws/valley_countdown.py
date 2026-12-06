@@ -45,11 +45,13 @@ def warn(sec, stop_text):
 
 
 def target_time(now, stop):
+    """다음에 오는 끄는 시각. "25:00"은 새벽 1시로 본다.
+    타이머는 끄기 11분 전에 돌므로 25:00이면 이미 자정을 넘긴 00:49에 실행된다.
+    그래서 날짜를 하루 더하지 않고 '오늘 01:00'으로 잡고, 이미 지났을 때만 다음 날로 넘긴다
+    (예전엔 하루를 더해서 12/7 01:00이 되어 안 꺼졌음, 2026-12-06)."""
     h, m = (int(x) for x in stop.split(":"))
+    h %= 24
     day = now.date()
-    if h >= 24:
-        h -= 24
-        day = day + datetime.timedelta(days=1)
     t = datetime.datetime(day.year, day.month, day.day, h, m, tzinfo=JST)
     if t <= now:
         t += datetime.timedelta(days=1)
