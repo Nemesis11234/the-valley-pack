@@ -235,7 +235,7 @@ function tvDbCheck(ui) {
     let exp = ui.slots[i];
     let cur = ui.box.getItem(i);
     let expSt = exp ? exp.stack : $TvItemStack.EMPTY;
-    if ($TvItemStack.matches(cur, expSt)) continue;
+    if (tvDbSame(cur, expSt)) continue;
     // 내가 넣은 아이템은 돌려줌
     if (!cur.isEmpty() && !tvDbIsUi(cur) && !(exp && $TvItemStack.isSameItemSameTags(cur, expSt))) p.give(cur.copy());
     else if (!cur.isEmpty() && exp && $TvItemStack.isSameItemSameTags(cur, expSt) && cur.getCount() > expSt.getCount()) {
@@ -261,17 +261,49 @@ function tvDbCheck(ui) {
   tvDbRender(ui); // 꺼낸 아이템 다시 채우기 + 화면 갱신
 }
 
+// 같은 칸으로 볼지: 완전히 같거나, 메뉴 버튼·머리가 같은 종류·같은 개수로 그대로 있으면 같음
+// (플레이어 머리는 서버가 나중에 스킨 정보를 덧붙여 NBT가 달라질 수 있어서 느슨하게 비교)
+function tvDbSame(cur, expSt) {
+  if ($TvItemStack.matches(cur, expSt)) return true;
+  return !cur.isEmpty() && !expSt.isEmpty() && tvDbIsUi(cur) && cur.getItem() == expSt.getItem() && cur.getCount() == expSt.getCount();
+}
+
+// 상자 안이 기대한 모습과 다른지만 확인 (바꾸지는 않음)
+function tvDbChanged(ui) {
+  for (let i = 0; i < 54; i++) {
+    let exp = ui.slots[i];
+    let expSt = exp ? exp.stack : $TvItemStack.EMPTY;
+    if (!tvDbSame(ui.box.getItem(i), expSt)) return true;
+  }
+  return false;
+}
+
 function tvDbOpen(p) {
   // new SimpleContainer(54)는 KubeJS가 54를 아이템으로 바꿔 1칸짜리가 됨 → 상자 메뉴가 만드는 54칸 보관함을 빌려 씀
   let box = $TvChestMenu.sixRows(0, p.inventory).getContainer();
   let ui = { player: p, box: box, page: "heads", uuid: null, death: 0, pageNo: 0, dur: 0, slots: [], busy: false, pending: false };
   tvDbUi[String(p.uuid)] = ui;
-  box.addListener((c) => {
-    if (ui.busy || ui.pending) return;
-    ui.pending = true;
-    p.server.scheduleInTicks(1, () => tvDbCheck(ui));
-  });
+  try {
+    box.addListener((c) => {
+      if (ui.busy || ui.pending) return;
+      ui.pending = true;
+      p.server.scheduleInTicks(1, () => tvDbCheck(ui));
+    });
+  } catch (err) {
+    console.warn("[TheValley] 복구 상자 리스너 등록 실패: " + err);
+  }
   tvDbRender(ui);
+  // 리스너가 안 불리는 경우를 대비해 2틱마다 상자 내용을 직접 비교 (2026-12-07: 머리를 눌러도 화면이 안 바뀐다는 제보)
+  let poll = () => {
+    if (tvDbUi[String(p.uuid)] != ui) return;
+    try {
+      if (!ui.busy && !ui.pending && tvDbChanged(ui)) tvDbCheck(ui);
+    } catch (err) {
+      console.warn("[TheValley] 복구 상자 확인 오류: " + err);
+    }
+    p.server.scheduleInTicks(2, poll);
+  };
+  p.server.scheduleInTicks(2, poll);
   p.openMenu(new $TvSimpleMenuProvider((id, inv, pl) => $TvChestMenu.sixRows(id, inv, box), Text.of("죽음 복구")));
   return 1;
 }

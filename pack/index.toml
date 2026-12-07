@@ -25691,7 +25691,7 @@ hash = "7131d239e4d5ff79d7a84b38812621a38b7b8b106b4c97027ab616394ed0acab"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/deathBackup.js"
-hash = "9611062db817147fa879b473f425d4f021250689a59600efbc4c81b06fbea845"
+hash = "f521c1baf7909e5ad0b55aa5bf46df877efc1656aebcf99b9fc2ec4784b009d7"
 
 [[files]]
 file = "kubejs/server_scripts/thevalley/noReload.js"
