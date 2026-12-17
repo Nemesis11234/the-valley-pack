@@ -3,6 +3,7 @@ import gzip, os, sys, zipfile
 pat = sys.argv[2].encode()
 DUMP = sys.argv[2].startswith("DUMPJAR:")  # DUMPJAR:<jar 이름 일부> 이면 그 jar 클래스의 문자열 상수를 전부 출력
 sys_dump = sys.argv[2].split(":",1)[1] if sys.argv[2].startswith("DUMPJAR:") else ""
+sys_cat = sys.argv[2].split(":",1)[1] if sys.argv[2].startswith("CAT:") else ""
 sys.argv = [sys.argv[0], sys.argv[1]]
 import boot_test  # noqa: E402
 boot_test.install_mods()
@@ -20,6 +21,11 @@ for jar in sorted(os.listdir(d)):
                 b = z.read(n)
                 strs = sorted(set(x.decode("utf-8","ignore") for x in _re.findall(rb"[ -~]{6,}", b)))
                 print(n, "::", [x for x in strs if not x.startswith(("(L","L","()","[L")) ][:400])
+        continue
+    if sys_cat:
+        for n in z.namelist():
+            if sys_cat in n:
+                print("FILE", jar, n); print(z.read(n).decode("utf-8","ignore")[:6000], flush=True)
         continue
     for n in z.namelist():
         try: b = z.read(n)
