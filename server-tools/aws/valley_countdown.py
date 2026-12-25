@@ -36,12 +36,24 @@ def say(text):
     console("tellraw @a " + json.dumps([{"text": "[서버] ", "color": "#FF5555"}, {"text": text, "color": "#FFD54F", "bold": True}], ensure_ascii=False))
 
 
-def warn(sec, stop_text):
+def end_notice(end_date, evening):
+    """운영 마지막 날 안내 (schedule.json의 endDate, 2026-12-25 재현 요청: 매일 끄기 1분 전에 "이 서버는 N일 후에 종료됩니다")."""
+    days = (end_date - evening).days
+    if days > 0:
+        return f"이 서버는 {days}일 후에 종료됩니다"
+    if days == 0:
+        return "이 서버는 오늘로 종료됩니다"
+    return None
+
+
+def warn(sec, stop_text, notice=None):
     """채팅창에만 알림 (화면 글씨·효과음 없음, 2026-11-30 요청)"""
     if sec <= 5:
         say(str(sec))  # 5초 전부터 카운트: [서버] 5 … [서버] 1
     else:
         say(f"서버 종료 {label(sec)} 전")  # 예: 서버 종료 10분 전 (2026-11-30 요청)
+        if sec == 60 and notice:
+            say(notice)
 
 
 def target_time(now, stop):
@@ -71,6 +83,10 @@ def main():
         log(f"끄는 시각까지 {int(left)}초 남아서 아무것도 안 함")
         return
     stop_text = "24시" if stop == "24:00" else stop
+    notice = None
+    if cfg.get("endDate"):
+        evening = (target - datetime.timedelta(hours=6)).date()  # 24:00·25:00 끄기도 그날 저녁 날짜로 센다
+        notice = end_notice(datetime.date.fromisoformat(cfg["endDate"]), evening)
     start_real = time.time()
     for sec in sorted(cfg.get("warnSeconds", [600, 300, 180, 60, 5, 4, 3, 2, 1]), reverse=True):
         wait = (left - sec) / SPEED - (time.time() - start_real)
@@ -78,7 +94,7 @@ def main():
             continue  # 이미 지난 알림
         if wait > 0:
             time.sleep(wait)
-        warn(sec, stop_text)
+        warn(sec, stop_text, notice)
         log(f"{label(sec)} 전 알림")
     wait = left / SPEED - (time.time() - start_real)
     if wait > 0:

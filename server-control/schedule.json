@@ -3,6 +3,7 @@
   "enabled": true,
   "start": "18:00",
   "stop": "24:00",
+  "endDate": "2027-01-02",
   "warnSeconds": [
     600,
     300,
