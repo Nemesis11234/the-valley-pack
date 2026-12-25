@@ -14,7 +14,7 @@ on:
         description: 할 일
         required: true
         type: choice
-        options: [status, start, stop, reboot, logs, shell, set-ai-key, cost]
+        options: [status, start, stop, reboot, logs, shell, set-ai-key, cost, backup]
         default: status
       cmd:
         description: shell일 때 서버에서 실행할 명령
@@ -35,7 +35,7 @@ env:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: 할 일 실행
@@ -145,6 +145,25 @@ jobs:
           echo "=== 마지막 40줄 ==="; tail -40 $L
           echo "=== 이전 실행 접속 기록 ==="; for f in $(ls -t /opt/valley/server/logs/*.log.gz 2>/dev/null | head -5); do echo "-- $f"; zcat $f | grep -E "joined the game|left the game" | tail -20; done'
               ;;
+            backup)
+              # 마지막 운영일 끄기 뒤 서버가 만든 월드 백업을 받아 온다 (valley_countdown.py start_final_backup).
+              # 받은 파일은 다음 단계에서 이 실행의 아티팩트 world-backup으로 올리고, 그 뒤 인스턴스를 끈다.
+              if [ "$(state)" != "running" ]; then echo "RESULT: 인스턴스가 꺼져 있어서 받을 백업이 없음"; exit 1; fi
+              info=""
+              for i in $(seq 1 40); do
+                info=$(remote 'echo "STATUS=$(cat /opt/valley/final-share/status 2>/dev/null) TOKEN=$(cat /opt/valley/final-share/token 2>/dev/null) NAME=$(cat /opt/valley/final-share/name 2>/dev/null) SIZE=$(du -b /opt/valley/final-share/www/*/*.tar.gz 2>/dev/null | cut -f1)"' | grep -o 'STATUS=.*' | head -1)
+                echo "서버 백업 상태: $(echo "$info" | sed 's/TOKEN=[^ ]*/TOKEN=***/')"
+                case "$info" in STATUS=READY*|STATUS=FAILED*) break;; esac
+                sleep 30
+              done
+              TOKEN=$(echo "$info" | sed -n 's/.*TOKEN=\([0-9a-f]*\).*/\1/p'); NAME=$(echo "$info" | sed -n 's/.*NAME=\([^ ]*\).*/\1/p')
+              case "$info" in STATUS=READY*) ;; *) echo "RESULT: 백업 실패 (서버에서 압축이 안 끝남)"; exit 1;; esac
+              echo "::add-mask::$TOKEN"
+              mkdir -p "$RUNNER_TEMP/world-backup"
+              curl -fsS --retry 3 -o "$RUNNER_TEMP/world-backup/$NAME" "http://$SERVER_IP:$MC_PORT/$TOKEN/$NAME"
+              tar -tzf "$RUNNER_TEMP/world-backup/$NAME" >/dev/null
+              echo "RESULT: 백업 받음 $NAME ($(du -h "$RUNNER_TEMP/world-backup/$NAME" | cut -f1))"
+              ;;
             shell)
               remote "$CMD"
               ;;
@@ -156,3 +175,21 @@ jobs:
               echo "RESULT: AI 키 반영함"
               ;;
           esac
+      - name: 월드 백업 올리기
+        if: inputs.action == 'backup' && success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-backup
+          path: ${{ runner.temp }}/world-backup/
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error
+      - name: 백업 뒤 인스턴스 끄기
+        if: inputs.action == 'backup' && success()
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: |
+          aws ec2 stop-instances --instance-ids "$INSTANCE_ID" >/dev/null
+          aws ec2 wait instance-stopped --instance-ids "$INSTANCE_ID"
+          echo "RESULT: 백업 올림, 서버 꺼짐"

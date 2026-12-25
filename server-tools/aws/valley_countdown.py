@@ -56,6 +56,32 @@ def warn(sec, stop_text, notice=None):
             say(notice)
 
 
+FINAL_DIR = "/opt/valley/final-share"  # 마지막 날 월드 백업을 GitHub(backup 작업)이 받아 가는 곳
+
+
+def start_final_backup(day):
+    """마지막 운영일(endDate) 끄기 뒤: 월드를 압축해서 25565 포트로 잠깐 내어 주고, 2시간 뒤 스스로 꺼짐.
+    GitHub Actions의 backup 작업이 받아서 아티팩트로 올린 뒤 인스턴스를 끈다 (2026-12-25 재현 요청: "월드 백업해서 내 pc에 남기고 삭제")."""
+    import secrets
+    token = secrets.token_hex(16)
+    name = f"world-{day.strftime('%Y%m%d')}.tar.gz"
+    www = f"{FINAL_DIR}/www"
+    script = (
+        f"set -e; rm -rf {FINAL_DIR}; mkdir -p {www}/{token}; echo '<html></html>' > {www}/index.html; "
+        f"echo {token} > {FINAL_DIR}/token; echo {name} > {FINAL_DIR}/name; echo WORKING > {FINAL_DIR}/status; "
+        f"if tar -C /opt/valley/server -czf {www}/{token}/{name} world; then echo READY > {FINAL_DIR}/status; "
+        f"else echo FAILED > {FINAL_DIR}/status; fi; "
+        f"exec python3 -m http.server 25565 --bind 0.0.0.0 --directory {www}"
+    )
+    if DRY:
+        log(f"마지막 날 백업 (시험): {name}")
+        return
+    subprocess.run(["shutdown", "-h", "+120"], check=False)  # 백업을 아무도 안 받아 가도 2시간 뒤 꺼짐 (요금 멈춤)
+    subprocess.run(["systemd-run", "--unit=valley-final-share", "--property=RuntimeMaxSec=7200",
+                    "/bin/bash", "-c", script], check=False, timeout=60)
+    log(f"마지막 날 백업 시작: {name} (2시간 뒤 자동 종료)")
+
+
 def target_time(now, stop):
     """다음에 오는 끄는 시각. "25:00"은 새벽 1시로 본다.
     타이머는 끄기 11분 전에 돌므로 25:00이면 이미 자정을 넘긴 00:49에 실행된다.
@@ -84,9 +110,13 @@ def main():
         return
     stop_text = "24시" if stop == "24:00" else stop
     notice = None
+    final_day = None
     if cfg.get("endDate"):
         evening = (target - datetime.timedelta(hours=6)).date()  # 24:00·25:00 끄기도 그날 저녁 날짜로 센다
-        notice = end_notice(datetime.date.fromisoformat(cfg["endDate"]), evening)
+        end_date = datetime.date.fromisoformat(cfg["endDate"])
+        notice = end_notice(end_date, evening)
+        if evening == end_date:
+            final_day = evening
     start_real = time.time()
     for sec in sorted(cfg.get("warnSeconds", [600, 300, 180, 60, 5, 4, 3, 2, 1]), reverse=True):
         wait = (left - sec) / SPEED - (time.time() - start_real)
@@ -101,10 +131,15 @@ def main():
         time.sleep(wait)
     log("서버 끄기")
     if DRY:
+        if final_day:
+            start_final_backup(final_day)
         return
     time.sleep(2)
     subprocess.run(["systemctl", "stop", "valley-ai"], check=False, timeout=60)
     subprocess.run(["systemctl", "stop", "valley"], check=False, timeout=300)  # stop.sh가 월드 저장
+    if final_day:
+        start_final_backup(final_day)  # 마지막 날: 바로 끄지 않고 월드 백업을 내어 준 뒤 꺼짐
+        return
     subprocess.run(["shutdown", "-h", "now"], check=False)  # 인스턴스 중지 (요금 멈춤)
 
 
