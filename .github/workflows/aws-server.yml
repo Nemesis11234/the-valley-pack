@@ -98,6 +98,11 @@ jobs:
                 --metrics UnblendedCost UsageQuantity --filter '{"And":[{"Dimensions":{"Key":"RECORD_TYPE","Values":["Usage"]}},{"Not":{"Dimensions":{"Key":"REGION","Values":["ap-northeast-2"]}}}]}' \
                 --group-by Type=DIMENSION,Key=REGION Type=DIMENSION,Key=USAGE_TYPE \
                 --query 'ResultsByTime[].[TimePeriod.Start,Groups[?to_number(Metrics.UnblendedCost.Amount)>`0.001`].[Keys[0],Keys[1],Metrics.UnblendedCost.Amount,Metrics.UsageQuantity.Amount]]' --output text || true
+              echo "== 서울 밖 요금 계정별 (이번 달, 크레딧 빼기 전)"
+              aws ce get-cost-and-usage --region us-east-1 --time-period Start=$S,End=$E --granularity MONTHLY \
+                --metrics UnblendedCost --filter '{"And":[{"Dimensions":{"Key":"RECORD_TYPE","Values":["Usage"]}},{"Not":{"Dimensions":{"Key":"REGION","Values":["ap-northeast-2"]}}}]}' \
+                --group-by Type=DIMENSION,Key=LINKED_ACCOUNT Type=DIMENSION,Key=REGION \
+                --query 'ResultsByTime[0].Groups[?to_number(Metrics.UnblendedCost.Amount)>`0.001`].[Keys[0],Keys[1],Metrics.UnblendedCost.Amount]' --output text || true
               aws rds describe-db-clusters --region ap-southeast-2 --query 'DBClusters[].[DBClusterIdentifier,Status,Engine]' --output text 2>&1 | tail -2 || true
               echo "== 남은 크레딧 (프리 티어 플랜)"
               aws freetier get-account-plan-state --region us-east-1 --output json || echo "권한 없음"
